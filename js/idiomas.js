@@ -1,0 +1,505 @@
+// Cofradía San Juan 1 Lealtad · idiomas (Español, English, Italiano, 中文, Quechua)
+// El italiano está más abajo, en su propia lista (IT).
+// Cada línea: 'texto en español': ['English', '中文', 'Quechua'].
+// Para cambiar una traducción, edita aquí. Si un texto no está en la lista, se queda en español.
+(() => {
+const T = {
+  // ---------- Menú ----------
+  'Historia': ['History', '历史', 'Willakuy'],
+  'Cofradía': ['Brotherhood', '兄弟会', 'Tusuq huñu'],
+  'Programa': ['Program', '节目', 'Raymi'],
+  'Galería': ['Gallery', '相册', 'Rikchaykuna'],
+  'Contacto': ['Contact', '联系', 'Rimanakuy'],
+  'Únete a la cofradía': ['Join the brotherhood', '加入兄弟会', 'Tusuq huñuman yaykuy'],
+  'Únete': ['Join us', '加入我们', 'Yaykuy'],
+  'Abrir menú': ['Open menu', '打开菜单', 'Akllanakunata kichay'],
+  'Cerrar menú': ['Close menu', '关闭菜单', 'Akllanakunata wichqay'],
+  'Escudo San Juan 1 Lealtad': ['San Juan 1 Lealtad crest', 'San Juan 1 Lealtad 徽章', 'San Juan 1 Lealtadpa unanchan'],
+  'Cofradía San Juan 1 Lealtad · Negritos de Huánuco desde 1989': ['San Juan 1 Lealtad Brotherhood · Negritos of Huánuco since 1989', 'San Juan 1 Lealtad 兄弟会 · 瓦努科内格里托斯舞 · 始于1989年', 'San Juan 1 Lealtad tusuq huñu · Huánucopa Negritonkuna 1989 watamanta'],
+
+  // ---------- Portada ----------
+  'Cofradía de Negritos · Barrio San Juan Cuchillo · Huánuco': ['Negritos Brotherhood · San Juan Cuchillo neighborhood · Huánuco', '内格里托斯兄弟会 · 圣胡安库奇略街区 · 瓦努科', 'Negritokunapa tusuq huñun · San Juan Cuchillo llaqta · Huánuco'],
+  'Fe, unión y lealtad al Niño Jesús': [
+    'Faith, unity and <em class="gold" style="font-weight: 600">loyalty</em><br>to the Child Jesus',
+    '对圣婴耶稣的<br>信仰、团结与<em class="gold" style="font-weight: 600">忠诚</em>',
+    'Iñiy, huñunakuy, <em class="gold" style="font-weight: 600">chiqan sunqu</em><br>Niño Jesúspaq'],
+  'Escudo de la Cofradía San Juan 1 Lealtad, desde 1989': ['Crest of the San Juan 1 Lealtad Brotherhood, since 1989', 'San Juan 1 Lealtad 兄弟会徽章，始于1989年', 'San Juan 1 Lealtad tusuq huñupa unanchan, 1989 watamanta'],
+  'Desde 1989, padres e hijos bailamos juntos la danza de los Negritos de Huánuco, con la devoción y la energía de los negritos de antaño.': [
+    'Since 1989, parents and children have danced together the dance of the Negritos de Huánuco, with the devotion and energy of the Negritos of old.',
+    '自1989年起，父母与孩子一同跳起瓦努科的内格里托斯舞，延续昔日舞者的虔诚与活力。',
+    '1989 watamantapacha, taytakuna wawakunawan kuska Huánucopa Negritos tusuyninta tusuyku, ñawpa negritokuna hina iñiywan kallpawan ima.'],
+  'Quiero bailar con San Juan 1': ['I want to dance with San Juan 1', '我想和 San Juan 1 一起跳舞', 'San Juan 1 nisqawan tusuyta munani'],
+  'Ver el programa': ['See the program', '查看节目', 'Raymi ruraykunata qhaway'],
+
+  // ---------- Cinta ----------
+  'Fe': ['Faith', '信仰', 'Iñiy'],
+  'Unión': ['Unity', '团结', 'Huñunakuy'],
+  'Lealtad': ['Loyalty', '忠诚', 'Chiqan sunqu'],
+  'Tradición': ['Tradition', '传统', 'Ñawpa yachay'],
+  'Desde 1989': ['Since 1989', '始于1989年', '1989 watamanta'],
+  'Patrimonio Cultural de la Nación': ['National Cultural Heritage', '国家文化遗产', 'Perú suyupa kawsay qhapaqnin'],
+
+  // ---------- Cifras ----------
+  'Nace la cofradía en el barrio': ['The brotherhood is born in the neighborhood', '兄弟会在街区诞生', 'Tusuq huñu llaqtapi paqarin'],
+  '5 días': ['5 days', '5 天', '5 p\'unchay'],
+  'De fiesta, del confesatorio a la despedida': ['Of celebration, from confession to farewell', '节庆，从告解到告别', 'Raymi, hucha willakuymanta kacharpariykama'],
+  'La danza es Patrimonio Cultural de la Nación': ['The dance becomes National Cultural Heritage', '该舞蹈被列为国家文化遗产', 'Tusuyqa Perú suyupa kawsay qhapaqninmi'],
+
+  // ---------- Historia ----------
+  'Los Niños Jesús vestidos de blanco, cada uno con una rosa roja': ['The Child Jesus figures dressed in white, each holding a red rose', '身着白衣的圣婴耶稣像，各持一朵红玫瑰', 'Yuraq p\'achasqa Niño Jesúskuna, sapakama puka t\'ikayuq'],
+  'Niño Jesús, razón de nuestra fe': ['The Child Jesus, the reason for our faith', '圣婴耶稣，我们信仰的根源', 'Niño Jesús, iñiyniykupa sunqun'],
+  'años de fe': ['years of faith', '年的信仰', 'wata iñiy'],
+  'Nuestra historia': ['Our story', '我们的历史', 'Willakuyniyku'],
+  'Nacimos del sueño de los niños del barrio': [
+    'Born from the dream of the <em style="color: #F1D78A">neighborhood children</em>',
+    '源自<em style="color: #F1D78A">街区孩子们</em>的梦想',
+    '<em style="color: #F1D78A">Llaqtapi wawakunapa</em> musquyninmanta paqariyku'],
+  'En 1989, en el tradicional barrio de San Juan Cuchillo, en la cuadra 2 del jirón Seichi Izumi, los niños de la vecindad miraban con admiración a las cofradías de adultos y soñaban con adorar al Niño Jesús bailando.': [
+    'In 1989, in the traditional neighborhood of San Juan Cuchillo, on block 2 of Jirón Seichi Izumi, the local children watched the adult brotherhoods with admiration and dreamed of worshipping the Child Jesus through dance.',
+    '1989年，在传统的圣胡安库奇略街区 Seichi Izumi 街第2段，邻里的孩子们满怀敬佩地看着大人们的兄弟会，梦想着用舞蹈来敬拜圣婴耶稣。',
+    '1989 watapi, San Juan Cuchillo ñawpa llaqtapi, Seichi Izumi ñanpa iskay kaq k\'itinpi, llaqtapa wawankuna kuraq runakunapa tusuq huñunkunata anchata munaspa qhawarqanku, Niño Jesústa tususpa yupaychayta musquspa.'],
+  'Familias amigas del barrio decidieron adorar al Niño Jesús de tamaño real que acababa de llegar al hogar de la familia Rojas Cabrera. Con el apoyo de padres y vecinos, el sueño se hizo realidad: al principio los trajes se alquilaban, y aun con poca economía se salía a bailar con toda la devoción.': [
+    'Friendly families from the neighborhood decided to worship the life-size Child Jesus that had just arrived at the home of the Rojas Cabrera family. With the support of parents and neighbors, the dream came true: at first the costumes were rented, and even with little money they went out to dance with all their devotion.',
+    '街区里几户要好的家庭决定敬拜刚刚来到 Rojas Cabrera 家中的真人大小的圣婴耶稣像。在父母和邻居的支持下，梦想成真：起初服装是租来的，即使经济拮据，大家仍满怀虔诚地上街起舞。',
+    'Llaqtapi kuyanakuq ayllukuna Rojas Cabrera ayllupa wasinman chayamuq hatun Niño Jesústa yupaychayta yuyaykurqanku. Taytakunapa, wasimasikunapa yanapakuyninwan musquyqa chiqapman tukurqan: qallariypiqa p\'achakunata qullqiwan mañakuq kanku, pisi qullqiwanpas tukuy sunquwan tusuq lluqsirqanku.'],
+  'El nombre Lealtad llegó por la fe, la unión y la devoción de sus integrantes. No buscamos protagonismo ni competencia: bailamos para el Niño Jesús y pasamos el legado de generación en generación.': [
+    'The name <strong style="color: #F1D78A">Lealtad</strong> (Loyalty) came from the faith, unity and devotion of its members. We do not seek the spotlight or competition: we dance for the Child Jesus and pass the legacy on from generation to generation.',
+    '<strong style="color: #F1D78A">Lealtad</strong>（忠诚）之名，源于成员们的信仰、团结与虔诚。我们不求出风头，也不为竞争：我们为圣婴耶稣而舞，并将这份传承代代相传。',
+    '<strong style="color: #F1D78A">Lealtad</strong> (chiqan sunqu) sutiqa runakunapa iñiyninmanta, huñunakuyninmanta, sunqu yupaychayninmanta ima hamurqan. Manam hatun kayta nitaq atipanakuyta maskhaykuchu: Niño Jesúspaq tusuyku, ñawpa yachaytataq miraymanta mirayman saqiyku.'],
+  'Fundadores': ['Founders', '创始人', 'Qallariqkuna'],
+  'Junta directiva': ['Board of directors', '理事会', 'Kamachiqkuna'],
+  'Pdte. Rider Alvarado Cabrera Vice. Bryan A. Castañón Acosta Tes. Luis Perris Figueroa Rep. legal Orlando Gabriel Rojas Cabrera': [
+    'President Rider Alvarado Cabrera<br>Vice Pres. Bryan A. Castañón Acosta<br>Treasurer Luis Perris Figueroa<br>Legal rep. Orlando Gabriel Rojas Cabrera',
+    '会长 Rider Alvarado Cabrera<br>副会长 Bryan A. Castañón Acosta<br>财务 Luis Perris Figueroa<br>法定代表 Orlando Gabriel Rojas Cabrera',
+    'Umalliq Rider Alvarado Cabrera<br>Iskay kaq umalliq Bryan A. Castañón Acosta<br>Qullqi waqaychaq Luis Perris Figueroa<br>Kamachiy rantiq Orlando Gabriel Rojas Cabrera'],
+
+  // ---------- Personajes ----------
+  'La cofradía': ['The brotherhood', '兄弟会', 'Tusuq huñu'],
+  'Cada personaje tiene su lugar': ['Every character has its place', '每个角色都有自己的位置', 'Sapanka runaqa kamayniyuqmi'],
+  'Una danza nacida en el Virreinato, unida a la devoción al Niño Jesús, y declarada Patrimonio Cultural de la Nación en 2021.': [
+    'A dance born in the Viceroyalty, bound to devotion to the Child Jesus, and declared National Cultural Heritage in 2021.',
+    '这支舞蹈诞生于总督辖区时期，与对圣婴耶稣的虔诚紧密相连，并于2021年被宣布为国家文化遗产。',
+    'Ispañakuna kamachikusqan pachapi paqariq tusuy, Niño Jesústa yupaychaywan hukllachasqa, 2021 watapi Perú suyupa kawsay qhapaqnin nisqa.'],
+  'Dos caporales de San Juan 1 Lealtad bailando': ['Two San Juan 1 Lealtad caporales dancing', 'San Juan 1 Lealtad 的两位领舞者正在跳舞', 'San Juan 1 Lealtadpa iskay caporalnin tusuchkan'],
+  'Negritos pampas bailando en fila con sus penachos de colores': ['Pampa Negritos dancing in line with their colorful plumes', '头戴彩色羽饰、排成一列起舞的潘帕舞者', 'Negritos pampakuna sinrinpi tusuchkanku llimp\'i penachonkunawan'],
+  'La dama con sombrilla y el turco con bastón': ['The Lady with her parasol and the Turk with his cane', '撑伞的贵妇与执杖的土耳其人', 'Damaqa llantuchanwan, turcoqa k\'aspinwan'],
+  'Dos guiadores de San Juan 1 Lealtad saludándose con sus penachos de colores': ['Two San Juan 1 Lealtad guides greeting each other, wearing colorful plumes', 'San Juan 1 Lealtad 的两位引路者头戴彩色羽饰互相致意', 'San Juan 1 Lealtadpa iskay pusaqnin napaykunakuchkanku'],
+  'Dos corochanos con sombrero alto bordado frente a la Hacienda Yuncán': ['Two Corochanos with tall embroidered hats in front of Hacienda Yuncán', '两位头戴高顶刺绣帽的科罗查诺站在尤恩坎庄园前', 'Iskay corochano hatun awasqa chukunkunawan Hacienda Yuncán ñawpaqpi'],
+  'Dos abanderados de traje rojo cruzando sus banderas': ['Two red-clad flag bearers crossing their flags', '两位身穿红衣的旗手交叉着旗帜', 'Iskay puka p\'achayuq unancha apaq unanchankunata chimpachichkanku'],
+  'Cargadoras llevando en hombros el anda del Niño Jesús': ['Bearers carrying the Child Jesus\'s platform on their shoulders', '女抬轿人肩扛圣婴耶稣的神轿', 'Apaqkuna Niño Jesúspa wantunta rikranpi apachkanku'],
+  'Caporales': ['Caporales', '领舞者', 'Caporalkuna'],
+  'Negritos pampas': ['Pampa Negritos', '潘帕舞者', 'Negritos pampakuna'],
+  'Dama y Turco': ['Lady and Turk', '贵妇与土耳其人', 'Dama, Turco ima'],
+  'Guiadores': ['Guides', '引路者', 'Pusaqkuna'],
+  'Corochanos': ['Corochanos', '科罗查诺', 'Corochanokuna'],
+  'Abanderados': ['Flag bearers', '旗手', 'Unancha apaqkuna'],
+  'Cargadoras': ['Bearers', '抬轿女', 'Apaqkuna'],
+  'Encabezan y dirigen la cofradía.': ['They head and direct the brotherhood.', '他们带领并指挥兄弟会。', 'Tusuq huñuta umallinku, pusanku ima.'],
+  'El cuerpo de la cofradía, con máscara, cadenas y campanilla.': ['The heart of the brotherhood, with mask, chains and bell.', '兄弟会的主体，佩戴面具、锁链和铃铛。', 'Tusuq huñupa sunqun, saynatayuq, q\'illay waskhayuq, chilinchiyuq.'],
+  'La pareja elegante que acompaña a la cofradía.': ['The elegant couple who accompany the brotherhood.', '陪伴兄弟会的优雅伴侣。', 'Tusuq huñuta pusaq sumaq yanantin.'],
+  'Guían las filas y marcan el camino.': ['They guide the lines and lead the way.', '他们引领队列，指明道路。', 'Sinrikunata pusanku, ñanta rikuchinku.'],
+  'De larga barba y sombrero alto bordado.': ['Long-bearded, with tall embroidered hats.', '留着长胡子，戴着高顶刺绣帽。', 'Suni sunkhayuq, hatun awasqa chukuyuq.'],
+  'Llevan en alto el estandarte de San Juan 1 Lealtad.': ['They hold high the banner of San Juan 1 Lealtad.', '他们高举 San Juan 1 Lealtad 的旗帜。', 'San Juan 1 Lealtadpa unanchanta hanaqman huqarinku.'],
+  'Llevan en hombros el anda del Niño Jesús.': ['They carry the Child Jesus\'s platform on their shoulders.', '她们肩扛圣婴耶稣的神轿。', 'Niño Jesúspa wantunta rikranpi apanku.'],
+
+  // ---------- Programa ----------
+  'Programa de fiesta': ['Festival program', '节庆节目', 'Raymi ruraykuna'],
+  'Así vivimos la fiesta 2026': ['How we lived the 2026 festival', '我们这样度过2026年节庆', 'Kayhinatam 2026 raymita kawsarqayku'],
+  '7 — 11 de enero Huánuco · Barrio San Juan Cuchillo El programa 2027 se publicará aquí.': [
+    '<span>January 7 — 11</span>Huánuco · San Juan Cuchillo neighborhood<br>The 2027 program will be posted here.',
+    '<span>1月7日 — 11日</span>瓦努科 · 圣胡安库奇略街区<br>2027年节目将在此公布。',
+    '<span>7 — 11 Qhapaq raymi killapi</span>Huánuco · San Juan Cuchillo llaqta<br>2027 ruraykunaqa kaypim rikhurimunqa.'],
+  'Días de la fiesta': ['Festival days', '节庆日', 'Raymi p\'unchaykuna'],
+  'Mié': ['Wed', '周三', 'Quy'],
+  'Jue': ['Thu', '周四', 'Ill'],
+  'Vie': ['Fri', '周五', 'Ch\'a'],
+  'Sáb': ['Sat', '周六', 'K\'uy'],
+  'Dom': ['Sun', '周日', 'Int'],
+  'Confesatorio': ['Confession', '告解日', 'Hucha willakuy'],
+  'Víspera': ['Eve', '前夜', 'Raymi ch\'isin'],
+  'Primer día': ['First day', '第一天', 'Ñawpaq p\'unchay'],
+  'Gran despedida': ['Grand farewell', '盛大告别', 'Hatun kacharpari'],
+  'Miércoles · enero 2026': ['Wednesday · January 2026', '星期三 · 2026年1月', 'Quyllurchaw · Qhapaq raymi 2026'],
+  'Jueves · enero 2026': ['Thursday · January 2026', '星期四 · 2026年1月', 'Illapachaw · Qhapaq raymi 2026'],
+  'Viernes · enero 2026': ['Friday · January 2026', '星期五 · 2026年1月', 'Ch\'askachaw · Qhapaq raymi 2026'],
+  'Sábado · enero 2026': ['Saturday · January 2026', '星期六 · 2026年1月', 'K\'uychichaw · Qhapaq raymi 2026'],
+  'Domingo · enero 2026': ['Sunday · January 2026', '星期日 · 2026年1月', 'Intichaw · Qhapaq raymi 2026'],
+  'Segundo día · Churubamba': ['Second day · Churubamba', '第二天 · 丘鲁班巴', 'Iskay kaq p\'unchay · Churubamba'],
+  'Tercer día · Gran despedida': ['Third day · Grand farewell', '第三天 · 盛大告别', 'Kimsa kaq p\'unchay · Hatun kacharpari'],
+  '1 actividad': ['1 activity', '1 项活动', '1 ruray'],
+  '3 actividades': ['3 activities', '3 项活动', '3 ruraykuna'],
+  '4 actividades': ['4 activities', '4 项活动', '4 ruraykuna'],
+  '5 actividades': ['5 activities', '5 项活动', '5 ruraykuna'],
+  '6 actividades': ['6 activities', '6 项活动', '6 ruraykuna'],
+  'Confesión de los integrantes en la Parroquia San Pedro': ['Members\' confession at San Pedro Parish', '成员在圣佩德罗堂区办告解', 'Runakunapa hucha willakuynin San Pedro yupaychana wasipi'],
+  'Concentración en el local institucional, Jr. Seichi Izumi cdra. 2': ['Gathering at the brotherhood hall, Jr. Seichi Izumi block 2', '在会所集合（Seichi Izumi 街第2段）', 'Huñunakuy tusuq huñupa wasinpi, Seichi Izumi ñan, iskay kaq k\'iti'],
+  'Primer baile, la pachahuara, en el frontis del local': ['First dance, the pachahuara, in front of the hall', '第一支舞“帕查瓦拉”，在会所门前', 'Ñawpaq tusuy, pachahuara, wasipa punkun ñawpaqpi'],
+  'Misa en honor al Niño Jesús': ['Mass in honor of the Child Jesus', '纪念圣婴耶稣的弥撒', 'Niño Jesúspaq hatun mañakuy'],
+  'Presentación y recepción de la cofradía en el barrio': ['Presentation and welcome of the brotherhood in the neighborhood', '兄弟会在街区亮相并受到迎接', 'Tusuq huñupa rikhuriynin, chaskiynin ima llaqtapi'],
+  'Números artísticos y baile social': ['Performances and social dance', '文艺表演与联欢舞会', 'Takikuna, tusuykuna, raymi tusuy ima'],
+  'Misa en la Parroquia Virgen del Carmen': ['Mass at Virgen del Carmen Parish', '在卡门圣母堂区望弥撒', 'Hatun mañakuy Virgen del Carmen yupaychana wasipi'],
+  'Adoración al Niño Jesús en el frontis de la iglesia': ['Worship of the Child Jesus in front of the church', '在教堂门前敬拜圣婴耶稣', 'Niño Jesústa yupaychay yupaychana wasipa punkun ñawpaqpi'],
+  'Entrega del trucay y de la fiesta': ['Handover of the trucay and of the festival', '交接“特鲁凯”与节庆主办权', 'Trucaypa, raymipa quykunakuynin'],
+  'Misa en la Parroquia Santa Cruz de Churubamba': ['Mass at Santa Cruz Parish in Churubamba', '在丘鲁班巴圣十字堂区望弥撒', 'Hatun mañakuy Churubambapa Santa Cruz yupaychana wasinpi'],
+  'Almuerzo de confraternidad en la Hacienda Yuncán': ['Fellowship lunch at Hacienda Yuncán', '在尤恩坎庄园共进联谊午餐', 'Hacienda Yuncánpi huñunakuspa mikhuy'],
+  'Baile y adoración en gratitud a los mayordomos': ['Dance and worship in gratitude to the sponsors (mayordomos)', '以舞蹈和敬拜感谢节庆主办人', 'Raymi apaqkunata añaychaspa tusuy, yupaychay ima'],
+  'Cena de cortesía': ['Courtesy dinner', '答谢晚宴', 'Tutapa mikhuy'],
+  'Misa en la Capilla Comboni': ['Mass at Comboni Chapel', '在孔博尼小堂望弥撒', 'Hatun mañakuy Comboni uchuy yupaychana wasipi'],
+  'Presentación en la Plaza de Armas de Huánuco': ['Performance at the Plaza de Armas of Huánuco', '在瓦努科武器广场表演', 'Huánucopa hatun pampanpi rikhuriy'],
+  'Visita al barrio San Juan Cuchillo': ['Visit to the San Juan Cuchillo neighborhood', '探访圣胡安库奇略街区', 'San Juan Cuchillo llaqtaman watukuy'],
+  'Retorno al local de fundación': ['Return to the founding hall', '返回创立会所', 'Qallarisqan wasiman kutimuy'],
+  'Gran despedida de la cofradía': ['The brotherhood\'s grand farewell', '兄弟会的盛大告别', 'Tusuq huñupa hatun kacharpariynin'],
+  'Baile social con Maxiband y Kevin y su Orquesta': ['Social dance with Maxiband and Kevin y su Orquesta', '与 Maxiband 和 Kevin y su Orquesta 联欢舞会', 'Raymi tusuy Maxiband, Kevin y su Orquesta ima kuska'],
+
+  // ---------- Galería ----------
+  'Momentos que bordamos en la memoria': [
+    'Moments we <em style="color: #F1D78A">embroider</em> into memory',
+    '我们<em style="color: #F1D78A">绣</em>进记忆的时刻',
+    'Yuyayniykupi <em style="color: #F1D78A">awasqa</em> pachakuna'],
+  'Pasa el mouse para detener · haz clic en una foto para verla en grande': ['Hover to pause · click a photo to see it larger', '鼠标悬停可暂停 · 点击照片查看大图', 'Mouseta churay sayachinapaq · rikchayta ñit\'iy hatunta qhawanapaq'],
+  'Toca una foto para verla en grande': ['Tap a photo to see it larger', '点击照片查看大图', 'Rikchayta llamiy hatunta qhawanapaq'],
+  'Reconocimiento en la Plaza de Armas de Huánuco': ['Recognition at the Plaza de Armas of Huánuco', '在瓦努科武器广场获得表彰', 'Huánucopa hatun pampanpi hatunchay'],
+  'La cofradía recibiendo un reconocimiento en la Plaza de Armas de Huánuco': ['The brotherhood receiving recognition at the Plaza de Armas of Huánuco', '兄弟会在瓦努科武器广场接受表彰', 'Tusuq huñu Huánucopa hatun pampanpi hatunchasqa'],
+  'La cofradía reunida en la víspera': ['The brotherhood gathered on the eve', '前夜齐聚的兄弟会', 'Tusuq huñu raymi ch\'isinpi huñusqa'],
+  'Integrantes de la cofradía reunidos en la calle el día de la víspera': ['Brotherhood members gathered in the street on the eve', '前夜兄弟会成员聚集在街头', 'Tusuq huñupa runankuna raymi ch\'isinpi ñanpi huñusqa'],
+  'Listos para salir': ['Ready to go out', '准备出发', 'Lluqsinapaq wakichisqa'],
+  'Pampa y corochano listos para salir': ['A Pampa and a Corochano ready to go out', '潘帕舞者与科罗查诺准备出发', 'Pampa, corochano ima lluqsinapaq wakichisqa'],
+  'Nuestro corochano travieso': ['Our mischievous Corochano', '我们调皮的科罗查诺', 'Pukllaysapa corochanoyku'],
+  'Corochano de la cofradía bailando con picardía': ['The brotherhood\'s Corochano dancing playfully', '兄弟会的科罗查诺俏皮起舞', 'Tusuq huñupa corochanon pukllaspa tusuchkan'],
+  'Abanderado en plena danza': ['Flag bearer mid-dance', '舞蹈中的旗手', 'Unancha apaq tusuypa chawpinpi'],
+  'Abanderado de traje rojo con lanza dorada en plena danza': ['Red-clad flag bearer with a golden lance, mid-dance', '身穿红衣、手持金色长矛的旗手正在起舞', 'Puka p\'achayuq unancha apaq quri chukinwan tusuchkan'],
+  'Corochano triste por la despedida': ['Corochano saddened by the farewell', '因告别而伤心的科罗查诺', 'Kacharpariymanta llakisqa corochano'],
+  'Corochano secándose las lágrimas en la noche de la despedida': ['Corochano wiping away his tears on the night of the farewell', '告别之夜擦拭眼泪的科罗查诺', 'Corochano kacharpari tutapi wiqinta pichakuchkan'],
+  'Ver en grande:': ['View larger:', '查看大图：', 'Hatunta qhaway:'],
+  'Foto ampliada': ['Enlarged photo', '放大的照片', 'Hatun rikchay'],
+  'Cerrar': ['Close', '关闭', 'Wichqay'],
+  'Foto anterior': ['Previous photo', '上一张', 'Ñawpaq rikchay'],
+  'Foto siguiente': ['Next photo', '下一张', 'Qhipa rikchay'],
+
+  // ---------- Reseñas ----------
+  'Reseñas': ['Reviews', '评价', 'Rimaykuna'],
+  'Lo que dicen quienes nos acompañan': [
+    'What those who <em class="gold">walk with us</em> say',
+    '<em class="gold">陪伴</em>我们的人怎么说',
+    'Ñuqaykuwan <em class="gold">kuska puriqkuna</em> imata ninku'],
+  'Fe, familia y tradición, contadas por quienes viven la fiesta con nosotros.': ['Faith, family and tradition, told by those who live the festival with us.', '信仰、家庭与传统——由与我们共度节庆的人讲述。', 'Iñiy, ayllu, ñawpa yachay ima, ñuqaykuwan raymita kawsaqkunapa willasqan.'],
+  'Bailar para el Niño Jesús junto a mi papá es lo más bonito que me ha dado el barrio. Cuando suena la campanilla se me olvida el cansancio y solo queda la fe.': [
+    'Dancing for the Child Jesus next to my dad is the most beautiful thing the neighborhood has given me. When the bell rings I forget how tired I am, and only faith remains.',
+    '和爸爸一起为圣婴耶稣跳舞，是街区给我最美好的礼物。铃声一响，疲惫全忘，只剩下信仰。',
+    'Taytaywan kuska Niño Jesúspaq tusuyqa llaqtaypa quwasqan aswan sumaq kawsaymi. Chilinchi waqaqtinqa sayk\'uyniy qunqakapun, iñiylla qhipan.'],
+  'Ser mayordomos fue una bendición para toda la familia. La cofradía nos recibió con cariño y nos acompañó en cada paso, como si fuéramos de la casa. Esa unión no se olvida.': [
+    'Being mayordomos (festival sponsors) was a blessing for the whole family. The brotherhood welcomed us warmly and stood by us every step of the way, as if we were family. That kind of unity is never forgotten.',
+    '担任节庆主办人，对我们全家来说是一种祝福。兄弟会热情地接纳我们，每一步都陪伴着我们，就像一家人一样。这份团结永远难忘。',
+    'Raymi apaq kayqa llapan ayllupaqmi saminchay karqan. Tusuq huñu kuyakuywan chaskiwarqanku, sapa purisqaykupi pusawarqanku, wasimasikuna hina. Chay huñunakuyqa manam qunqakunchu.'],
+  'Vine a Huánuco por la fiesta de enero y me quedé admirando a San Juan 1 Lealtad: la elegancia de sus trajes, la devoción y la alegría que se siente en cada baile.': [
+    'I came to Huánuco for the January festival and was left admiring San Juan 1 Lealtad: the elegance of their costumes, the devotion and the joy you feel in every dance.',
+    '我为了一月的节庆来到瓦努科，便被 San Juan 1 Lealtad 深深吸引：服饰的优雅、信仰的虔诚，以及每一支舞中洋溢的喜悦。',
+    'Qhapaq raymi killapi Huánucoman hamurqani, San Juan 1 Lealtadta anchata munaspa qhipakurqani: p\'achankunapa sumaq kaynin, yupaychayninku, sapa tusuypi kusikuy ima.'],
+  'Negrito pampa Integrante de la cofradía': ['<strong>Pampa Negrito</strong>Brotherhood member', '<strong>潘帕舞者</strong>兄弟会成员', '<strong>Negrito pampa</strong>Tusuq huñupa runan'],
+  'Familia mayordoma Fiesta del Niño Jesús': ['<strong>Sponsor family</strong>Festival of the Child Jesus', '<strong>主办人家庭</strong>圣婴耶稣节', '<strong>Raymi apaq ayllu</strong>Niño Jesúspa raymin'],
+  'Visitante De paso por la fiesta de enero': ['<strong>Visitor</strong>Here for the January festival', '<strong>游客</strong>一月节庆期间到访', '<strong>Watukuq</strong>Qhapaq raymi killapi purispa'],
+
+  // ---------- Únete ----------
+  'Baila con nosotros, sé mayordomo o acompáñanos en la fiesta': [
+    'Dance with us, become a sponsor or <em class="gold">join us</em> at the festival',
+    '与我们共舞、担任节庆主办人，或来节庆<em class="gold">陪伴</em>我们',
+    'Ñuqaykuwan tusuy, raymi apaq kay utaq raymipi <em class="gold">kuska kay</em>'],
+  'Recibimos a nuevos bailantes, devotos y familias que quieran ser mayordomos u oferentes. Escríbele a nuestro representante legal y te contamos cómo participar.': [
+    'We welcome new dancers, devotees and families who wish to be mayordomos (sponsors) or offerers. Write to our legal representative and we\'ll tell you how to take part.',
+    '我们欢迎新的舞者、信众，以及愿意担任节庆主办人或奉献者的家庭。请联系我们的法定代表，我们会告诉你如何参与。',
+    'Musuq tusuqkunata, iñiqkunata, raymi apaq utaq haywaq kayta munaq ayllukunatapas chaskiyku. Kamachiy rantiqniykuman qillqamuy, imaynatam yaykuyta atinki willasqaykiku.'],
+  'Escríbenos': ['Message us', '给我们留言', 'Qillqamuwayku'],
+  'Síguenos': ['Follow us', '关注我们', 'Qatiwayku'],
+
+  // ---------- Dónde ensayamos ----------
+  'Dónde ensayamos': ['Where we rehearse', '排练地点', 'Maypim yachaqakuyku'],
+  'Te esperamos en el barrio': [
+    'We\'ll be waiting for you in the <em class="gold">neighborhood</em>',
+    '我们在<em class="gold">街区</em>等你',
+    '<em class="gold">Llaqtapi</em> suyaykiku'],
+  'Nuestro local institucional está en el jirón Seichi Izumi, cuadra 2, barrio San Juan Cuchillo, Huánuco. Ahí ensayamos y nos reunimos antes de cada salida.': [
+    'Our brotherhood hall is on Jirón Seichi Izumi, block 2, in the San Juan Cuchillo neighborhood of Huánuco. That\'s where we rehearse and gather before every outing.',
+    '我们的会所位于瓦努科圣胡安库奇略街区 Seichi Izumi 街第2段。我们在那里排练，并在每次出行前集合。',
+    'Tusuq huñuykupa wasinqa Seichi Izumi ñanpi kachkan, iskay kaq k\'itipi, San Juan Cuchillo llaqtapi, Huánucopi. Chaypim yachaqakuyku, sapa lluqsiypa ñawpaqninpi huñunakuyku.'],
+  'Dirección': ['Address', '地址', 'Maypi'],
+  'Jr. Seichi Izumi cdra. 2, Huánuco': ['Jr. Seichi Izumi, block 2, Huánuco', '瓦努科 Seichi Izumi 街第2段', 'Seichi Izumi ñan, iskay kaq k\'iti, Huánuco'],
+  'Referencia': ['Landmark', '参照地标', 'Riqsichiq'],
+  'En la misma cuadra del local IBIZA': ['On the same block as the IBIZA venue', '与 IBIZA 场所在同一街段', 'IBIZA wasiwan kikin k\'itipi'],
+  'Consultas': ['Questions', '咨询', 'Tapukuykuna'],
+  'Escríbenos por WhatsApp': ['Message us on WhatsApp', '通过 WhatsApp 联系我们', 'WhatsApppi qillqamuwayku'],
+  'Cómo llegar': ['Get directions', '如何到达', 'Imaynam chayana'],
+  'Mapa del local de ensayos de San Juan 1 Lealtad': ['Map of the San Juan 1 Lealtad rehearsal hall', 'San Juan 1 Lealtad 排练场地地图', 'San Juan 1 Lealtadpa yachaqakuna wasin maypi kasqan'],
+  'Local institucional': ['Brotherhood hall', '会所', 'Tusuq huñupa wasin'],
+  'San Juan 1 Lealtad · desde 1989': ['San Juan 1 Lealtad · since 1989', 'San Juan 1 Lealtad · 始于1989年', 'San Juan 1 Lealtad · 1989 watamanta'],
+
+  // ---------- Pie de página ----------
+  'Cofradía de Negritos del barrio San Juan Cuchillo, desde 1989.': ['Negritos brotherhood of the San Juan Cuchillo neighborhood, since 1989.', '圣胡安库奇略街区的内格里托斯兄弟会，始于1989年。', 'San Juan Cuchillo llaqtapa Negritos tusuq huñun, 1989 watamanta.'],
+  'Ver en el mapa →': ['View on the map →', '在地图上查看 →', 'Maypi kasqanta qhaway →'],
+  '¿Quieres bailar o ser mayordomo?': ['Want to dance or be a sponsor?', '想跳舞或担任节庆主办人？', '¿Tusuyta utaq raymi apaq kayta munankichu?'],
+  'Escríbenos por WhatsApp →': ['Message us on WhatsApp →', '通过 WhatsApp 联系我们 →', 'WhatsApppi qillqamuwayku →'],
+  '© Cofradía de Negritos San Juan 1 Lealtad': ['© San Juan 1 Lealtad Negritos Brotherhood', '© San Juan 1 Lealtad 内格里托斯兄弟会', '© Negritos San Juan 1 Lealtad tusuq huñu'],
+  'Gracias a nuestros mayordomos, devotos y vecinos del barrio San Juan Cuchillo': ['Thanks to our sponsors, devotees and neighbors of San Juan Cuchillo', '感谢我们的主办人、信众以及圣胡安库奇略街区的邻居们', 'Añay raymi apaqniykunaman, iñiqkunaman, San Juan Cuchillo llaqtapa wasimasinkunaman ima'],
+};
+
+// ---------- Italiano: 'texto en español': 'Italiano' ----------
+const IT = {
+  'Historia': 'Storia',
+  'Cofradía': 'Confraternita',
+  'Programa': 'Programma',
+  'Galería': 'Galleria',
+  'Contacto': 'Contatti',
+  'Únete a la cofradía': 'Unisciti alla confraternita',
+  'Únete': 'Unisciti',
+  'Abrir menú': 'Apri il menu',
+  'Cerrar menú': 'Chiudi il menu',
+  'Escudo San Juan 1 Lealtad': 'Stemma di San Juan 1 Lealtad',
+  'Cofradía San Juan 1 Lealtad · Negritos de Huánuco desde 1989': 'Confraternita San Juan 1 Lealtad · Negritos di Huánuco dal 1989',
+  'Cofradía de Negritos · Barrio San Juan Cuchillo · Huánuco': 'Confraternita dei Negritos · Quartiere San Juan Cuchillo · Huánuco',
+  'Fe, unión y lealtad al Niño Jesús': 'Fede, unione e <em class="gold" style="font-weight: 600">lealtà</em><br>al Gesù Bambino',
+  'Escudo de la Cofradía San Juan 1 Lealtad, desde 1989': 'Stemma della Confraternita San Juan 1 Lealtad, dal 1989',
+  'Desde 1989, padres e hijos bailamos juntos la danza de los Negritos de Huánuco, con la devoción y la energía de los negritos de antaño.': 'Dal 1989, genitori e figli balliamo insieme la danza dei Negritos di Huánuco, con la devozione e l’energia dei negritos di un tempo.',
+  'Quiero bailar con San Juan 1': 'Voglio ballare con San Juan 1',
+  'Ver el programa': 'Vedi il programma',
+  'Fe': 'Fede',
+  'Unión': 'Unione',
+  'Lealtad': 'Lealtà',
+  'Tradición': 'Tradizione',
+  'Desde 1989': 'Dal 1989',
+  'Patrimonio Cultural de la Nación': 'Patrimonio Culturale della Nazione',
+  'Nace la cofradía en el barrio': 'Nasce la confraternita nel quartiere',
+  '5 días': '5 giorni',
+  'De fiesta, del confesatorio a la despedida': 'Di festa, dalla confessione al congedo',
+  'La danza es Patrimonio Cultural de la Nación': 'La danza diventa Patrimonio Culturale della Nazione',
+  'Los Niños Jesús vestidos de blanco, cada uno con una rosa roja': 'Le statue di Gesù Bambino vestite di bianco, ognuna con una rosa rossa',
+  'Niño Jesús, razón de nuestra fe': 'Gesù Bambino, ragione della nostra fede',
+  'años de fe': 'anni di fede',
+  'Nuestra historia': 'La nostra storia',
+  'Nacimos del sueño de los niños del barrio': 'Siamo nati dal sogno dei <em style="color: #F1D78A">bambini del quartiere</em>',
+  'En 1989, en el tradicional barrio de San Juan Cuchillo, en la cuadra 2 del jirón Seichi Izumi, los niños de la vecindad miraban con admiración a las cofradías de adultos y soñaban con adorar al Niño Jesús bailando.': 'Nel 1989, nel tradizionale quartiere di San Juan Cuchillo, all’isolato 2 di via Seichi Izumi, i bambini del vicinato guardavano con ammirazione le confraternite degli adulti e sognavano di adorare il Gesù Bambino ballando.',
+  'Familias amigas del barrio decidieron adorar al Niño Jesús de tamaño real que acababa de llegar al hogar de la familia Rojas Cabrera. Con el apoyo de padres y vecinos, el sueño se hizo realidad: al principio los trajes se alquilaban, y aun con poca economía se salía a bailar con toda la devoción.': 'Alcune famiglie amiche del quartiere decisero di adorare il Gesù Bambino a grandezza naturale appena arrivato nella casa della famiglia Rojas Cabrera. Con l’aiuto di genitori e vicini, il sogno divenne realtà: all’inizio i costumi si noleggiavano e, pur con pochi mezzi, si usciva a ballare con tutta la devozione.',
+  'El nombre Lealtad llegó por la fe, la unión y la devoción de sus integrantes. No buscamos protagonismo ni competencia: bailamos para el Niño Jesús y pasamos el legado de generación en generación.': 'Il nome <strong style="color: #F1D78A">Lealtad</strong> (Lealtà) è nato dalla fede, dall’unione e dalla devozione dei suoi membri. Non cerchiamo protagonismo né competizione: balliamo per il Gesù Bambino e tramandiamo l’eredità di generazione in generazione.',
+  'Fundadores': 'Fondatori',
+  'Junta directiva': 'Consiglio direttivo',
+  'Pdte. Rider Alvarado Cabrera Vice. Bryan A. Castañón Acosta Tes. Luis Perris Figueroa Rep. legal Orlando Gabriel Rojas Cabrera': 'Presidente Rider Alvarado Cabrera<br>Vicepresidente Bryan A. Castañón Acosta<br>Tesoriere Luis Perris Figueroa<br>Rappr. legale Orlando Gabriel Rojas Cabrera',
+  'La cofradía': 'La confraternita',
+  'Cada personaje tiene su lugar': 'Ogni personaggio ha il suo posto',
+  'Una danza nacida en el Virreinato, unida a la devoción al Niño Jesús, y declarada Patrimonio Cultural de la Nación en 2021.': 'Una danza nata nel Vicereame, unita alla devozione al Gesù Bambino e dichiarata Patrimonio Culturale della Nazione nel 2021.',
+  'Dos caporales de San Juan 1 Lealtad bailando': 'Due caporales di San Juan 1 Lealtad che ballano',
+  'Negritos pampas bailando en fila con sus penachos de colores': 'Negritos pampas che ballano in fila con i loro pennacchi colorati',
+  'La dama con sombrilla y el turco con bastón': 'La dama con l’ombrellino e il turco con il bastone',
+  'Dos guiadores de San Juan 1 Lealtad saludándose con sus penachos de colores': 'Due guide di San Juan 1 Lealtad che si salutano con i loro pennacchi colorati',
+  'Dos corochanos con sombrero alto bordado frente a la Hacienda Yuncán': 'Due corochanos con alto cappello ricamato davanti alla Hacienda Yuncán',
+  'Dos abanderados de traje rojo cruzando sus banderas': 'Due portabandiera in abito rosso che incrociano le bandiere',
+  'Cargadoras llevando en hombros el anda del Niño Jesús': 'Portatrici che reggono sulle spalle la portantina del Gesù Bambino',
+  'Caporales': 'Caporales',
+  'Negritos pampas': 'Negritos pampas',
+  'Dama y Turco': 'Dama e Turco',
+  'Guiadores': 'Guide',
+  'Corochanos': 'Corochanos',
+  'Abanderados': 'Portabandiera',
+  'Cargadoras': 'Portatrici',
+  'Encabezan y dirigen la cofradía.': 'Guidano e dirigono la confraternita.',
+  'El cuerpo de la cofradía, con máscara, cadenas y campanilla.': 'Il cuore della confraternita, con maschera, catene e campanella.',
+  'La pareja elegante que acompaña a la cofradía.': 'L’elegante coppia che accompagna la confraternita.',
+  'Guían las filas y marcan el camino.': 'Guidano le file e segnano il cammino.',
+  'De larga barba y sombrero alto bordado.': 'Con la barba lunga e l’alto cappello ricamato.',
+  'Llevan en alto el estandarte de San Juan 1 Lealtad.': 'Portano in alto lo stendardo di San Juan 1 Lealtad.',
+  'Llevan en hombros el anda del Niño Jesús.': 'Portano sulle spalle la portantina del Gesù Bambino.',
+  'Programa de fiesta': 'Programma della festa',
+  'Así vivimos la fiesta 2026': 'Così abbiamo vissuto la festa 2026',
+  '7 — 11 de enero Huánuco · Barrio San Juan Cuchillo El programa 2027 se publicará aquí.': '<span>7 — 11 gennaio</span>Huánuco · Quartiere San Juan Cuchillo<br>Il programma 2027 sarà pubblicato qui.',
+  'Días de la fiesta': 'Giorni della festa',
+  'Mié': 'Mer',
+  'Jue': 'Gio',
+  'Vie': 'Ven',
+  'Sáb': 'Sab',
+  'Dom': 'Dom',
+  'Confesatorio': 'Confessione',
+  'Víspera': 'Vigilia',
+  'Primer día': 'Primo giorno',
+  'Gran despedida': 'Gran congedo',
+  'Miércoles · enero 2026': 'Mercoledì · gennaio 2026',
+  'Jueves · enero 2026': 'Giovedì · gennaio 2026',
+  'Viernes · enero 2026': 'Venerdì · gennaio 2026',
+  'Sábado · enero 2026': 'Sabato · gennaio 2026',
+  'Domingo · enero 2026': 'Domenica · gennaio 2026',
+  'Segundo día · Churubamba': 'Secondo giorno · Churubamba',
+  'Tercer día · Gran despedida': 'Terzo giorno · Gran congedo',
+  '1 actividad': '1 attività',
+  '3 actividades': '3 attività',
+  '4 actividades': '4 attività',
+  '5 actividades': '5 attività',
+  '6 actividades': '6 attività',
+  'Confesión de los integrantes en la Parroquia San Pedro': 'Confessione dei membri nella Parrocchia di San Pedro',
+  'Concentración en el local institucional, Jr. Seichi Izumi cdra. 2': 'Raduno nella sede della confraternita, Jr. Seichi Izumi isolato 2',
+  'Primer baile, la pachahuara, en el frontis del local': 'Primo ballo, la pachahuara, davanti alla sede',
+  'Misa en honor al Niño Jesús': 'Messa in onore del Gesù Bambino',
+  'Presentación y recepción de la cofradía en el barrio': 'Presentazione e accoglienza della confraternita nel quartiere',
+  'Números artísticos y baile social': 'Spettacoli e ballo sociale',
+  'Misa en la Parroquia Virgen del Carmen': 'Messa nella Parrocchia Virgen del Carmen',
+  'Adoración al Niño Jesús en el frontis de la iglesia': 'Adorazione del Gesù Bambino davanti alla chiesa',
+  'Entrega del trucay y de la fiesta': 'Consegna del trucay e della festa',
+  'Misa en la Parroquia Santa Cruz de Churubamba': 'Messa nella Parrocchia Santa Cruz di Churubamba',
+  'Almuerzo de confraternidad en la Hacienda Yuncán': 'Pranzo di fraternità nella Hacienda Yuncán',
+  'Baile y adoración en gratitud a los mayordomos': 'Ballo e adorazione in ringraziamento ai mayordomos',
+  'Cena de cortesía': 'Cena di cortesia',
+  'Misa en la Capilla Comboni': 'Messa nella Cappella Comboni',
+  'Presentación en la Plaza de Armas de Huánuco': 'Esibizione nella Plaza de Armas di Huánuco',
+  'Visita al barrio San Juan Cuchillo': 'Visita al quartiere San Juan Cuchillo',
+  'Retorno al local de fundación': 'Ritorno alla sede di fondazione',
+  'Gran despedida de la cofradía': 'Gran congedo della confraternita',
+  'Baile social con Maxiband y Kevin y su Orquesta': 'Ballo sociale con Maxiband e Kevin y su Orquesta',
+  'Momentos que bordamos en la memoria': 'Momenti che <em style="color: #F1D78A">ricamiamo</em> nella memoria',
+  'Pasa el mouse para detener · haz clic en una foto para verla en grande': 'Passa il mouse per fermare · clicca su una foto per ingrandirla',
+  'Toca una foto para verla en grande': 'Tocca una foto per ingrandirla',
+  'Reconocimiento en la Plaza de Armas de Huánuco': 'Riconoscimento nella Plaza de Armas di Huánuco',
+  'La cofradía recibiendo un reconocimiento en la Plaza de Armas de Huánuco': 'La confraternita riceve un riconoscimento nella Plaza de Armas di Huánuco',
+  'La cofradía reunida en la víspera': 'La confraternita riunita alla vigilia',
+  'Integrantes de la cofradía reunidos en la calle el día de la víspera': 'Membri della confraternita riuniti in strada il giorno della vigilia',
+  'Listos para salir': 'Pronti per uscire',
+  'Pampa y corochano listos para salir': 'Pampa e corochano pronti per uscire',
+  'Nuestro corochano travieso': 'Il nostro corochano birichino',
+  'Corochano de la cofradía bailando con picardía': 'Il corochano della confraternita che balla con malizia',
+  'Abanderado en plena danza': 'Portabandiera in piena danza',
+  'Abanderado de traje rojo con lanza dorada en plena danza': 'Portabandiera in abito rosso con lancia dorata in piena danza',
+  'Corochano triste por la despedida': 'Corochano triste per il congedo',
+  'Corochano secándose las lágrimas en la noche de la despedida': 'Corochano che si asciuga le lacrime nella notte del congedo',
+  'Ver en grande:': 'Ingrandisci:',
+  'Foto ampliada': 'Foto ingrandita',
+  'Cerrar': 'Chiudi',
+  'Foto anterior': 'Foto precedente',
+  'Foto siguiente': 'Foto successiva',
+  'Reseñas': 'Testimonianze',
+  'Lo que dicen quienes nos acompañan': 'Cosa dice chi ci <em class="gold">accompagna</em>',
+  'Fe, familia y tradición, contadas por quienes viven la fiesta con nosotros.': 'Fede, famiglia e tradizione, raccontate da chi vive la festa con noi.',
+  'Bailar para el Niño Jesús junto a mi papá es lo más bonito que me ha dado el barrio. Cuando suena la campanilla se me olvida el cansancio y solo queda la fe.': 'Ballare per il Gesù Bambino accanto a mio papà è la cosa più bella che mi ha dato il quartiere. Quando suona la campanella dimentico la stanchezza e resta solo la fede.',
+  'Ser mayordomos fue una bendición para toda la familia. La cofradía nos recibió con cariño y nos acompañó en cada paso, como si fuéramos de la casa. Esa unión no se olvida.': 'Essere mayordomos è stata una benedizione per tutta la famiglia. La confraternita ci ha accolti con affetto e ci ha accompagnati a ogni passo, come se fossimo di casa. Un’unione così non si dimentica.',
+  'Vine a Huánuco por la fiesta de enero y me quedé admirando a San Juan 1 Lealtad: la elegancia de sus trajes, la devoción y la alegría que se siente en cada baile.': 'Sono venuto a Huánuco per la festa di gennaio e sono rimasto ad ammirare San Juan 1 Lealtad: l’eleganza dei costumi, la devozione e la gioia che si sente in ogni ballo.',
+  'Negrito pampa Integrante de la cofradía': '<strong>Negrito pampa</strong>Membro della confraternita',
+  'Familia mayordoma Fiesta del Niño Jesús': '<strong>Famiglia mayordoma</strong>Festa del Gesù Bambino',
+  'Visitante De paso por la fiesta de enero': '<strong>Visitatore</strong>Di passaggio per la festa di gennaio',
+  'Baila con nosotros, sé mayordomo o acompáñanos en la fiesta': 'Balla con noi, diventa mayordomo o <em class="gold">accompagnaci</em> alla festa',
+  'Recibimos a nuevos bailantes, devotos y familias que quieran ser mayordomos u oferentes. Escríbele a nuestro representante legal y te contamos cómo participar.': 'Accogliamo nuovi ballerini, devoti e famiglie che desiderano essere mayordomos (padrini della festa) od offerenti. Scrivi al nostro rappresentante legale e ti diremo come partecipare.',
+  'Escríbenos': 'Scrivici',
+  'Síguenos': 'Seguici',
+  'Dónde ensayamos': 'Dove proviamo',
+  'Te esperamos en el barrio': 'Ti aspettiamo nel <em class="gold">quartiere</em>',
+  'Nuestro local institucional está en el jirón Seichi Izumi, cuadra 2, barrio San Juan Cuchillo, Huánuco. Ahí ensayamos y nos reunimos antes de cada salida.': 'La nostra sede si trova in via Seichi Izumi, isolato 2, quartiere San Juan Cuchillo, Huánuco. Lì proviamo e ci riuniamo prima di ogni uscita.',
+  'Dirección': 'Indirizzo',
+  'Jr. Seichi Izumi cdra. 2, Huánuco': 'Jr. Seichi Izumi, isolato 2, Huánuco',
+  'Referencia': 'Punto di riferimento',
+  'En la misma cuadra del local IBIZA': 'Nello stesso isolato del locale IBIZA',
+  'Consultas': 'Informazioni',
+  'Escríbenos por WhatsApp': 'Scrivici su WhatsApp',
+  'Cómo llegar': 'Come arrivare',
+  'Mapa del local de ensayos de San Juan 1 Lealtad': 'Mappa della sede delle prove di San Juan 1 Lealtad',
+  'Local institucional': 'Sede della confraternita',
+  'San Juan 1 Lealtad · desde 1989': 'San Juan 1 Lealtad · dal 1989',
+  'Cofradía de Negritos del barrio San Juan Cuchillo, desde 1989.': 'Confraternita dei Negritos del quartiere San Juan Cuchillo, dal 1989.',
+  'Ver en el mapa →': 'Vedi sulla mappa →',
+  '¿Quieres bailar o ser mayordomo?': 'Vuoi ballare o diventare mayordomo?',
+  'Escríbenos por WhatsApp →': 'Scrivici su WhatsApp →',
+  '© Cofradía de Negritos San Juan 1 Lealtad': '© Confraternita dei Negritos San Juan 1 Lealtad',
+  'Gracias a nuestros mayordomos, devotos y vecinos del barrio San Juan Cuchillo': 'Grazie ai nostri mayordomos, ai devoti e ai vicini del quartiere San Juan Cuchillo',
+};
+
+const IDIOMAS = { es: ['ES', 'es'], en: ['EN', 'en'], it: ['IT', 'it'], zh: ['中文', 'zh-Hans'], qu: ['QU', 'qu'] };
+const POS = { en: 0, zh: 1, qu: 2 };
+let actual = 'es';
+const tr = (es, l = actual) => {
+  if (l === 'es' || !T[es]) return es;
+  if (l === 'it') return IT[es] ?? es;
+  return T[es][POS[l]];
+};
+window.tr = (es) => tr(es);
+
+// Texto "plano" de un elemento (los <br> y etiquetas cuentan como espacio)
+const plano = (el) => {
+  let s = '';
+  el.childNodes.forEach((n) => {
+    if (n.nodeType === 3) s += n.nodeValue;
+    else if (n.nodeName === 'BR') s += ' ';
+    else if (n.nodeType === 1 && n.nodeName.toLowerCase() !== 'svg') s += ' ' + plano(n) + ' ';
+  });
+  return s;
+};
+const norm = (s) => s.replace(/\s+/g, ' ').trim();
+
+// 1) Registrar todo lo traducible (una sola vez, en español)
+const textos = [];
+const saltar = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'svg']);
+const recorrer = (el) => {
+  if (saltar.has(el.nodeName) || el.id === 'idioma') return;
+  const k = norm(plano(el));
+  if (k && T[k]) {
+    if (!el.querySelector('svg, img')) { textos.push({ el, k, es: el.innerHTML }); return; }
+    const sueltos = [...el.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue.trim());
+    if (sueltos.length === 1 && norm(sueltos[0].nodeValue) === k) { textos.push({ nodo: sueltos[0], k, es: sueltos[0].nodeValue }); return; }
+  }
+  [...el.children].forEach(recorrer);
+};
+recorrer(document.body);
+
+const atributos = [];
+document.querySelectorAll('[alt], [aria-label], [title]').forEach((el) => {
+  ['alt', 'aria-label', 'title'].forEach((a) => {
+    const v = el.getAttribute(a);
+    if (v && T[norm(v)]) atributos.push({ el, a, k: norm(v) });
+  });
+});
+
+// Galería: textos que usa el visor y los botones de cada foto
+const fotos = typeof fuente !== 'undefined' ? fuente.map((f) => ({ alt: f.alt, texto: f.texto })) : [];
+const abrirFotos = [...document.querySelectorAll('.fr-abrir')].map((b) => ({ b, k: b.getAttribute('aria-label').replace(/^Ver en grande:\s*/, '') }));
+const tituloEs = document.title;
+
+// 2) Aplicar un idioma
+const aplicar = (l) => {
+  actual = IDIOMAS[l] ? l : 'es';
+  textos.forEach((t) => {
+    const v = tr(t.k);
+    if (t.nodo) t.nodo.nodeValue = t.es.replace(t.es.trim(), v);
+    else t.el.innerHTML = actual === 'es' ? t.es : v;
+  });
+  atributos.forEach((t) => t.el.setAttribute(t.a, tr(t.k)));
+  fotos.forEach((f, i) => { fuente[i].alt = tr(f.alt); fuente[i].texto = tr(f.texto); });
+  abrirFotos.forEach(({ b, k }) => b.setAttribute('aria-label', tr('Ver en grande:') + ' ' + tr(k)));
+  document.title = tr(tituloEs);
+  document.documentElement.lang = IDIOMAS[actual][1];
+  document.getElementById('idioma-cod').textContent = IDIOMAS[actual][0];
+  document.querySelectorAll('#idioma-menu [data-idioma]').forEach((b) => {
+    if (b.dataset.idioma === actual) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  });
+  try { localStorage.setItem('idioma', actual); } catch (e) {}
+};
+
+// 3) Selector de idioma
+const caja = document.getElementById('idioma');
+const btn = document.getElementById('idioma-btn');
+const cerrar = () => { caja.classList.remove('abierto'); btn.setAttribute('aria-expanded', 'false'); };
+btn.addEventListener('click', () => {
+  const abierto = caja.classList.toggle('abierto');
+  btn.setAttribute('aria-expanded', String(abierto));
+  if (abierto) caja.querySelector('[aria-current="true"]')?.focus();
+});
+caja.querySelectorAll('[data-idioma]').forEach((b) => b.addEventListener('click', () => { aplicar(b.dataset.idioma); cerrar(); btn.focus(); }));
+caja.addEventListener('keydown', (e) => {
+  const opciones = [...caja.querySelectorAll('[data-idioma]')];
+  const i = opciones.indexOf(document.activeElement);
+  if (e.key === 'Escape' && caja.classList.contains('abierto')) { e.stopPropagation(); cerrar(); btn.focus(); }
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && i > -1) {
+    e.preventDefault();
+    opciones[(i + (e.key === 'ArrowDown' ? 1 : -1) + opciones.length) % opciones.length].focus();
+  }
+});
+document.addEventListener('click', (e) => { if (!caja.contains(e.target)) cerrar(); });
+
+// Idioma guardado, o el del navegador la primera vez
+let inicial = 'es';
+try { inicial = localStorage.getItem('idioma') || ''; } catch (e) {}
+if (!inicial) {
+  const nav = (navigator.language || 'es').slice(0, 2).toLowerCase();
+  inicial = IDIOMAS[nav] ? nav : 'es';
+}
+if (inicial !== 'es') aplicar(inicial);
+})();
