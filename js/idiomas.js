@@ -39,6 +39,57 @@ const T = {
   'Desde 1989': ['Since 1989', '始于1989年', '1989 watamanta'],
   'Patrimonio Cultural de la Nación': ['National Cultural Heritage', '国家文化遗产', 'Perú suyupa kawsay qhapaqnin'],
 
+  // ---------- Invitaciones ----------
+  'Invitación': ['Invitation', '邀请函', 'Waqyakuy'],
+  'Invitaciones': ['Invitations', '邀请函', 'Waqyakuykuna'],
+  'Invita a alguien a vivir la fiesta con nosotros': ['Invite someone to live the festival <em class="gold">with us</em>', '邀请亲友<em class="gold">与我们</em>共度节庆', 'Pitapas raymipi kawsananpaq <em class="gold">ñuqaykuwan</em> waqyay'],
+  'Llena tus datos, elige un diseño y descarga una invitación lista para enviar por WhatsApp a tu familia y amigos.': ['Fill in your details, choose a design and download an invitation ready to send to your family and friends on WhatsApp.', '填写信息，选择设计，下载一张邀请函，通过 WhatsApp 发给家人和朋友。', 'Sutiykita qillqay, rikchayta akllay, hinaspa waqyakuyta uraykachiy, ayllukunaman masikunaman WhatsApppi apachinaykipaq.'],
+  '¿A quién invitas?': ['Who are you inviting?', '你要邀请谁？', '¿Pitataq waqyanki?'],
+  'Para': ['To', '致', 'Paypaq'],
+  'De parte de': ['From', '邀请人', 'Pimanta'],
+  'Tu personaje': ['Your character', '你的角色', 'Tusuyniykipi kayniyki'],
+  'Ej.: Familia Quispe': ['E.g.: The Quispe family', '例如：基斯佩一家', 'Qhawarina: Quispe ayllu'],
+  'Tu nombre': ['Your name', '你的名字', 'Sutiyki'],
+  'Integrante de la cofradía': ['Brotherhood member', '兄弟会成员', 'Tusuq huñupa runan'],
+  'Caporal': ['Caporal', '领舞者', 'Caporal'],
+  'Negrito pampa': ['Pampa negrito', '潘帕舞者', 'Negrito pampa'],
+  'Dama': ['Lady', '贵妇', 'Dama'],
+  'Turco': ['Turk', '土耳其人', 'Turco'],
+  'Guiador': ['Guide', '引路人', 'Pusaq'],
+  'Corochano': ['Corochano', '科罗查诺', 'Corochano'],
+  'Abanderado': ['Flag bearer', '旗手', 'Unancha apaq'],
+  'Cargadora': ['Bearer', '抬轿女', 'Apaq'],
+  'Mayordomo': ['Festival sponsor', '节庆主办人', 'Raymi apaq'],
+  'Devoto': ['Devotee', '信众', 'Iñiq'],
+  'Escribe a quién invitas': ['Write who you are inviting', '请填写你要邀请的人', 'Pitam waqyasqaykita qillqay'],
+  'Elige un mensaje': ['Choose a message', '选择一段话', 'Willakuyta akllay'],
+  'Con mucha fe y alegría te invitamos a acompañarnos en la fiesta del Niño Jesús. Ven a vivir con nosotros estos días de fe, devoción y tradición.': ['With great faith and joy, we invite you to join us at the festival of the Child Jesus. Come and share with us these days of faith, devotion and tradition.', '我们满怀信仰与喜悦，邀请你参加圣婴节。来和我们一起度过这些充满信仰、虔诚与传统的日子。', 'Hatun iñiywan kusikuywan Niño Jesuspa rayminpi ñuqaykuwan kanaykipaq waqyaykiku. Hamuy, ñuqaykuwan kay iñiy, munakuy, ñawpa kawsay p\'unchaykunata kawsanaykipaq.'],
+  'Sería un honor contar con tu presencia. Acompáñanos a bailar, rezar y celebrar al Niño Jesús junto a toda la cofradía.': ['It would be an honor to have you with us. Join us to dance, pray and celebrate the Child Jesus together with the whole brotherhood.', '若你能到来，将是我们的荣幸。和整个兄弟会一起跳舞、祈祷，共同庆祝圣婴。', 'Hamuptiykiqa ancha kusikuymi kanqa. Tusuq huñuwan kuska tusunaykipaq, mañakunaykipaq, Niño Jesusta raymichanaykipaq hamuy.'],
+  'Las campanillas ya suenan en el barrio. Ven con tu familia y comparte con nosotros la alegría de los negritos de Huánuco.': ['The little bells are already ringing in the neighborhood. Come with your family and share with us the joy of the negritos of Huánuco.', '街区里铃声已经响起。带上家人，和我们一起分享瓦努科内格里托斯的欢乐。', 'Llaqtapiqa campanillakunañam waqachkan. Aylluykiwan hamuy, Huánuco negritokunapa kusikuyninta ñuqaykuwan rakinakuy.'],
+  'Escribir el mío': ['Write my own', '自己写', 'Ñuqapa qillqasqay'],
+  'Escribe aquí tu mensaje': ['Write your message here', '在这里写下你的话', 'Kaypi willakuyniykita qillqay'],
+  'Tu mensaje': ['Your message', '你的话', 'Willakuyniyki'],
+  'Elige el diseño': ['Choose the design', '选择设计', 'Rikchayta akllay'],
+  'Morado real': ['Royal purple', '皇家紫', 'Kulli'],
+  'Esmeralda': ['Emerald', '翡翠绿', 'Qumir'],
+  'Marfil y oro': ['Ivory and gold', '象牙金', 'Yuraq quriwan'],
+  'Foto': ['Photo', '照片', 'Rikchay'],
+  'Niño Jesús': ['Child Jesus', '圣婴', 'Niño Jesús'],
+  'Vista previa de la invitación': ['Invitation preview', '邀请函预览', 'Waqyakuypa rikchaynin'],
+  'Descargar invitación': ['Download invitation', '下载邀请函', 'Waqyakuyta uraykachiy'],
+  'Compartir': ['Share', '分享', 'Rakiy'],
+  'Se guarda como imagen. Luego envíala por WhatsApp como una foto.': ['It is saved as an image. Then send it on WhatsApp as a photo.', '它会保存为图片，然后用 WhatsApp 当作照片发送。', 'Rikchay hina waqaychakun. Chaymanta WhatsApppi rikchay hina apachiy.'],
+  '¡Lista! Revisa tus descargas y envíala a quien invitas.': ['Done! Check your downloads and send it to your guest.', '完成！查看下载内容，发给你邀请的人。', '¡Listuñam! Uraykachisqaykikunata qhaway, waqyasqaykiman apachiy.'],
+  'Cofradía de Negritos': ['Negritos Brotherhood', '内格里托斯兄弟会', 'Negritos tusuq huñu'],
+  'Con mucho cariño invitamos a': ['With much love, we invite', '我们诚挚邀请', 'Sumaq munakuywan waqyayku'],
+  'Nombre del invitado': ['Guest\'s name', '受邀人姓名', 'Waqyasqapa sutin'],
+  'Fiesta del Niño Jesús · 2027': ['Festival of the Child Jesus · 2027', '圣婴节 · 2027', 'Niño Jesuspa raymin · 2027'],
+  'Víspera: jueves 7 de enero · 4:00 p. m.': ['Eve: Thursday, January 7 · 4:00 p.m.', '前夜：1月7日 星期四 · 下午4:00', 'Raymi ch\'isin: illapachaw 7 Qhapaq raymi killapi · 4:00 p. m.'],
+  'Jr. Seichi Izumi cdra. 2 · Barrio San Juan Cuchillo · Huánuco': ['Jr. Seichi Izumi, block 2 · San Juan Cuchillo · Huánuco', 'Seichi Izumi街2段 · 圣胡安库奇略 · 瓦努科', 'Jr. Seichi Izumi cdra. 2 · San Juan Cuchillo llaqta · Huánuco'],
+  'Te espera con cariño,': ['Waiting for you with love,', '满怀期待等你，', 'Munakuywan suyasunki,'],
+  'Cofradía San Juan 1 Lealtad': ['San Juan 1 Lealtad Brotherhood', 'San Juan 1 Lealtad 兄弟会', 'San Juan 1 Lealtad tusuq huñu'],
+  'Te invito a la fiesta del Niño Jesús con la Cofradía San Juan 1 Lealtad.': ['I invite you to the festival of the Child Jesus with the San Juan 1 Lealtad Brotherhood.', '我邀请你和 San Juan 1 Lealtad 兄弟会一起参加圣婴节。', 'Niño Jesuspa rayminman San Juan 1 Lealtad tusuq huñuwan waqyayki.'],
+
   // ---------- Atajos y cuenta regresiva ----------
   'Atajos': ['Shortcuts', '快捷导航', 'Utqay ñankuna'],
   'Inicio': ['Home', '首页', 'Qallariy'],
@@ -294,6 +345,55 @@ const T = {
 
 // ---------- Italiano: 'texto en español': 'Italiano' ----------
 const IT = {
+  'Invitación': 'Invito',
+  'Invitaciones': 'Inviti',
+  'Invita a alguien a vivir la fiesta con nosotros': 'Invita qualcuno a vivere la festa <em class="gold">con noi</em>',
+  'Llena tus datos, elige un diseño y descarga una invitación lista para enviar por WhatsApp a tu familia y amigos.': 'Inserisci i tuoi dati, scegli un design e scarica un invito pronto da inviare su WhatsApp a familiari e amici.',
+  '¿A quién invitas?': 'Chi inviti?',
+  'Para': 'Per',
+  'De parte de': 'Da parte di',
+  'Tu personaje': 'Il tuo personaggio',
+  'Ej.: Familia Quispe': 'Es.: Famiglia Quispe',
+  'Tu nombre': 'Il tuo nome',
+  'Integrante de la cofradía': 'Membro della confraternita',
+  'Caporal': 'Caporal',
+  'Negrito pampa': 'Negrito pampa',
+  'Dama': 'Dama',
+  'Turco': 'Turco',
+  'Guiador': 'Guida',
+  'Corochano': 'Corochano',
+  'Abanderado': 'Portabandiera',
+  'Cargadora': 'Portatrice',
+  'Mayordomo': 'Mayordomo',
+  'Devoto': 'Devoto',
+  'Escribe a quién invitas': 'Scrivi chi inviti',
+  'Elige un mensaje': 'Scegli un messaggio',
+  'Con mucha fe y alegría te invitamos a acompañarnos en la fiesta del Niño Jesús. Ven a vivir con nosotros estos días de fe, devoción y tradición.': 'Con tanta fede e gioia ti invitiamo ad accompagnarci nella festa del Gesù Bambino. Vieni a vivere con noi questi giorni di fede, devozione e tradizione.',
+  'Sería un honor contar con tu presencia. Acompáñanos a bailar, rezar y celebrar al Niño Jesús junto a toda la cofradía.': 'Sarebbe un onore averti con noi. Vieni a ballare, pregare e festeggiare il Gesù Bambino insieme a tutta la confraternita.',
+  'Las campanillas ya suenan en el barrio. Ven con tu familia y comparte con nosotros la alegría de los negritos de Huánuco.': 'Le campanelle suonano già nel quartiere. Vieni con la tua famiglia e condividi con noi la gioia dei negritos di Huánuco.',
+  'Escribir el mío': 'Scrivo il mio',
+  'Escribe aquí tu mensaje': 'Scrivi qui il tuo messaggio',
+  'Tu mensaje': 'Il tuo messaggio',
+  'Elige el diseño': 'Scegli il design',
+  'Morado real': 'Viola reale',
+  'Esmeralda': 'Smeraldo',
+  'Marfil y oro': 'Avorio e oro',
+  'Foto': 'Foto',
+  'Niño Jesús': 'Gesù Bambino',
+  'Vista previa de la invitación': 'Anteprima dell’invito',
+  'Descargar invitación': 'Scarica l’invito',
+  'Compartir': 'Condividi',
+  'Se guarda como imagen. Luego envíala por WhatsApp como una foto.': 'Si salva come immagine. Poi inviala su WhatsApp come una foto.',
+  '¡Lista! Revisa tus descargas y envíala a quien invitas.': 'Fatto! Controlla i tuoi download e invialo a chi inviti.',
+  'Cofradía de Negritos': 'Confraternita dei Negritos',
+  'Con mucho cariño invitamos a': 'Con tanto affetto invitiamo',
+  'Nombre del invitado': 'Nome dell’invitato',
+  'Fiesta del Niño Jesús · 2027': 'Festa del Gesù Bambino · 2027',
+  'Víspera: jueves 7 de enero · 4:00 p. m.': 'Vigilia: giovedì 7 gennaio · ore 16:00',
+  'Jr. Seichi Izumi cdra. 2 · Barrio San Juan Cuchillo · Huánuco': 'Jr. Seichi Izumi, isolato 2 · Quartiere San Juan Cuchillo · Huánuco',
+  'Te espera con cariño,': 'Ti aspetta con affetto,',
+  'Cofradía San Juan 1 Lealtad': 'Confraternita San Juan 1 Lealtad',
+  'Te invito a la fiesta del Niño Jesús con la Cofradía San Juan 1 Lealtad.': 'Ti invito alla festa del Gesù Bambino con la Confraternita San Juan 1 Lealtad.',
   'Toca una tarjeta para conocer a cada personaje': 'Tocca una carta per conoscere ogni personaggio',
   'Toca para volver': 'Tocca per tornare',
   'Ver descripción': 'Vedi descrizione',
@@ -507,7 +607,7 @@ const recorrer = (el) => {
   const k = norm(plano(el));
   if (k && T[k]) {
     // Si dentro hay un enlace, se traduce el enlace (no el párrafo entero) para no perder el link
-    if (!el.querySelector('svg, img, a')) { textos.push({ el, k, es: el.innerHTML }); return; }
+    if (!el.querySelector('svg, img, a, input, select, textarea')) { textos.push({ el, k, es: el.innerHTML }); return; }
     const sueltos = [...el.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue.trim());
     if (sueltos.length === 1 && norm(sueltos[0].nodeValue) === k) { textos.push({ nodo: sueltos[0], k, es: sueltos[0].nodeValue }); return; }
   }
@@ -516,8 +616,8 @@ const recorrer = (el) => {
 recorrer(document.body);
 
 const atributos = [];
-document.querySelectorAll('[alt], [aria-label], [title]').forEach((el) => {
-  ['alt', 'aria-label', 'title'].forEach((a) => {
+document.querySelectorAll('[alt], [aria-label], [title], [placeholder]').forEach((el) => {
+  ['alt', 'aria-label', 'title', 'placeholder'].forEach((a) => {
     const v = el.getAttribute(a);
     if (v && T[norm(v)]) atributos.push({ el, a, k: norm(v) });
   });

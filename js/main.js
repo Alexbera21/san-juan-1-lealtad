@@ -437,3 +437,198 @@ document.querySelectorAll('.pj').forEach((carta) => {
       .finally(() => { girando = false; });
   });
 });
+
+// ---------- Invitaciones: el integrante llena sus datos y descarga una invitación (imagen) ----------
+(() => {
+  const lienzo = document.getElementById('inv-canvas');
+  if (!lienzo) return;
+  const ctx = lienzo.getContext('2d');
+  const W = lienzo.width, H = lienzo.height;
+  const tr = (s) => (window.tr || String)(s);
+  const $ = (id) => document.getElementById(id);
+  const form = $('inv-form'), para = $('inv-para'), de = $('inv-de'), pj = $('inv-pj'), texto = $('inv-texto');
+  const nota = $('inv-nota'), error = $('inv-error'), notaBase = () => tr('Se guarda como imagen. Luego envíala por WhatsApp como una foto.');
+
+  // Diseños (colores de la marca)
+  const TEMAS = {
+    morado: { fondo: ['#3E1767', '#240C3D', '#14061F'], brillo: 'rgba(122,63,184,.55)', oro: ['#B8893A', '#F1D78A', '#FFF3C9', '#D6B25E'], oroTxt: '#F1D78A', texto: '#FAF4E6', suave: '#DCCDE8', estrella: '#2FBF71', caja: 'rgba(20,6,34,.45)', rejilla: 'rgba(214,178,94,.07)', cinta: '#2A0F45', marcoFoto: '#14061F' },
+    esmeralda: { fondo: ['#0E4031', '#082A1F', '#03140E'], brillo: 'rgba(47,191,113,.3)', oro: ['#B8893A', '#F1D78A', '#FFF3C9', '#D6B25E'], oroTxt: '#F1D78A', texto: '#FAF4E6', suave: '#CFE0D6', estrella: '#F1D78A', caja: 'rgba(3,20,14,.5)', rejilla: 'rgba(214,178,94,.07)', cinta: '#06231A', marcoFoto: '#03140E' },
+    marfil: { fondo: ['#FFFBF1', '#F6EDD8', '#EADBB8'], brillo: 'rgba(214,178,94,.35)', oro: ['#5E3E0E', '#8E6420', '#A97C2E', '#6E4A12'], oroTxt: '#8E6420', texto: '#2A0F45', suave: '#4E3B5E', estrella: '#1F9D57', caja: 'rgba(255,255,255,.5)', rejilla: 'rgba(142,100,32,.08)', cinta: '#2A0F45', marcoFoto: '#2A0F45' },
+  };
+  // Fotos: archivo y punto de interés (x, y de 0 a 1) para el recorte
+  const FOTOS = [
+    ['img/ninos-jesus.webp', .5, .35], ['img/caporales.jpg', .5, .3], ['img/negrito-campanilla.jpg', .5, .25],
+    ['img/personaje-rojo.jpg', .42, .3], ['img/dama-caballero.jpg', .5, .3], ['img/corochanos-yuncan.jpg', .5, .55],
+  ];
+  const ESQUINA = new Path2D('M2 38V15Q2 2 15 2h23M8 38V19q0-11 11-11h19M13 22q0-9 9-9');
+
+  const cargar = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  const imgs = {};
+  const imagen = (src) => (imgs[src] ||= cargar(src));
+  const valor = (n) => form.querySelector(`[name="${n}"]:checked`).value;
+
+  // Ayudas de dibujo
+  const fuente = (peso, tam, fam, it) => `${it ? 'italic ' : ''}${peso} ${tam}px ${fam === 'c' ? '"Cormorant Garamond", Georgia, serif' : 'Manrope, system-ui, sans-serif'}`;
+  const espacio = (px) => { if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; };
+  const oro = (t, y, alto) => { const g = ctx.createLinearGradient(W / 2 - 300, y - alto, W / 2 + 300, y); t.oro.forEach((c, i) => g.addColorStop(i / (t.oro.length - 1), c)); return g; };
+  const ajustar = (txt, max, peso, tam, fam, it, min) => { do { ctx.font = fuente(peso, tam, fam, it); if (ctx.measureText(txt).width <= max) break; tam -= 2; } while (tam > min); return tam; };
+  const lineas = (txt, max) => {
+    // Chino: se corta por caracteres; el resto, por palabras
+    const partes = /[\u3400-\u9fff]/.test(txt) ? [...txt] : txt.split(/\s+/);
+    const sep = /[\u3400-\u9fff]/.test(txt) ? '' : ' ';
+    const out = []; let l = '';
+    partes.forEach((p) => { const prueba = l ? l + sep + p : p; if (ctx.measureText(prueba).width > max && l) { out.push(l); l = p; } else l = prueba; });
+    if (l) out.push(l);
+    return out;
+  };
+  const arco = (x, y, w, h) => { const r = w / 2; ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, y + r); ctx.arc(x + r, y + r, r, Math.PI, 0); ctx.lineTo(x + w, y + h); ctx.closePath(); };
+  const rombo = (x, y, s, color) => { ctx.save(); ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + s * .62, y); ctx.lineTo(x, y + s); ctx.lineTo(x - s * .62, y); ctx.closePath(); ctx.fill(); ctx.restore(); };
+  const filete = (y, ancho, t) => {
+    ctx.save();
+    [-1, 1].forEach((lado) => { const g = ctx.createLinearGradient(W / 2, 0, W / 2 + lado * ancho, 0); g.addColorStop(0, t.oro[3]); g.addColorStop(1, 'rgba(214,178,94,0)'); ctx.fillStyle = g; ctx.fillRect(lado > 0 ? W / 2 + 22 : W / 2 - 22 - ancho, y - 1, ancho, 2); });
+    rombo(W / 2, y, 11, t.estrella); rombo(W / 2 - 36, y, 5, t.oro[3]); rombo(W / 2 + 36, y, 5, t.oro[3]);
+    ctx.restore();
+  };
+
+  let pendiente = 0;
+  const dibujar = async () => {
+    const t = TEMAS[valor('inv-tema')] || TEMAS.morado;
+    const [src, fx, fy] = FOTOS[+valor('inv-foto')] || FOTOS[0];
+    const [escudo, foto, grano] = await Promise.all([imagen('img/escudo-chico.png'), imagen(src), imagen('img/grano.png')]);
+    await document.fonts.ready;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); espacio(0);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+
+    // Fondo: degradado, brillo arriba, rejilla de rombos y viñeta
+    let g = ctx.createLinearGradient(0, 0, 0, H); t.fondo.forEach((c, i) => g.addColorStop(i / 2, c)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    g = ctx.createRadialGradient(W / 2, 300, 40, W / 2, 300, 720); g.addColorStop(0, t.brillo); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.strokeStyle = t.rejilla; ctx.lineWidth = 1.5; ctx.beginPath();
+    for (let k = -H; k < W + H; k += 46) { ctx.moveTo(k, 0); ctx.lineTo(k + H, H); ctx.moveTo(k + H, 0); ctx.lineTo(k, H); }
+    ctx.stroke(); ctx.restore();
+    g = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .78); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, t === TEMAS.marfil ? 'rgba(142,100,32,.18)' : 'rgba(0,0,0,.45)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // Marco dorado doble con adornos en las esquinas
+    ctx.save();
+    ctx.strokeStyle = t.oro[3]; ctx.lineWidth = 3; ctx.strokeRect(30, 30, W - 60, H - 60);
+    ctx.globalAlpha = .45; ctx.lineWidth = 1.5; ctx.strokeRect(44, 44, W - 88, H - 88);
+    ctx.globalAlpha = 1; ctx.strokeStyle = t.oroTxt; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+    [[54, 54, 1, 1], [W - 54, 54, -1, 1], [54, H - 54, 1, -1], [W - 54, H - 54, -1, -1]].forEach(([x, y, sx, sy]) => {
+      ctx.save(); ctx.translate(x, y); ctx.scale(sx * 2.3, sy * 2.3); ctx.stroke(ESQUINA); ctx.fillStyle = t.oroTxt; ctx.beginPath(); ctx.arc(13.5, 13.5, 2.2, 0, 7); ctx.fill(); ctx.restore();
+    });
+    ctx.restore();
+
+    // Cabecera: escudo y nombre de la cofradía
+    if (escudo) { const h = 128, w = h * escudo.width / escudo.height; ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 24; ctx.drawImage(escudo, W / 2 - w / 2, 78, w, h); ctx.restore(); }
+    ctx.fillStyle = t.oroTxt; ctx.font = fuente(700, 22, 'm'); espacio(9);
+    ctx.fillText(tr('Cofradía de Negritos').toUpperCase(), W / 2 + 4.5, 250); espacio(0);
+    ctx.font = fuente(700, 66, 'c'); ctx.fillStyle = oro(t, 318, 60); ctx.fillText('San Juan 1 Lealtad', W / 2, 318);
+
+    // Foto en forma de arco
+    const ax = 250, ay = 372, aw = 580, ah = 500;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; arco(ax, ay, aw, ah); ctx.fillStyle = t.marcoFoto; ctx.fill(); ctx.restore();
+    ctx.save(); arco(ax, ay, aw, ah); ctx.clip();
+    if (foto) {
+      const e = Math.max(aw / foto.width, ah / foto.height), fw = foto.width * e, fh = foto.height * e;
+      const x = Math.min(ax, Math.max(ax + aw - fw, ax + aw / 2 - fw * fx)), y = Math.min(ay, Math.max(ay + ah - fh, ay + ah / 2 - fh * fy));
+      ctx.drawImage(foto, x, y, fw, fh);
+    }
+    g = ctx.createLinearGradient(0, ay + ah * .55, 0, ay + ah); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = g; ctx.fillRect(ax, ay, aw, ah);
+    ctx.restore();
+    ctx.save(); ctx.strokeStyle = oro(t, ay + ah, ah); ctx.lineWidth = 5; arco(ax, ay, aw, ah); ctx.stroke();
+    ctx.globalAlpha = .5; ctx.strokeStyle = t.oro[3]; ctx.lineWidth = 1.5; arco(ax - 16, ay - 16, aw + 32, ah + 16); ctx.stroke(); ctx.restore();
+    rombo(W / 2, ay - 16, 13, t.oroTxt); rombo(W / 2, ay - 16, 5, t.estrella);
+
+    // Cinta "Invitación" sobre el borde de la foto
+    const cinta = tr('Invitación').toUpperCase();
+    ctx.font = fuente(700, 24, 'm'); espacio(10);
+    const cw = ctx.measureText(cinta).width + 110, cy = ay + ah;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+    ctx.beginPath(); ctx.roundRect(W / 2 - cw / 2, cy - 32, cw, 64, 32); ctx.fillStyle = oro(t, cy + 32, 64); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(W / 2 - cw / 2 + 7, cy - 25, cw - 14, 50, 25); ctx.strokeStyle = 'rgba(42,15,69,.35)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
+    ctx.fillStyle = t.cinta; ctx.textBaseline = 'middle'; ctx.fillText(cinta, W / 2 + 5, cy + 2); ctx.textBaseline = 'alphabetic'; espacio(0);
+    rombo(W / 2 - cw / 2 + 28, cy, 6, t.cinta); rombo(W / 2 + cw / 2 - 28, cy, 6, t.cinta);
+
+    // A quién se invita
+    ctx.fillStyle = t.suave; ctx.font = fuente(500, 28, 'm'); ctx.fillText(tr('Con mucho cariño invitamos a'), W / 2, 966);
+    const nombre = para.value.trim();
+    const n = nombre || tr('Nombre del invitado');
+    const tam = ajustar(n, 860, 600, 84, 'c', true, 46);
+    ctx.font = fuente(600, tam, 'c', true); ctx.fillStyle = oro(t, 1050, tam);
+    ctx.save(); if (!nombre) ctx.globalAlpha = .38; ctx.fillText(n, W / 2, 1048); ctx.restore();
+
+    // Mensaje
+    const propio = valor('inv-msj') === 'propio';
+    const msj = (propio ? texto.value.trim() : form.querySelector('[name="inv-msj"]:checked + span').textContent.trim()) || tr('Escribe aquí tu mensaje');
+    ctx.font = fuente(400, 29, 'm'); ctx.fillStyle = t.texto;
+    let ls = lineas(msj, 820); let alto = 45;
+    if (ls.length > 4) { ctx.font = fuente(400, 25, 'm'); ls = lineas(msj, 840).slice(0, 5); alto = 38; }
+    const y0 = 1100 + (4 * 45 - ls.length * alto) / 2 + 30;
+    ctx.save(); if (propio && !texto.value.trim()) ctx.globalAlpha = .4; ls.forEach((l, i) => ctx.fillText(l, W / 2, y0 + i * alto)); ctx.restore();
+
+    // Datos de la fiesta
+    const bx = 130, by = 1318, bw = W - 260, bh = 168;
+    ctx.save(); ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 22); ctx.fillStyle = t.caja; ctx.fill(); ctx.strokeStyle = t.oro[3]; ctx.globalAlpha = .55; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
+    rombo(bx, by + bh / 2, 9, t.oroTxt); rombo(bx + bw, by + bh / 2, 9, t.oroTxt);
+    ctx.font = fuente(700, 40, 'c'); ctx.fillStyle = oro(t, by + 58, 40); ctx.fillText(tr('Fiesta del Niño Jesús · 2027'), W / 2, by + 58);
+    ctx.font = fuente(600, ajustar(tr('Víspera: jueves 7 de enero · 4:00 p. m.'), bw - 60, 600, 27, 'm', false, 18), 'm'); ctx.fillStyle = t.texto; ctx.fillText(tr('Víspera: jueves 7 de enero · 4:00 p. m.'), W / 2, by + 104);
+    ctx.font = fuente(400, ajustar(tr('Jr. Seichi Izumi cdra. 2 · Barrio San Juan Cuchillo · Huánuco'), bw - 60, 400, 22, 'm', false, 15), 'm'); ctx.fillStyle = t.suave; ctx.fillText(tr('Jr. Seichi Izumi cdra. 2 · Barrio San Juan Cuchillo · Huánuco'), W / 2, by + 142);
+
+    // Firma
+    filete(1528, 150, t);
+    ctx.font = fuente(500, 24, 'm', true); ctx.fillStyle = t.suave; ctx.fillText(tr('Te espera con cariño,'), W / 2, 1574);
+    const quien = de.value.trim() || tr('Cofradía San Juan 1 Lealtad');
+    ctx.font = fuente(700, ajustar(quien, 760, 700, 44, 'c', false, 30), 'c'); ctx.fillStyle = oro(t, 1622, 44); ctx.fillText(quien, W / 2, 1622);
+    if (de.value.trim()) {
+      const rol = (pj.value ? pj.options[pj.selectedIndex].text + ' · ' : '') + 'San Juan 1 Lealtad';
+      ctx.font = fuente(700, 19, 'm'); espacio(5); ctx.fillStyle = t.oroTxt; ctx.fillText(rol.toUpperCase(), W / 2 + 2.5, 1658); espacio(0);
+    }
+
+    // Grano fino para que parezca impresa
+    if (grano) { ctx.save(); ctx.globalAlpha = .07; ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = ctx.createPattern(grano, 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore(); }
+
+    lienzo.setAttribute('aria-label', `${tr('Vista previa de la invitación')}: ${n}. ${msj} ${tr('Fiesta del Niño Jesús · 2027')}. ${tr('Víspera: jueves 7 de enero · 4:00 p. m.')}`);
+  };
+  const redibujar = () => { cancelAnimationFrame(pendiente); pendiente = requestAnimationFrame(dibujar); };
+
+  form.addEventListener('input', () => {
+    texto.hidden = valor('inv-msj') !== 'propio';
+    if (para.value.trim()) { error.hidden = true; para.removeAttribute('aria-invalid'); }
+    redibujar();
+  });
+  form.addEventListener('change', (e) => { if (e.target.value === 'propio') texto.focus(); });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  document.addEventListener('idiomacambio', () => { nota.textContent = notaBase(); redibujar(); });
+
+  // Se dibuja cuando la sección se acerca a la pantalla (así no se cargan fotos antes de tiempo)
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { dibujar(); o.disconnect(); } }, { rootMargin: '600px' }).observe(lienzo);
+
+  const listo = () => {
+    if (para.value.trim()) return true;
+    error.hidden = false; para.setAttribute('aria-invalid', 'true'); para.focus();
+    return false;
+  };
+  const archivo = async () => {
+    await dibujar();
+    const blob = await new Promise((ok) => lienzo.toBlob(ok, 'image/jpeg', .92));
+    const limpio = para.value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return new File([blob], `invitacion-san-juan-1-lealtad${limpio ? '-' + limpio : ''}.jpg`, { type: 'image/jpeg' });
+  };
+
+  $('inv-bajar').addEventListener('click', async () => {
+    if (!listo()) return;
+    const f = await archivo();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    nota.textContent = tr('¡Lista! Revisa tus descargas y envíala a quien invitas.');
+  });
+
+  // Compartir directo (celulares que lo permiten: WhatsApp, Facebook, etc.)
+  const compartir = $('inv-compartir');
+  try { if (navigator.canShare && navigator.canShare({ files: [new File(['x'], 'x.jpg', { type: 'image/jpeg' })] })) compartir.hidden = false; } catch (e) {}
+  compartir.addEventListener('click', async () => {
+    if (!listo()) return;
+    const f = await archivo();
+    try { await navigator.share({ files: [f], text: tr('Te invito a la fiesta del Niño Jesús con la Cofradía San Juan 1 Lealtad.') }); } catch (e) {}
+  });
+})();

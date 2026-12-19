@@ -33,7 +33,7 @@
 <!-- ATAJOS: barra pequeña que aparece al bajar, para saltar a cualquier sección -->
 <nav class="atajos" id="atajos" aria-label="Atajos">
 <a href="#inicio" class="atajo-ini" aria-label="Inicio"><img src="img/escudo-chico.png" alt="" width="26" height="26"></a>
-<a href="#historia" data-sec="historia">Historia</a><a href="#cofradia" data-sec="cofradia">Cofradía</a><a href="#programa" data-sec="programa">Programa</a><a href="#galeria" data-sec="galeria">Galería</a><a href="#contacto" data-sec="contacto">Contacto</a>
+<a href="#historia" data-sec="historia">Historia</a><a href="#cofradia" data-sec="cofradia">Cofradía</a><a href="#programa" data-sec="programa">Programa</a><a href="#galeria" data-sec="galeria">Galería</a><a href="#invitacion" data-sec="invitacion">Invitación</a><a href="#contacto" data-sec="contacto">Contacto</a>
 </nav>
 <div style="font-family: Manrope, system-ui, sans-serif; color: #FAF4E6; background: #06231A; width: 100%; overflow: hidden">
 
@@ -258,6 +258,81 @@
 <figure><img src="img/barbado-estandarte.jpg" alt="Corochano de la cofradía bailando con picardía"><figcaption>Nuestro corochano travieso</figcaption></figure>
 <figure><img src="img/personaje-rojo.jpg" alt="Abanderado de traje rojo con lanza dorada en plena danza"><figcaption>Abanderado en plena danza</figcaption></figure>
 <figure><img src="img/barbado-noche.jpg" alt="Corochano secándose las lágrimas en la noche de la despedida"><figcaption>Corochano triste por la despedida</figcaption></figure>
+</div>
+</section>
+
+<!-- INVITACIONES: cada integrante arma y descarga una invitación para la fiesta -->
+<section id="invitacion" class="inv">
+<div class="inv-adorno" aria-hidden="true"></div>
+<div class="sec" style="position: relative">
+<div class="rv inv-cab">
+<p class="eb">Invitaciones</p>
+<h2 class="h2">Invita a alguien a vivir la fiesta <em class="gold">con nosotros</em></h2>
+<p class="lead">Llena tus datos, elige un diseño y descarga una invitación lista para enviar por WhatsApp a tu familia y amigos.</p>
+</div>
+<div class="inv-caja">
+<form class="inv-form" id="inv-form" autocomplete="off" novalidate>
+<fieldset class="inv-paso">
+<legend><span class="inv-num" aria-hidden="true">1</span><span>¿A quién invitas?</span></legend>
+<div class="inv-campos">
+<label class="inv-campo inv-campo-ancho"><span>Para</span><input type="text" id="inv-para" maxlength="40" placeholder="Ej.: Familia Quispe" aria-describedby="inv-error"></label>
+<label class="inv-campo"><span>De parte de</span><input type="text" id="inv-de" maxlength="34" placeholder="Tu nombre"></label>
+<label class="inv-campo"><span>Tu personaje</span><select id="inv-pj">
+<option value="">Integrante de la cofradía</option>
+<option>Caporal</option>
+<option>Negrito pampa</option>
+<option>Dama</option>
+<option>Turco</option>
+<option>Guiador</option>
+<option>Corochano</option>
+<option>Abanderado</option>
+<option>Cargadora</option>
+<option>Mayordomo</option>
+<option>Devoto</option>
+</select></label>
+</div>
+<p class="inv-error" id="inv-error" hidden>Escribe a quién invitas</p>
+</fieldset>
+<fieldset class="inv-paso">
+<legend><span class="inv-num" aria-hidden="true">2</span><span>Elige un mensaje</span></legend>
+<div class="inv-mensajes">
+<label class="inv-msj"><input type="radio" name="inv-msj" value="0" checked><span>Con mucha fe y alegría te invitamos a acompañarnos en la fiesta del Niño Jesús. Ven a vivir con nosotros estos días de fe, devoción y tradición.</span></label>
+<label class="inv-msj"><input type="radio" name="inv-msj" value="1"><span>Sería un honor contar con tu presencia. Acompáñanos a bailar, rezar y celebrar al Niño Jesús junto a toda la cofradía.</span></label>
+<label class="inv-msj"><input type="radio" name="inv-msj" value="2"><span>Las campanillas ya suenan en el barrio. Ven con tu familia y comparte con nosotros la alegría de los negritos de Huánuco.</span></label>
+<label class="inv-msj inv-msj-propio"><input type="radio" name="inv-msj" value="propio"><span>Escribir el mío</span></label>
+<textarea id="inv-texto" rows="3" maxlength="170" placeholder="Escribe aquí tu mensaje" aria-label="Tu mensaje" hidden></textarea>
+</div>
+</fieldset>
+<fieldset class="inv-paso">
+<legend><span class="inv-num" aria-hidden="true">3</span><span>Elige el diseño</span></legend>
+<div class="inv-temas">
+<label class="inv-tema inv-tema-morado"><input type="radio" name="inv-tema" value="morado" checked><i aria-hidden="true"></i><span>Morado real</span></label>
+<label class="inv-tema inv-tema-esmeralda"><input type="radio" name="inv-tema" value="esmeralda"><i aria-hidden="true"></i><span>Esmeralda</span></label>
+<label class="inv-tema inv-tema-marfil"><input type="radio" name="inv-tema" value="marfil"><i aria-hidden="true"></i><span>Marfil y oro</span></label>
+</div>
+<p class="inv-sub">Foto</p>
+<div class="inv-fotos">
+<label class="inv-foto"><input type="radio" name="inv-foto" value="0" checked><img src="img/ninos-jesus.webp" alt="Niño Jesús" loading="lazy"></label>
+<label class="inv-foto"><input type="radio" name="inv-foto" value="1"><img src="img/caporales.jpg" alt="Caporales" loading="lazy"></label>
+<label class="inv-foto"><input type="radio" name="inv-foto" value="2"><img src="img/negrito-campanilla.jpg" alt="Negritos pampas" loading="lazy"></label>
+<label class="inv-foto"><input type="radio" name="inv-foto" value="3"><img src="img/personaje-rojo.jpg" alt="Abanderados" loading="lazy"></label>
+<label class="inv-foto"><input type="radio" name="inv-foto" value="4"><img src="img/dama-caballero.jpg" alt="Dama y Turco" loading="lazy"></label>
+<label class="inv-foto"><input type="radio" name="inv-foto" value="5"><img src="img/corochanos-yuncan.jpg" alt="Corochanos" loading="lazy"></label>
+</div>
+</fieldset>
+</form>
+<div class="inv-vista">
+<div class="inv-lienzo">
+<span class="mapa-esq mapa-esq-1" aria-hidden="true"></span><span class="mapa-esq mapa-esq-2" aria-hidden="true"></span><span class="mapa-esq mapa-esq-3" aria-hidden="true"></span><span class="mapa-esq mapa-esq-4" aria-hidden="true"></span>
+<canvas id="inv-canvas" width="1080" height="1720" role="img" aria-label="Vista previa de la invitación"></canvas>
+</div>
+<div class="inv-acciones">
+<button type="button" class="btn inv-bajar" id="inv-bajar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar invitación</button>
+<button type="button" class="btn inv-compartir" id="inv-compartir" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Compartir</button>
+</div>
+<p class="inv-nota" id="inv-nota" aria-live="polite">Se guarda como imagen. Luego envíala por WhatsApp como una foto.</p>
+</div>
+</div>
 </div>
 </section>
 

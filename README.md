@@ -58,3 +58,12 @@ Nota: tres fotos son de la Municipalidad Provincial de Huánuco (llevan su créd
 ## Tarjetas de personajes
 
 - Al tocar una tarjeta en "Cada personaje tiene su lugar", se voltea y muestra la descripción completa (`.pj-dorso` en `index.html`). Para cambiar una descripción, edita ese texto y su línea en `js/idiomas.js` (traducciones) y en la lista `IT` (italiano).
+
+## Invitaciones
+
+La sección **Invitaciones** (`#invitacion`) permite a cualquier integrante armar una invitación y descargarla como imagen (JPG de 1080 × 1720) para enviarla por WhatsApp. En celulares que lo permiten, también aparece el botón **Compartir**.
+
+- Se elige a quién se invita, quién invita y su personaje, un mensaje (3 listos o uno propio), el diseño (Morado real, Esmeralda o Marfil y oro) y la foto.
+- La invitación se dibuja en el navegador (`<canvas>`), en `js/main.js` (bloque "Invitaciones"). Nada se envía a ningún servidor.
+- Los colores de cada diseño están en `TEMAS`, y las fotos (con su punto de recorte) en `FOTOS`.
+- La fecha y el lugar de la invitación se traducen con las claves `'Fiesta del Niño Jesús · 2027'`, `'Víspera: jueves 7 de enero · 4:00 p. m.'` y la de la dirección en `js/idiomas.js`. Cámbialas allí cada año.
