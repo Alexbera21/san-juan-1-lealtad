@@ -632,3 +632,195 @@ document.querySelectorAll('.pj').forEach((carta) => {
     try { await navigator.share({ files: [f], text: tr('Te invito a la fiesta del Niño Jesús con la Cofradía San Juan 1 Lealtad.') }); } catch (e) {}
   });
 })();
+
+// ---------- Selector "Tu personaje" con el estilo de la página (reemplaza la lista nativa) ----------
+(() => {
+  const sel = document.getElementById('inv-pj');
+  if (!sel) return;
+  const caja = document.createElement('div');
+  caja.className = 'combo';
+  caja.innerHTML = '<button type="button" class="combo-btn" id="inv-pj-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="inv-pj-tit inv-pj-btn"><span class="combo-valor"></span><svg class="combo-flecha" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><ul class="combo-lista" role="listbox" tabindex="-1" aria-labelledby="inv-pj-tit"></ul>';
+  sel.after(caja);
+  const btn = caja.querySelector('.combo-btn'), valor = caja.querySelector('.combo-valor'), lista = caja.querySelector('.combo-lista');
+  const CHECK = '<svg class="combo-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  let activo = 0;
+
+  const pintar = () => {
+    lista.innerHTML = [...sel.options].map((o, i) => `<li role="option" id="inv-pj-op${i}" data-i="${i}" aria-selected="${i === sel.selectedIndex}"><span class="combo-rombo" aria-hidden="true"></span><span>${o.text}</span>${CHECK}</li>`).join('');
+    valor.textContent = sel.options[sel.selectedIndex].text;
+  };
+  const marcar = (i) => {
+    activo = (i + sel.options.length) % sel.options.length;
+    lista.querySelectorAll('[role=option]').forEach((li, k) => li.classList.toggle('activo', k === activo));
+    lista.setAttribute('aria-activedescendant', 'inv-pj-op' + activo);
+    lista.children[activo].scrollIntoView({ block: 'nearest' });
+  };
+  const abrir = () => {
+    caja.classList.add('abierto'); btn.setAttribute('aria-expanded', 'true');
+    // Si no hay espacio abajo, la lista se abre hacia arriba
+    const r = btn.getBoundingClientRect();
+    caja.classList.toggle('arriba', innerHeight - r.bottom < 320 && r.top > innerHeight - r.bottom);
+    marcar(sel.selectedIndex); lista.focus({ preventScroll: true });
+    requestAnimationFrame(() => { if (caja.classList.contains('abierto')) lista.focus({ preventScroll: true }); });
+  };
+  const cerrar = (foco) => { caja.classList.remove('abierto'); btn.setAttribute('aria-expanded', 'false'); if (foco) btn.focus(); };
+  const elegir = (i) => {
+    sel.selectedIndex = i; pintar();
+    sel.dispatchEvent(new Event('input', { bubbles: true }));
+    cerrar(true);
+  };
+
+  btn.addEventListener('click', () => (caja.classList.contains('abierto') ? cerrar(true) : abrir()));
+  btn.addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); abrir(); } });
+  lista.addEventListener('click', (e) => { const li = e.target.closest('[role=option]'); if (li) elegir(+li.dataset.i); });
+  lista.addEventListener('pointermove', (e) => { const li = e.target.closest('[role=option]'); if (li && +li.dataset.i !== activo) marcar(+li.dataset.i); });
+  lista.addEventListener('keydown', (e) => {
+    const n = sel.options.length;
+    if (e.key === 'ArrowDown') marcar(activo + 1);
+    else if (e.key === 'ArrowUp') marcar(activo - 1);
+    else if (e.key === 'Home') marcar(0);
+    else if (e.key === 'End') marcar(n - 1);
+    else if (e.key === 'Enter' || e.key === ' ') elegir(activo);
+    else if (e.key === 'Escape') cerrar(true);
+    else if (e.key === 'Tab') { cerrar(false); return; }
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  });
+  lista.addEventListener('focusout', (e) => { if (!caja.contains(e.relatedTarget)) cerrar(false); });
+  document.addEventListener('pointerdown', (e) => { if (!caja.contains(e.target)) cerrar(false); });
+  document.addEventListener('idiomacambio', pintar);
+  pintar();
+})();
+
+// ---------- Fondos vivos: cada sección tiene su propio fondo animado (solo se mueve cuando se ve) ----------
+(() => {
+  const secciones = [...document.querySelectorAll('[data-fondo]')];
+  if (!secciones.length || !HTMLCanvasElement.prototype.getContext) return;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const ORO = '214,178,94', ORO2 = '241,215,138', VERDE = '47,191,113', LILA = '160,110,220';
+
+  // Cada efecto: crear(w, h) prepara sus piezas; dibujar(c, w, h, t, p) pinta un cuadro (p = puntero o null)
+  const EFECTOS = {
+    // Historia: hilos dorados que ondulan como un bordado y se apartan del puntero
+    hilos: {
+      crear: (w, h) => ({ hilos: Array.from({ length: 7 }, (_, i) => ({ y: h * (.12 + i * .125), a: rnd(14, 34), k: rnd(.0035, .007), v: rnd(.25, .5), f: rnd(0, 6), cuenta: rnd(0, 1) })) }),
+      dibujar(c, w, h, t, p, e) {
+        e.hilos.forEach((l, i) => {
+          const y = (x) => {
+            let v = l.y + Math.sin(x * l.k + t * l.v + l.f) * l.a + Math.sin(x * l.k * 2.3 + t * l.v * .6) * l.a * .35;
+            if (p) { const dx = x - p.x, dy = v - p.y, d = Math.exp(-(dx * dx + dy * dy) / 26000); v += (dy >= 0 ? 1 : -1) * d * 46; }
+            return v;
+          };
+          const g = c.createLinearGradient(0, 0, w, 0);
+          g.addColorStop(0, `rgba(${ORO},0)`); g.addColorStop(.5, `rgba(${i % 3 ? ORO : VERDE},${i % 3 ? .34 : .3})`); g.addColorStop(1, `rgba(${ORO},0)`);
+          c.strokeStyle = g; c.lineWidth = i % 2 ? 1.2 : 1.8; c.setLineDash(i % 2 ? [6, 7] : []);
+          c.beginPath(); for (let x = 0; x <= w; x += 12) c.lineTo(x, y(x)); c.stroke();
+          // Cuenta (perla) que viaja por el hilo
+          const bx = ((l.cuenta + t * .035 * (1 + i % 3)) % 1.2 - .1) * w;
+          c.setLineDash([]); c.fillStyle = `rgba(${ORO2},.55)`; c.shadowColor = `rgba(${ORO2},.8)`; c.shadowBlur = 10;
+          c.beginPath(); c.arc(bx, y(bx), 2.2, 0, 7); c.fill(); c.shadowBlur = 0;
+        });
+      },
+    },
+    // Cofradía: constelación de puntos dorados que se unen (y se unen al puntero)
+    constelacion: {
+      crear: (w, h) => ({ ps: Array.from({ length: Math.min(80, Math.round(w * h / 16000)) }, () => ({ x: rnd(0, w), y: rnd(0, h), vx: rnd(-.18, .18), vy: rnd(-.18, .18), r: rnd(.8, 2), f: rnd(0, 6) })) }),
+      dibujar(c, w, h, t, p, e) {
+        const ps = e.ps;
+        ps.forEach((a) => { a.x = (a.x + a.vx + w) % w; a.y = (a.y + a.vy + h) % h; });
+        c.lineWidth = 1;
+        for (let i = 0; i < ps.length; i++) {
+          for (let j = i + 1; j < ps.length; j++) {
+            const dx = ps[i].x - ps[j].x, dy = ps[i].y - ps[j].y, d = dx * dx + dy * dy;
+            if (d < 15000) { c.strokeStyle = `rgba(${ORO},${(1 - d / 15000) * .3})`; c.beginPath(); c.moveTo(ps[i].x, ps[i].y); c.lineTo(ps[j].x, ps[j].y); c.stroke(); }
+          }
+          if (p) { const dx = ps[i].x - p.x, dy = ps[i].y - p.y, d = dx * dx + dy * dy; if (d < 34000) { c.strokeStyle = `rgba(${ORO2},${(1 - d / 34000) * .45})`; c.beginPath(); c.moveTo(ps[i].x, ps[i].y); c.lineTo(p.x, p.y); c.stroke(); } }
+        }
+        ps.forEach((a) => { c.fillStyle = `rgba(${ORO2},${.55 + Math.sin(t * 1.5 + a.f) * .3})`; c.beginPath(); c.arc(a.x, a.y, a.r, 0, 7); c.fill(); });
+      },
+    },
+    // Programa: luciérnagas verdes y doradas que suben despacio, como velas en la noche de víspera
+    luciernagas: {
+      crear: (w, h) => ({ ls: Array.from({ length: Math.min(46, Math.round(w * h / 26000)) }, () => ({ x: rnd(0, w), y: rnd(0, h), v: rnd(.15, .45), r: rnd(1.4, 3.2), f: rnd(0, 6), oro: Math.random() < .45 })) }),
+      dibujar(c, w, h, t, p, e) {
+        e.ls.forEach((l) => {
+          l.y -= l.v; if (l.y < -20) { l.y = h + 20; l.x = rnd(0, w); }
+          let x = l.x + Math.sin(t * .7 + l.f) * 18;
+          if (p) { const dx = x - p.x, dy = l.y - p.y, d = Math.hypot(dx, dy); if (d < 140) { l.x += dx / d * 1.2; l.y += dy / d * .6; } }
+          const a = .42 + Math.sin(t * 2 + l.f * 3) * .25, col = l.oro ? ORO2 : VERDE;
+          const g = c.createRadialGradient(x, l.y, 0, x, l.y, l.r * 6);
+          g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(.25, `rgba(${col},${a * .5})`); g.addColorStop(1, `rgba(${col},0)`);
+          c.fillStyle = g; c.beginPath(); c.arc(x, l.y, l.r * 6, 0, 7); c.fill();
+        });
+      },
+    },
+    // Invitaciones: destellos dorados que titilan y polvo de oro; el puntero deja una estela de estrellitas
+    destellos: {
+      crear: (w, h) => ({ es: Array.from({ length: Math.min(40, Math.round(w * h / 30000)) }, () => ({ x: rnd(0, w), y: rnd(0, h), s: rnd(4, 11), f: rnd(0, 6), v: rnd(.6, 1.4) })), polvo: Array.from({ length: 50 }, () => ({ x: rnd(0, w), y: rnd(0, h), v: rnd(.1, .35) })), estela: [], ult: null }),
+      dibujar(c, w, h, t, p, e) {
+        const estrella = (x, y, s, a, col) => {
+          c.fillStyle = `rgba(${col},${a})`; c.beginPath(); c.moveTo(x, y - s);
+          c.quadraticCurveTo(x, y, x + s * .7, y); c.quadraticCurveTo(x, y, x, y + s); c.quadraticCurveTo(x, y, x - s * .7, y); c.quadraticCurveTo(x, y, x, y - s); c.fill();
+        };
+        e.polvo.forEach((d) => { d.y += d.v; if (d.y > h) { d.y = 0; d.x = rnd(0, w); } c.fillStyle = `rgba(${ORO},.25)`; c.fillRect(d.x, d.y, 1.4, 1.4); });
+        e.es.forEach((d) => { const k = Math.max(0, Math.sin(t * d.v + d.f)); estrella(d.x, d.y, d.s * (.4 + k * .6), k * .65, k > .8 ? ORO2 : ORO); });
+        if (p && (!e.ult || Math.hypot(p.x - e.ult.x, p.y - e.ult.y) > 26)) { e.estela.push({ x: p.x + rnd(-8, 8), y: p.y + rnd(-8, 8), s: rnd(5, 10), vida: 1 }); e.ult = { ...p }; }
+        e.estela = e.estela.filter((d) => (d.vida -= .02) > 0);
+        e.estela.forEach((d) => { d.y += .3; estrella(d.x, d.y, d.s * d.vida, d.vida * .75, ORO2); });
+      },
+    },
+    // Dónde ensayamos: ondas que salen desde el mapa, como una señal de "aquí estamos"
+    ondas: {
+      crear: (w, h, sec) => {
+        const m = sec.querySelector('.mapa-marco'), r = sec.getBoundingClientRect();
+        const mr = m ? m.getBoundingClientRect() : null;
+        return { cx: mr ? mr.left - r.left + mr.width / 2 : w * .7, cy: mr ? mr.top - r.top + mr.height / 2 : h / 2 };
+      },
+      dibujar(c, w, h, t, p, e) {
+        const max = Math.hypot(w, h) * .62;
+        c.lineWidth = 1.6;
+        for (let k = 0; k < 6; k++) {
+          const f = ((t * .07 + k / 6) % 1), r = 60 + f * max, a = (1 - f) * .42;
+          c.strokeStyle = `rgba(${k % 2 ? ORO : VERDE},${a})`; c.setLineDash(k % 2 ? [3, 9] : []);
+          c.beginPath(); c.arc(e.cx, e.cy, r, 0, 7); c.stroke();
+        }
+        c.setLineDash([]);
+        if (p) { const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, 180); g.addColorStop(0, `rgba(${LILA},.14)`); g.addColorStop(1, `rgba(${LILA},0)`); c.fillStyle = g; c.fillRect(p.x - 180, p.y - 180, 360, 360); }
+      },
+    },
+  };
+
+  const vivos = [];
+  secciones.forEach((sec) => {
+    const ef = EFECTOS[sec.dataset.fondo]; if (!ef) return;
+    const cv = document.createElement('canvas');
+    cv.className = 'fondo-vivo'; cv.setAttribute('aria-hidden', 'true');
+    sec.prepend(cv);
+    const v = { sec, cv, c: cv.getContext('2d'), ef, w: 0, h: 0, e: null, p: null, visible: false };
+    const medir = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      v.w = sec.clientWidth; v.h = sec.clientHeight;
+      cv.width = v.w * dpr; cv.height = v.h * dpr; v.c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      v.e = ef.crear(v.w, v.h, sec);
+      if (quieto) cuadro(v, 0);
+    };
+    v.medir = medir;
+    new ResizeObserver(() => medir()).observe(sec);
+    const mover = (x, y) => { const r = sec.getBoundingClientRect(); v.p = { x: x - r.left, y: y - r.top }; };
+    sec.addEventListener('pointermove', (e) => mover(e.clientX, e.clientY), { passive: true });
+    sec.addEventListener('pointerleave', () => { v.p = null; });
+    sec.addEventListener('touchend', () => { v.p = null; }, { passive: true });
+    vivos.push(v);
+  });
+  const cuadro = (v, t) => { v.c.clearRect(0, 0, v.w, v.h); v.ef.dibujar(v.c, v.w, v.h, t, v.p, v.e); };
+  if (quieto) return;
+
+  const io = new IntersectionObserver((es) => es.forEach((en) => { const v = vivos.find((x) => x.sec === en.target); if (v) v.visible = en.isIntersecting; }));
+  vivos.forEach((v) => io.observe(v.sec));
+  const bucle = (ms) => {
+    if (!document.hidden) vivos.forEach((v) => { if (v.visible && v.e) cuadro(v, ms / 1000); });
+    requestAnimationFrame(bucle);
+  };
+  requestAnimationFrame(bucle);
+})();

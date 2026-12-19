@@ -35,7 +35,7 @@
 <a href="#inicio" class="atajo-ini" aria-label="Inicio"><img src="img/escudo-chico.png" alt="" width="26" height="26"></a>
 <a href="#historia" data-sec="historia">Historia</a><a href="#cofradia" data-sec="cofradia">Cofradía</a><a href="#programa" data-sec="programa">Programa</a><a href="#galeria" data-sec="galeria">Galería</a><a href="#invitacion" data-sec="invitacion">Invitación</a><a href="#contacto" data-sec="contacto">Contacto</a>
 </nav>
-<div style="font-family: Manrope, system-ui, sans-serif; color: #FAF4E6; background: #06231A; width: 100%; overflow: hidden">
+<div style="font-family: Manrope, system-ui, sans-serif; color: #FAF4E6; background: #06231A; width: 100%; overflow: hidden; overflow: clip">
 
 <!-- HERO -->
 <section id="inicio" style="position: relative; min-height: 900px; display: flex; flex-direction: column">
@@ -106,7 +106,7 @@
 
 <!-- CIFRAS -->
 <section class="cifras">
-<div class="cifras-caja rv">
+<div class="cifras-caja rv"><span class="brillo-franja" aria-hidden="true"></span>
 <div class="cifra"><p class="cifra-num gold">1989</p><p class="cifra-txt">Nace la cofradía en el barrio</p></div>
 <span class="cifra-sep" aria-hidden="true">✦</span>
 <div class="cifra"><p class="cifra-num gold">5 días</p><p class="cifra-txt">De fiesta, del confesatorio a la despedida</p></div>
@@ -116,7 +116,7 @@
 </section>
 
 <!-- HISTORIA -->
-<section id="historia" style="background: linear-gradient(180deg, #06231A, #0A2C21)">
+<section id="historia" data-fondo="hilos" style="background: linear-gradient(180deg, #06231A, #0A2C21)">
 <div class="sec" style="display: flex; flex-wrap: wrap; gap: 72px; align-items: center">
 <div class="rv" style="flex: 1 1 420px; min-width: 0; position: relative">
 <figure class="ninos" id="ninos" style="margin: 0">
@@ -148,7 +148,7 @@
 </section>
 
 <!-- COFRADÍA: PERSONAJES -->
-<section id="cofradia" style="background: radial-gradient(ellipse 80% 60% at 50% 0%, #3A1660 0%, #2A0F45 60%, #200A36 100%)">
+<section id="cofradia" data-fondo="constelacion" style="background: radial-gradient(ellipse 80% 60% at 50% 0%, #3A1660 0%, #2A0F45 60%, #200A36 100%)">
 <div class="sec">
 <div class="rv" style="text-align: center; max-width: 760px; margin: 0 auto 56px"><p class="eb" style="justify-content: center">La cofradía</p><h2 class="h2">Cada personaje tiene su lugar</h2><p class="lead" style="color: #E2D5EE">Una danza nacida en el Virreinato, unida a la devoción al Niño Jesús, y declarada Patrimonio Cultural de la Nación en 2021.</p><p class="pj-ayuda"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>Toca una tarjeta para conocer a cada personaje</p></div>
 <div class="pj-grid">
@@ -164,7 +164,7 @@
 </section>
 
 <!-- PROGRAMA -->
-<section id="programa" class="prog">
+<section id="programa" class="prog" data-fondo="luciernagas">
 <div class="prog-adorno" aria-hidden="true"></div>
 <span class="prog-anio" aria-hidden="true">2026</span>
 <div class="sec" style="position: relative">
@@ -240,6 +240,7 @@
 
 <!-- GALERÍA -->
 <section id="galeria" class="gal">
+<div class="rayos" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="sec" style="padding-bottom: 48px">
 <div class="rv gal-cab">
 <div><p class="eb">Galería</p><h2 class="h2" style="margin: 0">Momentos que <em style="color: #F1D78A">bordamos</em> en la memoria</h2></div>
@@ -262,7 +263,7 @@
 </section>
 
 <!-- INVITACIONES: cada integrante arma y descarga una invitación para la fiesta -->
-<section id="invitacion" class="inv">
+<section id="invitacion" class="inv" data-fondo="destellos">
 <div class="inv-adorno" aria-hidden="true"></div>
 <div class="sec" style="position: relative">
 <div class="rv inv-cab">
@@ -277,7 +278,7 @@
 <div class="inv-campos">
 <label class="inv-campo inv-campo-ancho"><span>Para</span><input type="text" id="inv-para" maxlength="40" placeholder="Ej.: Familia Quispe" aria-describedby="inv-error"></label>
 <label class="inv-campo"><span>De parte de</span><input type="text" id="inv-de" maxlength="34" placeholder="Tu nombre"></label>
-<label class="inv-campo"><span>Tu personaje</span><select id="inv-pj">
+<div class="inv-campo"><span id="inv-pj-tit">Tu personaje</span><select id="inv-pj" hidden>
 <option value="">Integrante de la cofradía</option>
 <option>Caporal</option>
 <option>Negrito pampa</option>
@@ -286,10 +287,8 @@
 <option>Guiador</option>
 <option>Corochano</option>
 <option>Abanderado</option>
-<option>Cargadora</option>
 <option>Mayordomo</option>
-<option>Devoto</option>
-</select></label>
+</select></div>
 </div>
 <p class="inv-error" id="inv-error" hidden>Escribe a quién invitas</p>
 </fieldset>
@@ -398,7 +397,7 @@
 </section>
 
 <!-- DÓNDE ENSAYAMOS -->
-<section id="ensayos" class="ens">
+<section id="ensayos" class="ens" data-fondo="ondas">
 <div class="ens-adorno" aria-hidden="true"></div>
 <img class="ens-escudo" src="img/escudo.png" alt="" aria-hidden="true">
 <div class="sec mapa-bloque">

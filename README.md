@@ -67,3 +67,22 @@ La sección **Invitaciones** (`#invitacion`) permite a cualquier integrante arma
 - La invitación se dibuja en el navegador (`<canvas>`), en `js/main.js` (bloque "Invitaciones"). Nada se envía a ningún servidor.
 - Los colores de cada diseño están en `TEMAS`, y las fotos (con su punto de recorte) en `FOTOS`.
 - La fecha y el lugar de la invitación se traducen con las claves `'Fiesta del Niño Jesús · 2027'`, `'Víspera: jueves 7 de enero · 4:00 p. m.'` y la de la dirección en `js/idiomas.js`. Cámbialas allí cada año.
+
+## Fondos vivos
+
+Cada sección tiene su propio fondo animado, para que se distingan entre sí. Solo se mueven cuando se ven en pantalla, reaccionan al mouse o al dedo y se quedan quietos si el teléfono tiene activado "reducir movimiento".
+
+| Sección | Fondo |
+|---|---|
+| Portada | aurora |
+| Cuenta regresiva | rejilla de puntos |
+| Cifras | brillo dorado que recorre la franja |
+| Historia (`data-fondo="hilos"`) | hilos dorados que ondulan como un bordado |
+| Cofradía (`data-fondo="constelacion"`) | constelación de puntos dorados |
+| Programa (`data-fondo="luciernagas"`) | luciérnagas verdes y doradas que suben |
+| Galería | focos de luz que giran despacio |
+| Invitaciones (`data-fondo="destellos"`) | destellos dorados, sobre fondo morado |
+| Reseñas | manchas de color que se mueven |
+| Dónde ensayamos (`data-fondo="ondas"`) | ondas que salen desde el mapa |
+
+Los efectos con `data-fondo` están en `js/main.js`, en el bloque "Fondos vivos".
