@@ -78,7 +78,7 @@ h2{margin:0;font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-style:
 :lang(zh) h2,:lang(zh) h3{font-style:normal}
 .cuando{margin:1.8mm 0 0;font-size:8.4pt;color:#CFE0D6;letter-spacing:.04em}
 .cuando b{color:#F1D78A;font-weight:700}
-.cuerpo{position:relative;flex:1;display:flex;gap:6mm;margin-top:5.5mm}
+.cuerpo{position:relative;flex:1;display:flex;gap:6mm;margin-top:4.5mm}
 .col{flex:1;display:flex;flex-direction:column;gap:3.6mm}
 .dia{border:.25mm solid rgba(214,178,94,.32);border-radius:3.5mm;padding:3mm 4mm 2.6mm;background:linear-gradient(160deg,rgba(250,244,230,.05),rgba(250,244,230,.015));break-inside:avoid}
 .dia header{display:flex;align-items:center;gap:3.2mm;padding-bottom:2.2mm;margin-bottom:1.8mm;border-bottom:.2mm solid rgba(214,178,94,.22)}
@@ -92,16 +92,25 @@ time{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:12pt;line-
 .ico{position:relative;z-index:1;width:6mm;height:6mm;border-radius:50%;border:.25mm solid #D6B25E;background:#0B2E23;display:grid;place-items:center;color:#F1D78A}
 .ico svg{width:3.2mm;height:3.2mm}
 li p{margin:0;padding-top:.8mm;font-size:8pt;line-height:1.35;color:#E3EEE8}
-.cinta{position:relative;display:flex;justify-content:center;align-items:center;gap:4mm;margin-top:5mm;padding:2.2mm 4mm;border-radius:99mm;border:.25mm solid rgba(214,178,94,.35);background:linear-gradient(90deg,rgba(42,15,69,.2),rgba(42,15,69,.85),rgba(42,15,69,.2));font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-style:italic;font-size:12.5pt;color:#F1D78A}
+.cinta{position:relative;display:flex;justify-content:center;align-items:center;gap:4mm;margin-top:3.8mm;padding:2mm 4mm;border-radius:99mm;border:.25mm solid rgba(214,178,94,.35);background:linear-gradient(90deg,rgba(42,15,69,.2),rgba(42,15,69,.85),rgba(42,15,69,.2));font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-style:italic;font-size:12.5pt;color:#F1D78A}
 :lang(zh) .cinta{font-style:normal}
 .cinta i{font-style:normal;color:#2FBF71;font-size:7pt}
-.pie{position:relative;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:5mm;margin-top:4.5mm;padding-top:3.4mm;border-top:.2mm solid rgba(214,178,94,.28);font-size:7.6pt;line-height:1.5;color:#CFE0D6}
-.pie .t{margin:0 0 1mm;font-size:6.2pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#D6B25E}
+.pie{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:3.4mm;padding:3.2mm 2mm 3.2mm;border-radius:3.5mm;border:.25mm solid rgba(214,178,94,.3);background:linear-gradient(160deg,rgba(250,244,230,.05),rgba(250,244,230,.015));text-align:center;font-size:7.6pt;line-height:1.5;color:#CFE0D6}
+.pie>div{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 3.5mm}
+.pie>div+div::before{content:'';position:absolute;left:0;top:1mm;bottom:1mm;width:.2mm;background:linear-gradient(180deg,transparent,rgba(214,178,94,.45),transparent)}
+.pie .ic{width:6.4mm;height:6.4mm;margin-bottom:1.3mm;border-radius:50%;border:.25mm solid #D6B25E;background:#0B2E23;display:grid;place-items:center;color:#F1D78A}
+.pie .ic svg{width:3.2mm;height:3.2mm}
+.pie .t{margin:0 0 1.2mm;font-size:6.2pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#D6B25E}
 .pie p{margin:0}
-.pie a{color:#F1D78A;text-decoration:none;font-weight:600}
-.pie .redes a{display:block}
+.pie .sub{margin-top:.6mm;font-size:6.9pt;color:#8FA89B}
+.pie .boton{display:inline-flex;align-items:center;gap:1.5mm;margin-top:.4mm;padding:1.3mm 3.4mm;border-radius:99mm;background:linear-gradient(120deg,#1F9D57,#2FBF71);color:#fff;font-weight:700;font-size:7.4pt;text-decoration:none}
+.pie .boton svg{width:3.2mm;height:3.2mm}
+.pie .redes{display:inline-flex;flex-direction:column;gap:.9mm;align-items:flex-start;text-align:left}
+.pie .redes a{display:inline-flex;align-items:center;gap:1.6mm;color:#FAF4E6;text-decoration:none;font-weight:600}
+.pie .redes svg{width:3.2mm;height:3.2mm;color:#F1D78A;flex:none}
 .pie .redes span{color:#8FA89B;font-weight:400}
-.final{position:relative;display:flex;justify-content:space-between;gap:4mm;margin-top:3.5mm;font-size:6.4pt;color:#8FA89B}
+.final{position:relative;display:flex;justify-content:center;align-items:center;gap:3mm;margin-top:2.6mm;font-size:6.4pt;color:#8FA89B}
+.final i{font-style:normal;color:#2FBF71;font-size:5pt}
 .final a{color:#8FA89B;text-decoration:none}
 </style></head><body><div class="hoja">
 <div class="marco"></div><span class="esq e1"></span><span class="esq e2"></span><span class="esq e3"></span><span class="esq e4"></span>
@@ -120,14 +129,14 @@ li p{margin:0;padding-top:.8mm;font-size:8pt;line-height:1.35;color:#E3EEE8}
 </div>
 <div class="cinta">${d.cinta.map(esc).join('<i>✦</i>')}</div>
 <div class="pie">
-  <div><p class="t">${esc(d.localTit)}</p><p>${esc(d.dir)}</p><p>${esc(d.refTit)}: ${esc(d.ref)}</p></div>
-  <div><p class="t">WhatsApp</p><p><a href="${d.waHref.replace(/&/g, '&amp;')}">${esc(d.waTexto)} →</a></p></div>
-  <div class="redes"><p class="t">${esc(d.siguenos)}</p>
-    <a href="https://www.facebook.com/share/1J6su4DQoR/">Facebook</a>
-    <a href="https://www.instagram.com/c.n.sanjuan1lealtad/">Instagram <span>@c.n.sanjuan1lealtad</span></a>
-    <a href="https://www.tiktok.com/@cnsanjuan1lealtad89">TikTok <span>@cnsanjuan1lealtad89</span></a></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><p class="t">${esc(d.localTit)}</p><p>${esc(d.dir)}</p><p class="sub">${esc(d.refTit)}: ${esc(d.ref)}</p></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21l1.6-4.6A9 9 0 1 1 7.6 19.4L3 21z"/><path d="M9 8.6c.2 3.2 3.2 6.2 6.4 6.4l1.1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2L9 8.6z" fill="currentColor" stroke-width="1"/></svg></span><p class="t">WhatsApp</p><a class="boton" href="${d.waHref.replace(/&/g, '&amp;')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21l1.6-4.6A9 9 0 1 1 7.6 19.4L3 21z"/><path d="M9 8.6c.2 3.2 3.2 6.2 6.4 6.4l1.1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2L9 8.6z" fill="currentColor" stroke-width="1"/></svg>${esc(d.waTexto)}</a></div>
+  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><p class="t">${esc(d.siguenos)}</p><div class="redes">
+    <a href="https://www.facebook.com/share/1J6su4DQoR/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 22v-8h2.8l.5-3.4H14V8.5c0-1 .3-1.6 1.7-1.6h1.7v-3a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.5H8V14h2.7v8H14z"/></svg>Facebook</a>
+    <a href="https://www.instagram.com/c.n.sanjuan1lealtad/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Instagram <span>@c.n.sanjuan1lealtad</span></a>
+    <a href="https://www.tiktok.com/@cnsanjuan1lealtad89"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.2 2.5c.4 2.4 1.9 4 4.3 4.2v3.3a7.6 7.6 0 0 1-4.3-1.4v6.6a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.4a2.7 2.7 0 1 0 1.8 2.5V2.5h3.2z"/></svg>TikTok <span>@cnsanjuan1lealtad89</span></a></div></div>
 </div>
-<div class="final"><span>${esc(d.copy)}</span><a href="https://alexbera21.github.io/san-juan-1-lealtad/">alexbera21.github.io/san-juan-1-lealtad</a></div>
+<div class="final"><span>${esc(d.copy)}</span><i>✦</i><a href="https://alexbera21.github.io/san-juan-1-lealtad/">alexbera21.github.io/san-juan-1-lealtad</a></div>
 </div></body></html>`;
 };
 
