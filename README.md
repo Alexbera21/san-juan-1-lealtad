@@ -36,3 +36,15 @@ Nota: tres fotos son de la Municipalidad Provincial de Huánuco (llevan su créd
 - **Si cambias un texto en español en `index.html`, cambia también su línea en `js/idiomas.js`** (con el texto nuevo exacto). Si no, ese texto se quedará en español en los otros idiomas.
 - El mensaje de WhatsApp siempre se envía en español, porque lo lee el representante legal.
 - Antes de publicar, pide que una persona que hable quechua (de preferencia de Huánuco) y otra que hable chino revisen las traducciones.
+
+## Cuenta regresiva
+
+- La fecha de la víspera está en `js/main.js` (busca `const VISPERA`), en hora de Perú: `2027-01-07T16:00:00-05:00`. `FIN_FIESTA` marca cuándo termina la fiesta.
+- El texto con la fecha ("Jueves 7 de enero · 4:00 p. m. · Huánuco") está en `index.html` y su traducción en `js/idiomas.js`. Si cambias la fecha, cambia los tres.
+- Cuando llega la víspera, el reloj se cambia solo por "¡La fiesta ya empezó!", y al terminar la fiesta por un mensaje de agradecimiento.
+
+## PDF del programa
+
+- Los PDF (uno por idioma) están en la carpeta `pdf/`. El botón "Descargar el programa" da el del idioma que la persona está viendo.
+- Se crean desde la propia página: si cambias el programa en `index.html`, vuelve a crearlos. Para eso, sirve la web en `http://127.0.0.1:5500` y ejecuta `node herramientas/generar-pdf.js` (necesita Playwright y Google Chrome).
+- Cuando publiques el programa 2027, cambia `ANIO` en `herramientas/generar-pdf.js` y el nombre de los archivos en `index.html` y `js/idiomas.js` (`programa-2026-…`).

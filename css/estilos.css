@@ -471,3 +471,53 @@ html[lang^="zh"] em{font-style:normal}
 html[lang^="zh"] .h2,html[lang^="zh"] h1{letter-spacing:.04em}
 html[lang^="zh"] blockquote,html[lang^="zh"] .res-card blockquote{font-style:normal}
 html[lang^="zh"] h1,html[lang^="zh"] .h2,html[lang^="zh"] .lead{text-wrap:balance}
+
+/* ================= BARRA DE ATAJOS (aparece al bajar) ================= */
+.atajos{position:fixed;top:14px;left:50%;z-index:45;display:flex;align-items:center;gap:2px;max-width:calc(100% - 20px);padding:5px 8px 5px 5px;border-radius:999px;border:1px solid rgba(214,178,94,.28);background:rgba(4,26,19,.72);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 14px 40px -18px rgba(0,0,0,.85);font-family:Manrope,system-ui,sans-serif;opacity:0;visibility:hidden;transform:translate(-50%,-140%);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s,visibility .45s;overflow-x:auto;scrollbar-width:none}
+.atajos::-webkit-scrollbar{display:none}
+.atajos.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.atajos.visible.escondida{opacity:0;visibility:hidden;transform:translate(-50%,-140%)}
+.atajos a{position:relative;flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;color:rgba(227,238,232,.78);font-size:13.5px;font-weight:500;text-decoration:none;white-space:nowrap;transition:color .25s,background .25s}
+@media (hover:hover){.atajos a:hover{color:#FAF4E6;background:rgba(250,244,230,.06)}}
+.atajos a:focus-visible{outline:2px solid #F1D78A;outline-offset:-2px}
+.atajos a.activo{color:#F1D78A;background:rgba(214,178,94,.12)}
+.atajos a.activo::after{content:'';position:absolute;left:50%;bottom:4px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#2FBF71}
+.atajos .atajo-ini{padding:0 6px 0 4px;margin-right:4px;border-right:1px solid rgba(214,178,94,.2);border-radius:999px 0 0 999px}
+.atajos .atajo-ini img{width:26px;height:26px;object-fit:contain;transition:transform .3s}
+.atajos .atajo-ini:hover img{transform:scale(1.08) rotate(-4deg)}
+@media (max-width:860px){
+.atajos{top:8px;padding:4px 6px 4px 4px}
+.atajos a{min-height:38px;padding:0 11px;font-size:13px}
+}
+@media (max-width:400px){.atajos a{padding:0 9px;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.atajos{transition:opacity .2s,visibility .2s}}
+
+/* ================= CUENTA REGRESIVA ================= */
+.cuenta{position:relative;padding:88px 24px 24px;background:radial-gradient(ellipse 60% 70% at 50% 40%,rgba(74,29,115,.35),transparent 70%),#06231A}
+.cuenta-caja{position:relative;max-width:980px;margin:0 auto;padding:52px 40px 56px;text-align:center;border-radius:28px;border:1px solid rgba(214,178,94,.28);background:linear-gradient(160deg,rgba(42,15,69,.55),rgba(6,35,26,.6) 60%),rgba(4,26,19,.4);box-shadow:0 40px 80px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(241,215,138,.12)}
+.cuenta-caja .mapa-esq{position:absolute}
+.cuenta-tit{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(34px,5vw,54px);line-height:1.05;margin:0 0 12px}
+.cuenta-fecha{margin:0 0 40px;color:#CFE0D6;font-size:15px;letter-spacing:.06em}
+.cuenta-reloj{display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,3vw,30px)}
+.cuenta-reloj[hidden]{display:none}
+.cuenta-u{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:clamp(64px,15vw,132px)}
+.cuenta-n{display:block;width:100%;padding:18px 8px 14px;border-radius:18px;border:1px solid rgba(214,178,94,.35);background:linear-gradient(180deg,rgba(250,244,230,.06),rgba(250,244,230,.01));font-family:'Cormorant Garamond',serif;font-feature-settings:"lnum","tnum";font-variant-numeric:lining-nums tabular-nums;font-weight:600;font-size:clamp(40px,7vw,78px);line-height:1;color:#F1D78A;text-shadow:0 0 30px rgba(214,178,94,.25)}
+.cuenta-l{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#CFE0D6}
+.cuenta-dp{align-self:center;margin-top:-26px;color:#2FBF71;font-size:14px;opacity:.8}
+.cuenta-msg{margin:0 auto;max-width:560px;font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3.4vw,32px);color:#F1D78A}
+@media (max-width:640px){
+.cuenta{padding:64px 14px 12px}
+.cuenta-caja{padding:40px 14px 42px;border-radius:22px}
+.cuenta-fecha{font-size:13.5px;margin-bottom:28px}
+.cuenta-reloj{gap:6px}
+.cuenta-u{min-width:0;flex:1;gap:8px}
+.cuenta-n{padding:14px 2px 11px;border-radius:14px;font-size:38px}
+.cuenta-l{font-size:9.5px;letter-spacing:.16em}
+.cuenta-dp{display:none}
+}
+
+/* ================= BOTÓN PDF DEL PROGRAMA ================= */
+.prog-pdf{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:44px;text-align:center}
+.prog-pdf-btn{border:1px solid #D6B25E;color:#F1D78A;background:rgba(214,178,94,.08);gap:10px}
+.prog-pdf-btn:hover{background:linear-gradient(120deg,#D6B25E,#F1D78A);color:#06231A}
+.prog-pdf-nota{margin:0;font-size:13.5px;color:#8FA89B}

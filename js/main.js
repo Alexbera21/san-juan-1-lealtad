@@ -161,6 +161,75 @@ document.querySelectorAll('.linea li').forEach((li) => {
   li.insertBefore(ico, li.querySelector('p'));
 });
 
+// ---------- Barra de atajos: aparece al pasar la portada ----------
+const atajos = document.getElementById('atajos');
+let navegando = 0; // momento del último salto desde un enlace (para no esconder la barra mientras se desplaza)
+if (atajos) {
+  const portada = document.getElementById('inicio');
+  const enlaces = [...atajos.querySelectorAll('[data-sec]')];
+  // Cada atajo se ilumina mientras se ve su sección ("Contacto" incluye también el mapa)
+  const zonas = enlaces.map((a) => [a, [document.getElementById(a.dataset.sec), a.dataset.sec === 'contacto' && document.getElementById('ensayos')].filter(Boolean)]);
+  let ultimoY = window.scrollY, activoAntes = null;
+  const actualizar = () => {
+    const y = window.scrollY;
+    const pasoPortada = y > portada.offsetHeight - 120;
+    const bajando = y > ultimoY + 4, subiendo = y < ultimoY - 4;
+    const enCelular = window.innerWidth <= 860;
+    if (!pasoPortada) atajos.classList.remove('visible', 'escondida');
+    else {
+      atajos.classList.add('visible');
+      // En celular se esconde al bajar (para no estorbar) y vuelve al subir un poco
+      if (enCelular && bajando && Date.now() - navegando > 1200) atajos.classList.add('escondida');
+      if (!enCelular || subiendo) atajos.classList.remove('escondida');
+    }
+    if (bajando || subiendo) ultimoY = y;
+    const medio = window.innerHeight * 0.4;
+    let activo = null;
+    zonas.forEach(([a, secs]) => { if (secs.some((s) => { const r = s.getBoundingClientRect(); return r.top <= medio && r.bottom > medio; })) activo = a; });
+    if (activo !== activoAntes) {
+      enlaces.forEach((a) => { a.classList.toggle('activo', a === activo); if (a === activo) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      if (activo && atajos.scrollWidth > atajos.clientWidth) atajos.scrollTo({ left: activo.offsetLeft - atajos.clientWidth / 2 + activo.offsetWidth / 2, behavior: 'smooth' });
+      activoAntes = activo;
+    }
+  };
+  let pendiente = false;
+  window.addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; actualizar(); }); } }, { passive: true });
+  window.addEventListener('resize', actualizar);
+  atajos.addEventListener('focusin', () => atajos.classList.remove('escondida'));
+  actualizar();
+}
+
+// ---------- Cuenta regresiva para la víspera ----------
+// Para la próxima fiesta, cambia esta fecha (hora de Perú, -05:00) y el texto de la fecha en index.html
+const VISPERA = new Date('2027-01-07T16:00:00-05:00');
+const FIN_FIESTA = new Date('2027-01-12T00:00:00-05:00'); // después de la gran despedida
+const reloj = document.getElementById('cuenta-reloj');
+if (reloj) {
+  const msg = document.getElementById('cuenta-msg');
+  const nums = Object.fromEntries([...reloj.querySelectorAll('[data-u]')].map((n) => [n.dataset.u, n]));
+  const dos = (n) => String(n).padStart(2, '0');
+  let timer = null;
+  const pintar = () => {
+    const ahora = Date.now();
+    const falta = VISPERA - ahora;
+    if (falta > 0) {
+      const s = Math.floor(falta / 1000);
+      const valores = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
+      Object.entries(valores).forEach(([u, v]) => { const t = u === 'd' ? String(v) : dos(v); if (nums[u].textContent !== t) nums[u].textContent = t; });
+      return;
+    }
+    // Ya llegó la víspera: cambia el reloj por un mensaje
+    clearInterval(timer);
+    reloj.hidden = true;
+    msg.hidden = false;
+    msg.dataset.es = ahora < FIN_FIESTA ? '¡La fiesta ya empezó! Te esperamos en el barrio.' : 'Gracias por acompañarnos en la fiesta 2027. Pronto anunciaremos la próxima.';
+    msg.textContent = (window.tr || String)(msg.dataset.es);
+  };
+  pintar();
+  timer = setInterval(pintar, 1000);
+  document.addEventListener('idiomacambio', () => { if (msg.dataset.es) msg.textContent = (window.tr || String)(msg.dataset.es); });
+}
+
 // ---------- Menú: lleva justo al título de cada sección ----------
 document.querySelectorAll('a[href^="#"]').forEach((a) => {
   a.addEventListener('click', (e) => {
@@ -174,8 +243,9 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
     const cont = seccion.querySelector('.sec');
     if (id !== '#inicio' && cont) {
       const tops = [...cont.children].map((c) => c.getBoundingClientRect().top);
-      y = Math.min(...tops) - 36;
+      y = Math.min(...tops) - 36 - (atajos ? atajos.offsetHeight + 12 : 0); // deja sitio para la barra de atajos
     }
+    navegando = Date.now();
     window.scrollTo({ top: window.scrollY + y, behavior: sinMovimiento ? 'auto' : 'smooth' });
     history.pushState(null, '', id);
   });

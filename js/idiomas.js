@@ -39,6 +39,24 @@ const T = {
   'Desde 1989': ['Since 1989', '始于1989年', '1989 watamanta'],
   'Patrimonio Cultural de la Nación': ['National Cultural Heritage', '国家文化遗产', 'Perú suyupa kawsay qhapaqnin'],
 
+  // ---------- Atajos y cuenta regresiva ----------
+  'Atajos': ['Shortcuts', '快捷导航', 'Utqay ñankuna'],
+  'Inicio': ['Home', '首页', 'Qallariy'],
+  'Fiesta 2027': ['2027 Festival', '2027年节庆', '2027 raymi'],
+  'Falta poco para la víspera': [
+    'The <em class="gold">eve</em> is almost here',
+    '<em class="gold">前夜</em>即将到来',
+    '<em class="gold">Raymi ch\'isin</em> hichpamuchkanña'],
+  'Jueves 7 de enero · 4:00 p. m. · Huánuco': ['Thursday, January 7 · 4:00 p.m. · Huánuco', '1月7日 星期四 · 下午4:00 · 瓦努科', 'Illapachaw 7 Qhapaq raymi killapi · 4:00 p. m. · Huánuco'],
+  'Días': ['Days', '天', 'P\'unchay'],
+  'Horas': ['Hours', '小时', 'Ura'],
+  'Minutos': ['Minutes', '分钟', 'Minutu'],
+  'Segundos': ['Seconds', '秒', 'Sikundu'],
+  '¡La fiesta ya empezó! Te esperamos en el barrio.': ['The festival has begun! We\'ll be waiting for you in the neighborhood.', '节庆已经开始！我们在街区等你。', '¡Raymiqa qallarinña! Llaqtapi suyaykiku.'],
+  'Gracias por acompañarnos en la fiesta 2027. Pronto anunciaremos la próxima.': ['Thank you for joining us at the 2027 festival. We will announce the next one soon.', '感谢你参加2027年的节庆。我们很快会公布下一届的日期。', 'Añay 2027 raymipi ñuqaykuwan kasqaykimanta. Qhipa raymitaqa ñaqhamanmi willasaqku.'],
+  'Descargar el programa (PDF)': ['Download the program (PDF)', '下载节目单（PDF）', 'Raymi ruraykunata uraykachiy (PDF)'],
+  'Guárdalo en tu celular y míralo cuando quieras.': ['Save it on your phone and check it anytime.', '保存到手机，随时查看。', 'Waqaychay, munasqaykipi qhawanaykipaq.'],
+
   // ---------- Cifras ----------
   'Nace la cofradía en el barrio': ['The brotherhood is born in the neighborhood', '兄弟会在街区诞生', 'Tusuq huñu llaqtapi paqarin'],
   '5 días': ['5 days', '5 天', '5 p\'unchay'],
@@ -243,6 +261,19 @@ const T = {
 
 // ---------- Italiano: 'texto en español': 'Italiano' ----------
 const IT = {
+  'Atajos': 'Scorciatoie',
+  'Inicio': 'Inizio',
+  'Fiesta 2027': 'Festa 2027',
+  'Falta poco para la víspera': 'Manca poco alla <em class="gold">vigilia</em>',
+  'Jueves 7 de enero · 4:00 p. m. · Huánuco': 'Giovedì 7 gennaio · ore 16:00 · Huánuco',
+  'Días': 'Giorni',
+  'Horas': 'Ore',
+  'Minutos': 'Minuti',
+  'Segundos': 'Secondi',
+  '¡La fiesta ya empezó! Te esperamos en el barrio.': 'La festa è iniziata! Ti aspettiamo nel quartiere.',
+  'Gracias por acompañarnos en la fiesta 2027. Pronto anunciaremos la próxima.': 'Grazie per averci accompagnato alla festa 2027. Presto annunceremo la prossima.',
+  'Descargar el programa (PDF)': 'Scarica il programma (PDF)',
+  'Guárdalo en tu celular y míralo cuando quieras.': 'Salvalo sul telefono e consultalo quando vuoi.',
   'Historia': 'Storia',
   'Cofradía': 'Confraternita',
   'Programa': 'Programma',
@@ -432,7 +463,8 @@ const recorrer = (el) => {
   if (saltar.has(el.nodeName) || el.id === 'idioma') return;
   const k = norm(plano(el));
   if (k && T[k]) {
-    if (!el.querySelector('svg, img')) { textos.push({ el, k, es: el.innerHTML }); return; }
+    // Si dentro hay un enlace, se traduce el enlace (no el párrafo entero) para no perder el link
+    if (!el.querySelector('svg, img, a')) { textos.push({ el, k, es: el.innerHTML }); return; }
     const sueltos = [...el.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue.trim());
     if (sueltos.length === 1 && norm(sueltos[0].nodeValue) === k) { textos.push({ nodo: sueltos[0], k, es: sueltos[0].nodeValue }); return; }
   }
@@ -465,6 +497,9 @@ const aplicar = (l) => {
   fotos.forEach((f, i) => { fuente[i].alt = tr(f.alt); fuente[i].texto = tr(f.texto); });
   abrirFotos.forEach(({ b, k }) => b.setAttribute('aria-label', tr('Ver en grande:') + ' ' + tr(k)));
   document.title = tr(tituloEs);
+  const pdf = document.getElementById('prog-pdf');
+  if (pdf) pdf.setAttribute('href', `pdf/programa-2026-${actual}.pdf`);
+  document.dispatchEvent(new Event('idiomacambio'));
   document.documentElement.lang = IDIOMAS[actual][1];
   document.getElementById('idioma-cod').textContent = IDIOMAS[actual][0];
   document.querySelectorAll('#idioma-menu [data-idioma]').forEach((b) => {
