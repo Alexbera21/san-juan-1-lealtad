@@ -54,3 +54,7 @@ Nota: tres fotos son de la Municipalidad Provincial de Huánuco (llevan su créd
 - **Intro del escudo**: sale solo la primera vez que alguien abre la página en cada visita. No aparece si la persona tiene activado "reducir movimiento" en su celular o computadora.
 - **Barra dorada de carga** arriba, **esqueletos con brillo** mientras cargan las fotos y el mapa, **aurora** en la portada, **manchas de color** en Reseñas, **rejilla de puntos** en la cuenta regresiva (reaccionan al mouse o al dedo), **pie "bordado"** (tramado de dos colores) y **grano de película** suave en toda la página (`img/grano.png`).
 - Todos los efectos se detienen si la persona tiene activado "reducir movimiento".
+
+## Tarjetas de personajes
+
+- Al tocar una tarjeta en "Cada personaje tiene su lugar", se voltea y muestra la descripción completa (`.pj-dorso` en `index.html`). Para cambiar una descripción, edita ese texto y su línea en `js/idiomas.js` (traducciones) y en la lista `IT` (italiano).

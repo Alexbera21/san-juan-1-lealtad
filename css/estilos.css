@@ -586,3 +586,51 @@ body::after{content:'';position:fixed;inset:-50%;z-index:90;pointer-events:none;
 @media (prefers-reduced-motion:reduce){
 .aurora i,.mesh i,.esqueleto,body::after{animation:none}
 }
+
+/* ================= PERSONAJES: TARJETAS QUE SE VOLTEAN ================= */
+.pj-ayuda{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;padding:8px 16px;border-radius:999px;border:1px solid rgba(214,178,94,.3);background:rgba(250,244,230,.04);font-size:13px;color:#E2D5EE}
+.pj-ayuda svg{color:#F1D78A}
+.pj-voltear{position:absolute;inset:0;z-index:3;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer}
+.pj-voltear:focus-visible{outline:2px solid #F1D78A;outline-offset:-4px}
+.pj-giro{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(241,215,138,.55);background:rgba(24,7,40,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#F1D78A;transition:transform .5s cubic-bezier(.2,.7,.2,1),background .3s}
+@media (hover:hover){.pj:hover .pj-giro{transform:rotate(-180deg);background:rgba(214,178,94,.25)}}
+.pj-dorso{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:30px 30px 26px;overflow-y:auto;scrollbar-width:none;visibility:hidden;background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(74,29,115,.85),transparent 70%),linear-gradient(165deg,#2A0F45,#160626 75%)}
+.pj-dorso::-webkit-scrollbar{display:none}
+.pj-dorso::before{content:'';position:absolute;right:0;bottom:0;width:140px;height:165px;background:url(../img/escudo-chico.png) 30px 30px/170px auto no-repeat;opacity:.07;pointer-events:none}
+.pj-dorso::after{content:'';position:absolute;inset:9px;border:1px solid rgba(214,178,94,.25);border-radius:14px;pointer-events:none}
+.pj.volteada .pj-dorso{visibility:visible}
+.pj.volteada .pj-txt{visibility:hidden}
+.pj.volteada .pj-giro{background:rgba(214,178,94,.2)}
+.pj-dorso .pj-n{margin:0}
+.pj-dorso-tit{display:block !important;margin:0 !important;max-height:none !important;opacity:1 !important;font-family:'Cormorant Garamond',serif;font-size:30px !important;font-weight:600;line-height:1.05 !important;color:#F1D78A !important}
+.pj .pj-dorso .pj-dorso-txt{display:block;max-height:none;opacity:1;margin:6px 0 0;font-size:15.5px;line-height:1.65;color:#EDE3F5}
+.pj-volver{margin-top:12px;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(226,213,238,.55)}
+.pj-caporales .pj-dorso{padding:48px 52px 40px}
+.pj-caporales .pj-dorso-tit{font-size:44px !important}
+.pj-caporales .pj-dorso .pj-dorso-txt{font-size:19px;line-height:1.7}
+@media (max-width:640px){
+.pj-giro{top:10px;right:10px;width:30px;height:30px}
+.pj-giro svg{width:13px;height:13px}
+.pj-dorso,.pj-caporales .pj-dorso{justify-content:flex-start;padding:18px 16px 16px;gap:2px}
+.pj-dorso::after{inset:6px;border-radius:12px}
+.pj-dorso-tit,.pj-caporales .pj-dorso-tit{font-size:21px !important}
+.pj .pj-dorso .pj-dorso-txt,.pj-caporales .pj-dorso .pj-dorso-txt{display:block;margin-top:4px;font-size:13px;line-height:1.5}
+.pj-volver{margin-top:8px;font-size:9px;letter-spacing:.14em}
+.pj-ayuda{font-size:12px;padding:7px 14px}
+}
+/* Que el texto nunca se encoja: si no entra, la cara de atrás se desplaza */
+.pj-dorso>*{flex-shrink:0}
+.pj .pj-dorso .pj-dorso-txt{overflow:visible}
+/* Tarjetas pequeñas en computadora: letra algo menor */
+.pj-dama .pj-dorso,.pj-guiadores .pj-dorso,.pj-corochano .pj-dorso,.pj-abanderados .pj-dorso{padding:24px 22px 20px}
+.pj-dama .pj-dorso-tit,.pj-guiadores .pj-dorso-tit,.pj-corochano .pj-dorso-tit,.pj-abanderados .pj-dorso-tit{font-size:26px !important}
+.pj.pj-dama .pj-dorso .pj-dorso-txt,.pj.pj-guiadores .pj-dorso .pj-dorso-txt,.pj.pj-corochano .pj-dorso .pj-dorso-txt,.pj.pj-abanderados .pj-dorso .pj-dorso-txt{font-size:14px;line-height:1.55}
+/* Celular: al voltear, la tarjeta pequeña ocupa todo el ancho para que se lea cómodo */
+@media (max-width:640px){
+/* Las tarjetas chicas van de a dos; si una se voltea, ambas pasan a todo el ancho (así no queda un hueco) */
+.pj-grid:has(.pj-dama.volteada,.pj-guiadores.volteada) :is(.pj-dama,.pj-guiadores),
+.pj-grid:has(.pj-corochano.volteada,.pj-abanderados.volteada) :is(.pj-corochano,.pj-abanderados){grid-column:span 2}
+.pj .pj-dorso{justify-content:center;padding:18px 18px 16px}
+.pj.pj-dama .pj-dorso .pj-dorso-txt,.pj.pj-guiadores .pj-dorso .pj-dorso-txt,.pj.pj-corochano .pj-dorso .pj-dorso-txt,.pj.pj-abanderados .pj-dorso .pj-dorso-txt{font-size:13.5px;line-height:1.5}
+.pj-dama .pj-dorso-tit,.pj-guiadores .pj-dorso-tit,.pj-corochano .pj-dorso-tit,.pj-abanderados .pj-dorso-tit{font-size:22px !important}
+}

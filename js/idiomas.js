@@ -57,6 +57,39 @@ const T = {
   'Descargar el programa (PDF)': ['Download the program (PDF)', '下载节目单（PDF）', 'Raymi ruraykunata uraykachiy (PDF)'],
   'Guárdalo en tu celular y míralo cuando quieras.': ['Save it on your phone and check it anytime.', '保存到手机，随时查看。', 'Waqaychay, munasqaykipi qhawanaykipaq.'],
 
+  // ---------- Tarjetas de personajes (cara de atrás) ----------
+  'Toca una tarjeta para conocer a cada personaje': ['Tap a card to meet each character', '点击卡片，认识每个角色', 'Sapanka runata riqsinaykipaq rikchayta llamiy'],
+  'Toca para volver': ['Tap to flip back', '点击返回', 'Kutinapaq llamiy'],
+  'Ver descripción': ['See description', '查看介绍', 'Willakuyninta qhaway'],
+  'Son los guías mayores de la cofradía. Van al frente, marcan el paso de la danza y anuncian cada cambio, cuidando el orden y la disciplina de todos los negritos durante la fiesta.': [
+    'They are the brotherhood\'s chief leaders. They dance at the front, set the pace and announce every change in the dance, keeping all the negritos in order throughout the festival.',
+    '他们是兄弟会的首领。他们走在队伍最前面，掌握舞蹈的节奏并发出每一次变换的信号，在整个节庆中维护所有舞者的秩序。',
+    'Tusuq huñupa hatun pusaqninkunam. Ñawpaqpi purinku, tusuypa purinanta rikuchinku, sapa tikrakuytataq willanku, llapan negritokunata raymi pachapi allinta kamachispa.'],
+  'Son el corazón de la cofradía. Con máscara, cadenas y campanilla, bailan en dos filas al ritmo de la banda, con la alegría y la fe de los negritos de antaño.': [
+    'They are the heart of the brotherhood. With mask, chains and bell, they dance in two lines to the rhythm of the band, with the joy and faith of the negritos of old.',
+    '他们是兄弟会的核心。他们戴着面具和锁链，手持铃铛，随着乐队的节奏排成两列起舞，传承昔日舞者的欢乐与信仰。',
+    'Tusuq huñupa sunqunmi. Saynatayuq, q\'illay waskhayuq, chilinchiyuq, iskay sinripi tusunku bandapa takinman hina, ñawpa negritokuna hina kusikuywan iñiywan.'],
+  'La pareja elegante de la cofradía. La dama, con su sombrilla, y el turco, con su bastón, bailan con galantería y le dan a la comparsa un toque de distinción.': [
+    'The brotherhood\'s elegant couple. The Lady, with her parasol, and the Turk, with his cane, dance gallantly and give the troupe a touch of distinction.',
+    '兄弟会中优雅的一对。撑着阳伞的贵妇与手执手杖的土耳其人翩翩起舞，为队伍增添一份高雅。',
+    'Tusuq huñupa sumaq yanantin. Damaqa llantuchanwan, turcoqa k\'aspinwan, sumaqta tusunku, llapan tusuqkunatataq aswan sumaqchanku.'],
+  'Van a la cabeza de cada fila y la mantienen ordenada. Con su penacho de colores, guían los movimientos de los pampas y abren el camino por las calles del barrio.': [
+    'They lead each line and keep it in order. With their colorful plumes, they guide the Pampas\' movements and open the way through the neighborhood streets.',
+    '他们走在每一列的最前面，保持队列整齐。他们头戴彩色羽饰，引导潘帕舞者的动作，在街区的街道上开路。',
+    'Sapa sinripa umanpi purinku, allin churasqata waqaychanku. Llimp\'i phuruyuq chukunkunawan pampakunapa kuyurisqanta pusanku, llaqtapa ñankunapitaq ñanta kichanku.'],
+  'De larga barba y sombrero alto bordado, son los personajes más pícaros. Con sus bromas y travesuras alegran a la gente, y son de los más queridos por los niños.': [
+    'With long beards and tall embroidered hats, they are the most mischievous characters. Their jokes and pranks delight the crowd, and they are among the children\'s favorites.',
+    '他们留着长胡子，戴着高顶刺绣帽，是最调皮的角色。他们的玩笑和恶作剧让观众开怀大笑，也是孩子们最喜爱的角色之一。',
+    'Suni sunkhayuq, hatun awasqa chukuyuq, aswan pukllaysapa runakunam. Asichikuyninkunawan runakunata kusichinku, wawakunataq anchata kuyanku.'],
+  'Llevan en alto el estandarte y las banderas de San Juan 1 Lealtad. Con su traje rojo abren paso a la cofradía y representan el orgullo del barrio.': [
+    'They hold high the banner and flags of San Juan 1 Lealtad. In their red costumes they lead the way for the brotherhood and embody the pride of the neighborhood.',
+    '他们高举 San Juan 1 Lealtad 的旗帜。他们身穿红衣，为兄弟会开路，代表着街区的骄傲。',
+    'San Juan 1 Lealtadpa unanchankunata hanaqman huqarinku. Puka p\'achankunawan tusuq huñupaq ñanta kichanku, llaqtapa hatunchakuynintataq rikuchinku.'],
+  'Con devoción y esfuerzo, llevan en hombros el anda del Niño Jesús en cada procesión. Lo acompañan en todo el recorrido y son el rostro más devoto de la fiesta.': [
+    'With devotion and effort, they carry the Child Jesus\'s platform on their shoulders in every procession. They accompany him the whole way and are the most devoted face of the festival.',
+    '她们怀着虔诚，不辞辛劳，在每一次游行中肩扛圣婴耶稣的神轿。她们一路陪伴圣婴，是节庆中最虔诚的面孔。',
+    'Sunqunkuwan kallpanchakuspa, Niño Jesúspa wantunta rikranpi apanku sapa purichiypi. Llapan ñanta pusanku, raymipi aswan iñiq uyakunam.'],
+
   // ---------- Cifras ----------
   'Nace la cofradía en el barrio': ['The brotherhood is born in the neighborhood', '兄弟会在街区诞生', 'Tusuq huñu llaqtapi paqarin'],
   '5 días': ['5 days', '5 天', '5 p\'unchay'],
@@ -261,6 +294,16 @@ const T = {
 
 // ---------- Italiano: 'texto en español': 'Italiano' ----------
 const IT = {
+  'Toca una tarjeta para conocer a cada personaje': 'Tocca una carta per conoscere ogni personaggio',
+  'Toca para volver': 'Tocca per tornare',
+  'Ver descripción': 'Vedi descrizione',
+  'Son los guías mayores de la cofradía. Van al frente, marcan el paso de la danza y anuncian cada cambio, cuidando el orden y la disciplina de todos los negritos durante la fiesta.': 'Sono le guide principali della confraternita. Ballano in testa, segnano il passo della danza e annunciano ogni cambio, mantenendo l’ordine di tutti i negritos durante la festa.',
+  'Son el corazón de la cofradía. Con máscara, cadenas y campanilla, bailan en dos filas al ritmo de la banda, con la alegría y la fe de los negritos de antaño.': 'Sono il cuore della confraternita. Con maschera, catene e campanella, ballano in due file al ritmo della banda, con la gioia e la fede dei negritos di un tempo.',
+  'La pareja elegante de la cofradía. La dama, con su sombrilla, y el turco, con su bastón, bailan con galantería y le dan a la comparsa un toque de distinción.': 'L’elegante coppia della confraternita. La dama, con il suo ombrellino, e il turco, con il suo bastone, ballano con galanteria e danno al gruppo un tocco di distinzione.',
+  'Van a la cabeza de cada fila y la mantienen ordenada. Con su penacho de colores, guían los movimientos de los pampas y abren el camino por las calles del barrio.': 'Sono in testa a ogni fila e la mantengono ordinata. Con il loro pennacchio colorato guidano i movimenti dei pampas e aprono la strada per le vie del quartiere.',
+  'De larga barba y sombrero alto bordado, son los personajes más pícaros. Con sus bromas y travesuras alegran a la gente, y son de los más queridos por los niños.': 'Con la barba lunga e l’alto cappello ricamato, sono i personaggi più birichini. Con i loro scherzi rallegrano la gente e sono tra i più amati dai bambini.',
+  'Llevan en alto el estandarte y las banderas de San Juan 1 Lealtad. Con su traje rojo abren paso a la cofradía y representan el orgullo del barrio.': 'Portano in alto lo stendardo e le bandiere di San Juan 1 Lealtad. Con il loro abito rosso aprono la strada alla confraternita e rappresentano l’orgoglio del quartiere.',
+  'Con devoción y esfuerzo, llevan en hombros el anda del Niño Jesús en cada procesión. Lo acompañan en todo el recorrido y son el rostro más devoto de la fiesta.': 'Con devozione e fatica portano sulle spalle la portantina del Gesù Bambino in ogni processione. Lo accompagnano lungo tutto il percorso e sono il volto più devoto della festa.',
   'Atajos': 'Scorciatoie',
   'Inicio': 'Inizio',
   'Fiesta 2027': 'Festa 2027',

@@ -385,3 +385,40 @@ if (pieDither && pieDither.getContext) {
   dibujar();
   window.addEventListener('resize', dibujar);
 }
+
+// ---------- Personajes: la tarjeta se voltea y muestra la descripción ----------
+document.querySelectorAll('.pj').forEach((carta) => {
+  const dorso = carta.querySelector('.pj-dorso');
+  const nombre = carta.querySelector('.pj-txt h3');
+  if (!dorso || !nombre) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'pj-voltear';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', dorso.id);
+  btn.innerHTML = '<span class="pj-giro" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg></span>';
+  const etiquetar = () => btn.setAttribute('aria-label', (window.tr || String)('Ver descripción') + ': ' + nombre.textContent);
+  etiquetar();
+  document.addEventListener('idiomacambio', etiquetar);
+  carta.appendChild(btn);
+  let girando = false;
+  btn.addEventListener('click', () => {
+    if (girando) return;
+    const volteada = !carta.classList.contains('volteada');
+    const cambiar = () => {
+      carta.classList.toggle('volteada', volteada);
+      btn.setAttribute('aria-expanded', String(volteada));
+      if (volteada) dorso.scrollTop = 0;
+    };
+    if (sinMovimiento || !carta.animate) return cambiar();
+    // Medio giro, cambia de cara y termina el giro (se ve como una carta que se da vuelta)
+    girando = true;
+    const lado = volteada ? 1 : -1;
+    carta.animate([{ transform: 'perspective(1100px) rotateY(0deg)' }, { transform: `perspective(1100px) rotateY(${90 * lado}deg) scale(.97)` }], { duration: 230, easing: 'cubic-bezier(.5,0,.9,.6)' })
+      .finished.then(() => {
+        cambiar();
+        return carta.animate([{ transform: `perspective(1100px) rotateY(${-90 * lado}deg) scale(.97)` }, { transform: 'perspective(1100px) rotateY(0deg)' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.3,1.15)' }).finished;
+      })
+      .finally(() => { girando = false; });
+  });
+});
