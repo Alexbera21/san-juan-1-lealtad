@@ -458,7 +458,7 @@ document.querySelectorAll('.pj').forEach((carta) => {
   // Fotos: archivo y punto de interés (x, y de 0 a 1) para el recorte
   const FOTOS = [
     ['img/ninos-jesus.webp', .5, .35], ['img/caporales.jpg', .5, .3], ['img/negrito-campanilla.jpg', .5, .25],
-    ['img/personaje-rojo.jpg', .42, .3], ['img/dama-caballero.jpg', .5, .3], ['img/corochanos-yuncan.jpg', .5, .55],
+    ['img/personaje-rojo.jpg', .42, .3], ['img/dama-caballero.jpg', .5, .3], ['img/corochanos-yuncan.jpg', .5, .55], ['img/cargadoras.jpg', .42, .5],
   ];
   const ESQUINA = new Path2D('M2 38V15Q2 2 15 2h23M8 38V19q0-11 11-11h19M13 22q0-9 9-9');
 
