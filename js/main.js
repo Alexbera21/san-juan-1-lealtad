@@ -401,10 +401,25 @@ document.querySelectorAll('.pj').forEach((carta) => {
   etiquetar();
   document.addEventListener('idiomacambio', etiquetar);
   carta.appendChild(btn);
+  // Adornos de la cara de atrás: esquinas doradas y una línea con ✦ bajo el nombre
+  const ESQUINA = '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M2 38V15Q2 2 15 2h23"/><path d="M8 38V19q0-11 11-11h19" opacity=".45"/><path d="M13 22q0-9 9-9" opacity=".8"/><circle cx="13.5" cy="13.5" r="2.2" fill="currentColor" stroke="none"/></svg>';
+  const marco = document.createElement('span');
+  marco.className = 'pj-marco';
+  marco.setAttribute('aria-hidden', 'true');
+  marco.innerHTML = ('<i>' + ESQUINA + '</i>').repeat(4);
+  dorso.prepend(marco);
+  const orn = document.createElement('span');
+  orn.className = 'pj-orn';
+  orn.setAttribute('aria-hidden', 'true');
+  orn.textContent = '✦';
+  dorso.querySelector('.pj-dorso-tit').after(orn);
+  const foto = carta.querySelector(':scope > img');
   let girando = false;
   btn.addEventListener('click', () => {
     if (girando) return;
     const volteada = !carta.classList.contains('volteada');
+    // La foto del personaje, desenfocada, como fondo de la cara de atrás (se carga al primer giro)
+    if (foto && !dorso.style.getPropertyValue('--foto')) dorso.style.setProperty('--foto', `url("${foto.getAttribute('src')}")`);
     const cambiar = () => {
       carta.classList.toggle('volteada', volteada);
       btn.setAttribute('aria-expanded', String(volteada));
