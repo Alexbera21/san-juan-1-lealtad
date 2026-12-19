@@ -48,3 +48,9 @@ Nota: tres fotos son de la Municipalidad Provincial de Huánuco (llevan su créd
 - Los PDF (uno por idioma) están en la carpeta `pdf/`. El botón "Descargar el programa" da el del idioma que la persona está viendo.
 - Se crean desde la propia página: si cambias el programa en `index.html`, vuelve a crearlos. Para eso, sirve la web en `http://127.0.0.1:5500` y ejecuta `node herramientas/generar-pdf.js` (necesita Playwright y Google Chrome).
 - Cuando publiques el programa 2027, cambia `ANIO` en `herramientas/generar-pdf.js` y el nombre de los archivos en `index.html` y `js/idiomas.js` (`programa-2026-…`).
+
+## Efectos
+
+- **Intro del escudo**: sale solo la primera vez que alguien abre la página en cada visita. No aparece si la persona tiene activado "reducir movimiento" en su celular o computadora.
+- **Barra dorada de carga** arriba, **esqueletos con brillo** mientras cargan las fotos y el mapa, **aurora** en la portada, **manchas de color** en Reseñas, **rejilla de puntos** en la cuenta regresiva (reaccionan al mouse o al dedo), **pie "bordado"** (tramado de dos colores) y **grano de película** suave en toda la página (`img/grano.png`).
+- Todos los efectos se detienen si la persona tiene activado "reducir movimiento".

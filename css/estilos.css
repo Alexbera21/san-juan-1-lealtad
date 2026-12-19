@@ -521,3 +521,68 @@ html[lang^="zh"] h1,html[lang^="zh"] .h2,html[lang^="zh"] .lead{text-wrap:balanc
 .prog-pdf-btn{border:1px solid #D6B25E;color:#F1D78A;background:rgba(214,178,94,.08);gap:10px}
 .prog-pdf-btn:hover{background:linear-gradient(120deg,#D6B25E,#F1D78A);color:#06231A}
 .prog-pdf-nota{margin:0;font-size:13.5px;color:#8FA89B}
+
+/* ================= EFECTOS INTERACTIVOS ================= */
+/* Barra de carga */
+.barra-carga{position:fixed;top:0;left:0;z-index:210;width:100%;height:3px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#2FBF71,#D6B25E,#F1D78A);box-shadow:0 0 10px rgba(241,215,138,.6);pointer-events:none;transition:transform .3s ease,opacity .4s .35s}
+.barra-carga.fin{opacity:0}
+
+/* Intro con el escudo */
+.cargador{display:none}
+.con-intro .cargador{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(ellipse 60% 45% at 50% 45%,#2A0F45,#06231A 72%);transition:opacity .6s ease,visibility .6s}
+.cargador.fuera{opacity:0;visibility:hidden}
+.con-intro:not(.intro-fin) body{overflow:hidden}
+.con-intro:not(.intro-fin) .up{animation-play-state:paused}
+.cargador-logo{position:relative;width:180px;height:180px}
+.cargador-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#D6B25E;stroke-width:1.3}
+.trazo{stroke-dasharray:1;stroke-dashoffset:1;animation:trazar 1.2s cubic-bezier(.65,0,.35,1) forwards}
+.trazo.t2{stroke:#F1D78A;stroke-width:.7;opacity:.6;animation-delay:.15s}
+.trazo.t3{animation:trazar 1.2s .25s cubic-bezier(.65,0,.35,1) forwards,rellenar .4s 1.2s forwards}
+@keyframes trazar{to{stroke-dashoffset:0}}
+@keyframes rellenar{to{fill:#D6B25E}}
+.cargador-logo img{position:absolute;left:50%;top:50%;width:104px;height:auto;opacity:0;transform:translate(-50%,-50%) scale(.82);filter:drop-shadow(0 8px 20px rgba(0,0,0,.5));animation:logo-entra .6s 1.05s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes logo-entra{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.cargador-txt{margin:0;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;letter-spacing:.06em;color:#F1D78A;opacity:0;animation:aparece-txt .6s 1.25s forwards}
+@keyframes aparece-txt{to{opacity:1}}
+
+/* Esqueletos con brillo mientras cargan las fotos */
+.esqueleto{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,rgba(241,215,138,.1) 50%,transparent 70%) 0 0/200% 100%,#0F3428;animation:brillo 1.4s linear infinite;transition:opacity .5s}
+.esqueleto.listo{opacity:0}
+.pj .esqueleto{z-index:-1;background:linear-gradient(100deg,transparent 30%,rgba(241,215,138,.16) 50%,transparent 70%) 0 0/200% 100%,#2A1245}
+.esqueleto i{position:absolute;left:18px;bottom:22px;height:12px;width:58%;border-radius:6px;background:rgba(250,244,230,.08)}
+.esqueleto i+i{bottom:44px;height:16px;width:40%}
+@keyframes brillo{from{background-position:150% 0,0 0}to{background-position:-50% 0,0 0}}
+
+/* Aurora en la portada */
+.aurora{position:absolute;inset:0 0 35%;overflow:hidden;pointer-events:none;mix-blend-mode:screen;opacity:.3}
+.aurora i{position:absolute;width:75%;height:34%;border-radius:50%;filter:blur(64px);opacity:.42;animation:aurora 24s ease-in-out infinite alternate}
+.aurora i:nth-child(1){left:-15%;top:6%;background:linear-gradient(90deg,transparent,#2FBF71 40%,#1F9D57 60%,transparent)}
+.aurora i:nth-child(2){right:-20%;top:22%;background:linear-gradient(90deg,transparent,#7A3FB8 35%,#4A1D73 65%,transparent);animation-duration:30s;animation-delay:-8s}
+.aurora i:nth-child(3){left:15%;top:-8%;width:65%;background:linear-gradient(90deg,transparent,#2FBF71,#7A3FB8,transparent);opacity:.3;animation-duration:36s;animation-delay:-15s}
+@keyframes aurora{0%{transform:translate3d(-8%,0,0) rotate(-12deg) scaleY(.8)}50%{transform:translate3d(5%,8%,0) rotate(-3deg) scaleY(1.2)}100%{transform:translate3d(10%,-5%,0) rotate(-15deg) scaleY(.9)}}
+
+/* Reseñas: manchas de color que se mueven despacio */
+.mesh{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.mesh i{position:absolute;width:42vmax;height:42vmax;border-radius:50%;filter:blur(80px);animation:deriva 28s ease-in-out infinite alternate}
+.mesh i:nth-child(1){left:-14%;top:-12%;background:#2FBF71;opacity:.16}
+.mesh i:nth-child(2){right:-16%;top:8%;background:#7A3FB8;opacity:.3;animation-duration:32s;animation-delay:-9s}
+.mesh i:nth-child(3){left:28%;bottom:-30%;background:#D6B25E;opacity:.12;animation-duration:36s;animation-delay:-16s}
+.mesh i:nth-child(4){left:42%;top:-24%;background:#4A1D73;opacity:.4;animation-duration:40s;animation-delay:-22s}
+@keyframes deriva{0%{transform:translate(0,0) scale(1)}33%{transform:translate(9%,7%) scale(1.12)}66%{transform:translate(-7%,11%) scale(.9)}100%{transform:translate(5%,-7%) scale(1.05)}}
+
+/* Cuenta regresiva: rejilla de puntos */
+.puntos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask:radial-gradient(ellipse 75% 85% at 50% 50%,#000 40%,transparent 100%);mask:radial-gradient(ellipse 75% 85% at 50% 50%,#000 40%,transparent 100%)}
+.cuenta-caja{z-index:1}
+
+/* Pie: degradado bordado */
+.pie-web{position:relative;overflow:hidden}
+.pie-web>div{position:relative;z-index:1}
+.pie-dither{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;opacity:.75;-webkit-mask:linear-gradient(180deg,transparent,#000 70%);mask:linear-gradient(180deg,transparent,#000 70%)}
+
+/* Grano de película en toda la página */
+body::after{content:'';position:fixed;inset:-50%;z-index:90;pointer-events:none;background:url(../img/grano.png);mix-blend-mode:overlay;opacity:.1;animation:grano .9s steps(6) infinite}
+@keyframes grano{0%{transform:translate(0,0)}17%{transform:translate(-5%,-8%)}33%{transform:translate(-12%,4%)}50%{transform:translate(7%,-12%)}67%{transform:translate(-4%,13%)}83%{transform:translate(11%,2%)}100%{transform:translate(0,0)}}
+
+@media (prefers-reduced-motion:reduce){
+.aurora i,.mesh i,.esqueleto,body::after{animation:none}
+}

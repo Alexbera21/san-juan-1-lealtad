@@ -271,3 +271,117 @@ menuBtn.addEventListener('click', () => {
 navLinks.querySelectorAll('a').forEach((a) => a.addEventListener('click', cerrarMenu));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navLinks.classList.contains('abierto')) { cerrarMenu(); menuBtn.focus(); } });
 window.addEventListener('resize', () => { if (window.innerWidth > 860) cerrarMenu(); });
+
+// ---------- Intro: el escudo se dibuja y luego entra la página ----------
+const cargador = document.getElementById('cargador');
+if (cargador) {
+  const raiz = document.documentElement;
+  if (!raiz.classList.contains('con-intro')) cargador.remove();
+  else {
+    let hecho = false;
+    const salir = () => {
+      if (hecho) return; hecho = true;
+      // Que se vea el dibujo completo (≈1,9 s desde que abre la página) aunque cargue antes
+      setTimeout(() => {
+        cargador.classList.add('fuera');
+        raiz.classList.add('intro-fin');
+        try { sessionStorage.setItem('intro', '1'); } catch (e) {}
+        setTimeout(() => cargador.remove(), 700);
+      }, Math.max(0, 1900 - performance.now()));
+    };
+    if (document.readyState === 'complete') salir(); else window.addEventListener('load', salir);
+    setTimeout(salir, 4000); // si algo tarda demasiado, no hacer esperar más
+  }
+}
+
+// ---------- Esqueletos con brillo mientras cargan las fotos y el mapa ----------
+const esqueleto = (cont, conLineas) => {
+  const s = document.createElement('span');
+  s.className = 'esqueleto';
+  s.setAttribute('aria-hidden', 'true');
+  if (conLineas) s.innerHTML = '<i></i><i></i>';
+  cont.appendChild(s);
+  return () => { s.classList.add('listo'); setTimeout(() => s.remove(), 600); };
+};
+document.querySelectorAll('.pj > img, .fr-foto img').forEach((img) => {
+  if (img.complete && img.naturalWidth) return;
+  const cont = img.parentElement;
+  const listo = esqueleto(cont, cont.classList.contains('fr-foto'));
+  img.addEventListener('load', listo, { once: true });
+  img.addEventListener('error', listo, { once: true });
+});
+const mapa = document.querySelector('.mapa-vidrio iframe');
+if (mapa) mapa.addEventListener('load', esqueleto(mapa.parentElement, false), { once: true });
+
+// ---------- Cuenta regresiva: rejilla de puntos que crecen cerca del dedo o del mouse ----------
+const puntos = document.getElementById('puntos');
+if (puntos && puntos.getContext) {
+  const sec = puntos.parentElement;
+  const ctx = puntos.getContext('2d');
+  const PASO = 28, RADIO = 160;
+  let pts = [], w = 0, h = 0, cx = -1e4, cy = -1e4, activo = false, raf = null;
+  const pintar = () => {
+    ctx.clearRect(0, 0, w, h);
+    let sigue = false;
+    for (const p of pts) {
+      const meta = activo ? Math.max(0, 1 - Math.hypot(p.x - cx, p.y - cy) / RADIO) : 0;
+      p.v += (meta - p.v) * (sinMovimiento ? 1 : 0.12);
+      if (Math.abs(meta - p.v) > 0.003) sigue = true;
+      const e = p.v * p.v * (3 - 2 * p.v); // suavizado
+      ctx.fillStyle = `rgba(241,215,138,${0.14 + e * 0.8})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 1 + e * 2.8, 0, 6.3);
+      ctx.fill();
+    }
+    raf = sigue ? requestAnimationFrame(pintar) : null;
+  };
+  const preparar = () => {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    w = sec.offsetWidth; h = sec.offsetHeight;
+    puntos.width = w * dpr; puntos.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    pts = [];
+    for (let y = PASO / 2; y < h; y += PASO) for (let x = (w % PASO) / 2 + PASO / 2; x < w; x += PASO) pts.push({ x, y, v: 0 });
+    pintar();
+  };
+  const mover = (x, y) => {
+    const r = sec.getBoundingClientRect();
+    cx = x - r.left; cy = y - r.top; activo = true;
+    if (!raf) raf = requestAnimationFrame(pintar);
+  };
+  const soltar = () => { activo = false; if (!raf) raf = requestAnimationFrame(pintar); };
+  sec.addEventListener('pointermove', (e) => mover(e.clientX, e.clientY));
+  sec.addEventListener('pointerleave', soltar);
+  const toque = (e) => { const t = e.touches && e.touches[0]; if (t) mover(t.clientX, t.clientY); };
+  sec.addEventListener('touchstart', toque, { passive: true });
+  sec.addEventListener('touchmove', toque, { passive: true });
+  sec.addEventListener('touchend', soltar);
+  if ('ResizeObserver' in window) new ResizeObserver(preparar).observe(sec); else preparar();
+}
+
+// ---------- Pie de página: degradado "bordado" en punto de cruz (tramado Bayer 4×4, dos colores) ----------
+const pieDither = document.getElementById('pie-dither');
+if (pieDither && pieDither.getContext) {
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const A = [4, 26, 19], B = [42, 15, 69]; // verde de la página → morado de la cofradía
+  const PX = 4; // tamaño de cada "puntada"
+  let ancho = 0;
+  const dibujar = () => {
+    if (pieDither.offsetWidth === ancho) return;
+    ancho = pieDither.offsetWidth;
+    const w = Math.ceil(ancho / PX), h = Math.ceil(pieDither.offsetHeight / PX);
+    if (!w || !h) return;
+    pieDither.width = w; pieDither.height = h;
+    const c = pieDither.getContext('2d');
+    const img = c.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const t = 0.8 * (y / (h - 1)) + 0.35 * Math.abs(x / (w - 1) - 0.5) - 0.12;
+      const col = t > (BAYER[(y % 4) * 4 + (x % 4)] + 0.5) / 16 ? B : A;
+      const i = (y * w + x) * 4;
+      img.data[i] = col[0]; img.data[i + 1] = col[1]; img.data[i + 2] = col[2]; img.data[i + 3] = 255;
+    }
+    c.putImageData(img, 0, 0);
+  };
+  dibujar();
+  window.addEventListener('resize', dibujar);
+}

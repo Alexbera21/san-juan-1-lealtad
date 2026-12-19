@@ -16,8 +16,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilos.css">
+<script>/* La intro del escudo sale solo la primera vez de cada visita */document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('con-intro')}catch(e){}</script>
 </head>
 <body>
+<!-- BARRA DE CARGA (arriba, 3 px) -->
+<div class="barra-carga" id="barra-carga" aria-hidden="true"></div>
+<script>(function(){var b=document.getElementById('barra-carga'),p=.08,t=setInterval(function(){p+=(.9-p)*.07;b.style.transform='scaleX('+p+')'},120);document.addEventListener('DOMContentLoaded',function(){p=Math.max(p,.6)});addEventListener('load',function(){clearInterval(t);b.style.transform='scaleX(1)';b.classList.add('fin')})})()</script>
+<!-- INTRO: el escudo se dibuja y entra a la página -->
+<div class="cargador" id="cargador" aria-hidden="true">
+<div class="cargador-logo">
+<svg class="cargador-svg" viewBox="0 0 200 200"><circle class="trazo" pathLength="1" cx="100" cy="100" r="96"/><circle class="trazo t2" pathLength="1" cx="100" cy="100" r="86"/><path class="trazo t3" pathLength="1" d="M100 0l6 9-6 9-6-9zM200 100l-9 6-9-6 9-6zM100 200l-6-9 6-9 6 9zM0 100l9-6 9 6-9 6z"/></svg>
+<img src="img/escudo-chico.png" alt="">
+</div>
+<p class="cargador-txt">San Juan 1 Lealtad</p>
+</div>
 <!-- ATAJOS: barra pequeña que aparece al bajar, para saltar a cualquier sección -->
 <nav class="atajos" id="atajos" aria-label="Atajos">
 <a href="#inicio" class="atajo-ini" aria-label="Inicio"><img src="img/escudo-chico.png" alt="" width="26" height="26"></a>
@@ -30,6 +42,7 @@
 <div style="position: absolute; inset: 0; overflow: hidden"><img class="kb" src="img/negrito-campanilla.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover"></div>
 <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,35,26,.7) 0%, rgba(6,35,26,.45) 30%, rgba(6,35,26,.5) 60%, rgba(6,35,26,.85) 88%, #06231A 100%)"></div>
 <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 45% 42% at 50% 52%, rgba(6,35,26,.6), rgba(42,15,69,.25) 60%, transparent 80%)"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <header style="position: relative; z-index: 10">
 <nav class="nav" style="max-width: 1200px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px">
 <a href="#inicio" class="marca" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FAF4E6"><img src="img/escudo.png" alt="Escudo San Juan 1 Lealtad" style="height: 52px; width: auto"><span style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; letter-spacing: .02em">San Juan 1 Lealtad</span></a>
@@ -72,6 +85,7 @@
 
 <!-- CUENTA REGRESIVA: la fecha se cambia en js/main.js (const VISPERA) -->
 <section class="cuenta" id="cuenta" aria-labelledby="cuenta-tit">
+<canvas class="puntos" id="puntos" aria-hidden="true"></canvas>
 <div class="cuenta-caja rv">
 <span class="mapa-esq mapa-esq-1" aria-hidden="true"></span><span class="mapa-esq mapa-esq-2" aria-hidden="true"></span><span class="mapa-esq mapa-esq-3" aria-hidden="true"></span><span class="mapa-esq mapa-esq-4" aria-hidden="true"></span>
 <p class="eb" style="justify-content: center">Fiesta 2027</p>
@@ -259,6 +273,7 @@
 <!-- RESEÑAS -->
 <!-- OJO: estos testimonios son de EJEMPLO. Cámbialos por testimonios reales (con permiso de quien los dice) antes de publicar la web. -->
 <section class="res">
+<div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="res-adorno" aria-hidden="true"></div>
 <span class="res-comilla" aria-hidden="true">“</span>
 <div class="sec" style="position: relative">
@@ -336,7 +351,8 @@
 </section>
 
 <!-- FOOTER -->
-<footer style="background: #041A13; border-top: 1px solid rgba(214,178,94,.25)">
+<footer class="pie-web" style="background: #041A13; border-top: 1px solid rgba(214,178,94,.25)">
+<canvas class="pie-dither" id="pie-dither" aria-hidden="true"></canvas>
 <div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 36px; font-size: 15px; color: #CFE0D6">
 <div style="display: flex; gap: 14px; align-items: flex-start"><img src="img/escudo.png" alt="" style="width: 56px; height: auto"><div><p style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: #FAF4E6; margin: 0 0 6px">San Juan 1 Lealtad</p><p style="margin: 0; line-height: 1.6">Cofradía de Negritos del barrio San Juan Cuchillo, desde 1989.</p></div></div>
 <div><p class="pie-tit">Local institucional</p><p style="margin: 0 0 8px; line-height: 1.6">Jr. Seichi Izumi cdra. 2, Huánuco</p><a href="#ensayos">Ver en el mapa →</a></div>
