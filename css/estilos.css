@@ -916,3 +916,21 @@ body::after{content:'';position:fixed;inset:-50%;z-index:90;pointer-events:none;
 @media (hover:hover){.auspicios-img:hover{transform:translateY(-4px) rotate(-1deg)}.auspicios-img:hover img{filter:none;box-shadow:0 26px 50px -18px rgba(0,0,0,.9),0 0 0 6px rgba(214,178,94,.16)}}
 @media (max-width:640px){.auspicios{grid-template-columns:1fr;justify-items:center;text-align:center;gap:18px;padding:24px 18px}.auspicios-tit{font-size:24px}.auspicios-img{width:min(240px,72vw)}}
 .visor.unica .visor-flecha{display:none}
+
+/* ---------- Mensaje "Acompáñanos, juega con nosotros y llévate tu regalo" ---------- */
+.regalo{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:18px;max-width:980px;margin:22px auto 0;padding:20px 34px;border-radius:999px;border:1px solid rgba(241,215,138,.55);background:linear-gradient(100deg,rgba(74,29,115,.85),rgba(42,15,69,.9) 50%,rgba(74,29,115,.85));box-shadow:0 22px 50px -26px rgba(0,0,0,.9),inset 0 1px 0 rgba(241,215,138,.2);overflow:hidden;isolation:isolate}
+.regalo::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(241,215,138,.22) 50%,transparent 65%);transform:translateX(-100%);animation:regalo-brillo 4.5s ease-in-out 1s infinite}
+.regalo-ico{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:linear-gradient(140deg,#F1D78A,#D6B25E 55%,#B8893A);color:#2A0F45;box-shadow:0 0 0 5px rgba(241,215,138,.15),0 10px 24px -8px rgba(0,0,0,.7);animation:regalo-salto 2.8s ease-in-out infinite}
+.regalo-txt{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:31px;font-weight:600;line-height:1.15;color:#FAF4E6}
+.regalo-txt em{font-style:italic;color:#F1D78A}
+.regalo-chispas i{position:absolute;width:5px;height:5px;border-radius:50%;background:#F1D78A;box-shadow:0 0 8px 2px rgba(241,215,138,.6);opacity:0;animation:regalo-chispa 3.2s ease-in-out infinite}
+.regalo-chispas i:nth-child(1){left:8%;top:22%}
+.regalo-chispas i:nth-child(2){left:30%;bottom:18%;animation-delay:.7s;background:#2FBF71;box-shadow:0 0 8px 2px rgba(47,191,113,.55)}
+.regalo-chispas i:nth-child(3){right:24%;top:18%;animation-delay:1.4s}
+.regalo-chispas i:nth-child(4){right:7%;bottom:24%;animation-delay:2.1s;background:#2FBF71;box-shadow:0 0 8px 2px rgba(47,191,113,.55)}
+.regalo-chispas i:nth-child(5){left:52%;top:12%;animation-delay:2.6s}
+@keyframes regalo-brillo{0%{transform:translateX(-100%)}45%,100%{transform:translateX(100%)}}
+@keyframes regalo-salto{0%,100%{transform:translateY(0) rotate(0)}10%{transform:translateY(-6px) rotate(-8deg)}20%{transform:translateY(0) rotate(6deg)}30%{transform:rotate(0)}}
+@keyframes regalo-chispa{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+@media (max-width:640px){.regalo{flex-direction:column;gap:12px;margin-top:16px;padding:22px 20px 24px;border-radius:24px;text-align:center}.regalo-txt{font-size:25px}.regalo-ico{width:52px;height:52px}}
+@media (prefers-reduced-motion:reduce){.regalo::before,.regalo-ico,.regalo-chispas i{animation:none}}
