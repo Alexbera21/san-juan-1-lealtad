@@ -863,3 +863,90 @@ document.querySelectorAll('.pj').forEach((carta) => {
 // ---------- Historia: los "años de fe" se calculan solos desde la fundación (1989) ----------
 const aniosFe = document.getElementById('anios-fe');
 if (aniosFe) aniosFe.textContent = new Date().getFullYear() - Number(aniosFe.dataset.fundacion);
+
+// ---------- Música de negritos: botón flotante, solo suena si la persona lo pide ----------
+(() => {
+  const boton = document.getElementById('musica');
+  const audio = document.getElementById('musica-audio');
+  if (!boton || !audio) return;
+  const VOL = 0.4;
+  const t = (es) => (window.tr ? window.tr(es) : es);
+  let animacion = 0;
+  let pausadaPorPestana = false;
+  let encendida = false;
+
+  // El botón aparece solo si la canción existe (así nunca se ve un botón roto)
+  fetch(audio.getAttribute('src'), { method: 'HEAD' })
+    .then((r) => { if (r.ok) boton.hidden = false; })
+    .catch(() => {});
+
+  const rotular = () => {
+    const sonando = !audio.paused;
+    boton.classList.toggle('sonando', sonando);
+    boton.setAttribute('aria-pressed', String(sonando));
+    const txt = t(sonando ? 'Pausar la música' : 'Escuchar música de negritos');
+    boton.setAttribute('aria-label', txt);
+    boton.title = txt;
+  };
+
+  // Sube o baja el volumen poco a poco para que no entre de golpe
+  const fundir = (hasta, ms, alTerminar) => {
+    cancelAnimationFrame(animacion);
+    const desde = audio.volume;
+    const inicio = performance.now();
+    const paso = (ahora) => {
+      const k = Math.min(1, (ahora - inicio) / ms);
+      audio.volume = desde + (hasta - desde) * k;
+      if (k < 1) animacion = requestAnimationFrame(paso);
+      else if (alTerminar) alTerminar();
+    };
+    animacion = requestAnimationFrame(paso);
+  };
+
+  const tocar = () => {
+    encendida = true;
+    audio.volume = 0;
+    const p = audio.play();
+    if (p) p.then(() => fundir(VOL, 1800)).catch(() => { encendida = false; rotular(); });
+    else fundir(VOL, 1800);
+  };
+  const pausar = (recordar = true) => {
+    encendida = false;
+    boton.classList.remove('sonando');
+    fundir(0, 600, () => { audio.pause(); });
+    if (recordar) { try { localStorage.setItem('musica', '0'); } catch (e) {} }
+  };
+
+  boton.addEventListener('click', () => {
+    boton.classList.add('usado');
+    if (!encendida) {
+      tocar();
+      try { localStorage.setItem('musica', '1'); } catch (e) {}
+    } else {
+      pausar();
+    }
+  });
+  audio.addEventListener('play', rotular);
+  audio.addEventListener('pause', rotular);
+  audio.addEventListener('error', () => { boton.hidden = true; });
+
+  // Si la persona cambia de pestaña, la música descansa y vuelve al regresar
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !audio.paused) { pausadaPorPestana = true; audio.pause(); }
+    else if (!document.hidden && pausadaPorPestana) { pausadaPorPestana = false; tocar(); }
+  });
+
+  // Si la última vez la dejó sonando, vuelve con su primer toque en la página
+  let quiere = false;
+  try { quiere = localStorage.getItem('musica') === '1'; } catch (e) {}
+  if (quiere) {
+    const reanudar = (e) => {
+      if (boton.contains(e.target)) return;
+      if (!boton.hidden && !encendida) { boton.classList.add('usado'); tocar(); }
+    };
+    document.addEventListener('pointerdown', reanudar, { once: true, capture: true });
+    document.addEventListener('keydown', reanudar, { once: true, capture: true });
+  }
+
+  document.addEventListener('idiomacambio', rotular);
+})();

@@ -875,3 +875,26 @@ body::after{content:'';position:fixed;inset:-50%;z-index:90;pointer-events:none;
 /* Cuando llega la víspera: el mensaje pasa a ser el título */
 .cuenta-caja.en-curso .cuenta-tit,.cuenta-caja.en-curso .cuenta-fecha{display:none}
 .cuenta-caja.en-curso .cuenta-msg{font-size:clamp(30px,4.4vw,46px);font-weight:600;line-height:1.15;color:#FAF4E6}
+
+/* ---------- Música de negritos (botón flotante) ---------- */
+.musica{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:44;display:flex;align-items:center;gap:10px;height:48px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(214,178,94,.38);background:rgba(4,26,19,.78);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 14px 34px -16px rgba(0,0,0,.9);color:#F1D78A;font:600 13px/1 Manrope,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;animation:musica-entra .6s 1.2s both;transition:border-color .3s,background .3s,transform .2s}
+.musica[hidden]{display:none}
+.musica:hover{border-color:#D6B25E;background:rgba(42,15,69,.85)}
+.musica:active{transform:scale(.96)}
+.musica:focus-visible{outline:2px solid #F1D78A;outline-offset:3px}
+.musica-nota{width:20px;height:20px;flex:none}
+.musica::before{content:'';position:absolute;inset:-1px;border-radius:inherit;border:1px solid rgba(241,215,138,.55);opacity:0;pointer-events:none;animation:musica-llama 2.4s 2.4s 3 ease-out}
+.musica.usado::before{animation:none}
+.musica-ondas{display:none;align-items:flex-end;gap:3px;width:20px;height:18px;flex:none}
+.musica-ondas i{width:3px;border-radius:2px;background:linear-gradient(#F1D78A,#2FBF71);animation:musica-ola .9s ease-in-out infinite alternate}
+.musica-ondas i:nth-child(2){animation-delay:-.3s;animation-duration:.7s}
+.musica-ondas i:nth-child(3){animation-delay:-.6s;animation-duration:1s}
+.musica-ondas i:nth-child(4){animation-delay:-.15s;animation-duration:.8s}
+.musica.sonando .musica-nota{display:none}
+.musica.sonando .musica-ondas{display:flex}
+@keyframes musica-ola{from{height:4px}to{height:18px}}
+@keyframes musica-llama{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes musica-entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.con-intro:not(.intro-fin) .musica{visibility:hidden;animation-play-state:paused}
+@media (max-width:640px){.musica{width:48px;padding:0;justify-content:center}.musica-txt{display:none}}
+@media (prefers-reduced-motion:reduce){.musica,.musica::before,.musica-ondas i{animation:none}.musica-ondas i{height:12px}}

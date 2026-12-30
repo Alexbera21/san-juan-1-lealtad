@@ -101,3 +101,10 @@ El programa (sección `#programa`) tiene 4 días, del 7 al 10 de enero de 2027. 
 - **Después de la gran despedida** (desde el lunes 11 a las 2:00 a. m.): muestra un mensaje de agradecimiento.
 
 Las fechas están en `js/main.js`: `VISPERA`, `FIN_FIESTA` y `DIAS_FIESTA` (una fecha por pestaña del programa). Siempre se calcula con la hora de Perú, aunque el celular esté en otra zona horaria.
+
+## Música de negritos
+
+- Botón flotante abajo a la derecha ("Música"). La música **nunca suena sola**: empieza solo cuando la persona toca el botón, entra suave y queda en volumen bajo (40 %).
+- La canción va en `audio/negritos.mp3` (se repite en bucle). Para cambiarla, reemplaza ese archivo por otro con el mismo nombre. Conviene un MP3 de 128 kbps (unos 3–4 MB por cada 3–4 minutos).
+- Si el archivo no está, el botón no aparece.
+- Se pausa al cambiar de pestaña y vuelve al regresar. Si la persona la dejó sonando, vuelve con su primer toque en la página en la siguiente visita.
