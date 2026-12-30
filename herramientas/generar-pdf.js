@@ -196,6 +196,8 @@ li p{margin:0;padding-top:1.1mm;font-size:10pt;line-height:1.35;color:#F3EEE2}
     await ctx.addInitScript((idioma) => localStorage.setItem('idioma', idioma), l);
     const web = await ctx.newPage();
     await web.goto(WEB, { waitUntil: 'networkidle' });
+    // Esperar a que la página termine de traducirse antes de leerla (a veces tarda)
+    await web.waitForFunction((idioma) => document.documentElement.lang.slice(0, 2) === idioma, l);
     const datos = await web.evaluate(leer);
     const hoja = await ctx.newPage();
     await hoja.setContent(plantilla(datos), { waitUntil: 'networkidle' });
