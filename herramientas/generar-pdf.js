@@ -54,7 +54,7 @@ const FOTOS = [
   ['img/vispera.jpg', '50% 40%'],
   ['img/negrito-campanilla.jpg', '50% 30%'],
   ['img/corochanos-yuncan.jpg', '50% 45%'],
-  ['img/plaza-armas.jpg', '50% 35%'],
+  ['img/plaza-armas.jpg', '50% 72%', 'alto: 122mm'], // foto horizontal: se muestra el grupo, no solo el árbol
 ];
 const ICONOS_PIE = {
   lugar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>',
@@ -68,11 +68,11 @@ const ICONOS_PIE = {
 const plantilla = (d) => {
   const total = d.dias.length;
   const hoja = (x, i) => {
-    const [foto, foco] = FOTOS[i % FOTOS.length];
+    const [foto, foco, extra = ''] = FOTOS[i % FOTOS.length];
     const largo = x.acts.length > 9;
     return `
 <div class="hoja${largo ? ' larga' : ''}">
-  <div class="foto" style="background-image:url('${foto}');background-position:${foco}"></div>
+  <div class="foto" style="background-image:url('${foto}');background-position:${foco};${extra ? 'bottom:auto;height:' + extra.replace('alto: ', '') : ''}"></div>${extra ? `<div class="foto-fin" style="top:calc(${extra.replace('alto: ', '')} - 40mm)"></div>` : ''}
   <div class="velo"></div>
   <div class="marco"></div><span class="esq e1"></span><span class="esq e2"></span><span class="esq e3"></span><span class="esq e4"></span>
   <header class="cab">
@@ -113,6 +113,7 @@ body{font-family:Manrope,'Microsoft YaHei','PingFang SC',sans-serif;color:#FAF4E
 .hoja:last-child{break-after:auto}
 /* Foto de fondo: se ve arriba y se funde en el verde/morado de la cofradía */
 .foto{position:absolute;inset:0 0 28% 0;background-size:cover}
+.foto-fin{position:absolute;left:0;right:0;height:40mm;background:linear-gradient(180deg,rgba(6,35,26,0),#06231A)}
 .velo{position:absolute;inset:0;background:
   linear-gradient(180deg,rgba(6,35,26,.78) 0%,rgba(6,35,26,.25) 16%,rgba(6,35,26,.2) 30%,rgba(6,35,26,.82) 52%,#06231A 70%),
   radial-gradient(ellipse 90% 45% at 50% 100%,rgba(74,29,115,.55),transparent 75%),
