@@ -859,3 +859,7 @@ document.querySelectorAll('.pj').forEach((carta) => {
   };
   requestAnimationFrame(bucle);
 })();
+
+// ---------- Historia: los "años de fe" se calculan solos desde la fundación (1989) ----------
+const aniosFe = document.getElementById('anios-fe');
+if (aniosFe) aniosFe.textContent = new Date().getFullYear() - Number(aniosFe.dataset.fundacion);
