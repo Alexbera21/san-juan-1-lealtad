@@ -49,118 +49,142 @@ const leer = () => {
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 
+// Una foto de fondo por día (mismo orden que las pestañas del programa) y dónde se enfoca
+const FOTOS = [
+  ['img/vispera.jpg', '50% 40%'],
+  ['img/negrito-campanilla.jpg', '50% 30%'],
+  ['img/corochanos-yuncan.jpg', '50% 45%'],
+  ['img/plaza-armas.jpg', '50% 35%'],
+];
+const ICONOS_PIE = {
+  lugar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21l1.6-4.6A9 9 0 1 1 7.6 19.4L3 21z"/><path d="M9 8.6c.2 3.2 3.2 6.2 6.4 6.4l1.1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2L9 8.6z" fill="currentColor" stroke-width="1"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 22v-8h2.8l.5-3.4H14V8.5c0-1 .3-1.6 1.7-1.6h1.7v-3a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.5H8V14h2.7v8H14z"/></svg>',
+  ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>',
+  tt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.2 2.5c.4 2.4 1.9 4 4.3 4.2v3.3a7.6 7.6 0 0 1-4.3-1.4v6.6a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.4a2.7 2.7 0 1 0 1.8 2.5V2.5h3.2z"/></svg>',
+  corona: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
+};
+
 const plantilla = (d) => {
-  const dia = (x) => `
-    <section class="dia">
-      <header><span class="num">${esc(x.num)}</span><div><p class="fecha">${esc(x.fecha)}</p><h3>${esc(x.titulo)}</h3></div></header>
-      ${x.mayorNom ? `<p class="mayor"><b>${esc(x.mayorTit)}</b>${x.mayorQue ? esc(x.mayorQue) + ': ' : ''}<span>${esc(x.mayorNom)}</span></p>` : ''}
-      <ol>${x.acts.map((a) => `<li><time>${esc(a.hora)}</time><span class="ico">${a.ico}</span><div><p>${esc(a.texto)}</p>${a.lugar ? `<a class="lugar" href="${esc(a.mapa).replace(/"/g, '&quot;')}">${PIN}${esc(a.lugar)}</a>` : ''}</div></li>`).join('')}</ol>
-    </section>`;
+  const total = d.dias.length;
+  const hoja = (x, i) => {
+    const [foto, foco] = FOTOS[i % FOTOS.length];
+    const largo = x.acts.length > 9;
+    return `
+<div class="hoja${largo ? ' larga' : ''}">
+  <div class="foto" style="background-image:url('${foto}');background-position:${foco}"></div>
+  <div class="velo"></div>
+  <div class="marco"></div><span class="esq e1"></span><span class="esq e2"></span><span class="esq e3"></span><span class="esq e4"></span>
+  <header class="cab">
+    <img src="${ESCUDO}" alt="">
+    <div><p class="marca">${esc(d.marca)}</p><h1>San Juan 1 Lealtad</h1></div>
+    <div class="cab-der"><p class="prog">${esc(d.programa)} ${ANIO}</p><p class="cuando">${esc(d.fechas)}</p></div>
+  </header>
+  <section class="heroe">
+    <span class="num">${esc(x.num)}</span>
+    <div>
+      <p class="fecha">${esc(x.fecha)}</p>
+      <h2>${esc(x.titulo)}</h2>
+      ${x.mayorNom ? `<p class="mayor">${ICONOS_PIE.corona}<span><b>${esc(x.mayorTit)}</b>${x.mayorQue ? esc(x.mayorQue) + ' · ' : ''}<strong>${esc(x.mayorNom)}</strong></span></p>` : ''}
+    </div>
+  </section>
+  <section class="tarjeta">
+    <ol>${x.acts.map((a) => `<li><time>${esc(a.hora)}</time><span class="ico">${a.ico}</span><div><p>${esc(a.texto)}</p>${a.lugar ? `<a class="lugar" href="${esc(a.mapa).replace(/"/g, '&quot;')}">${PIN}${esc(a.lugar)}</a>` : ''}</div></li>`).join('')}</ol>
+  </section>
+  <footer class="pie">
+    <div class="cinta">${d.cinta.map(esc).join('<i>✦</i>')}</div>
+    <div class="fila">
+      <span class="dato">${ICONOS_PIE.lugar}<span><b>${esc(d.localTit)}</b>${esc(d.dir)}</span></span>
+      <a class="boton" href="${d.waHref.replace(/&/g, '&amp;')}">${ICONOS_PIE.wa}${esc(d.waTexto)}</a>
+      <span class="redes"><a href="https://www.facebook.com/share/1J6su4DQoR/">${ICONOS_PIE.fb}</a><a href="https://www.instagram.com/c.n.sanjuan1lealtad/">${ICONOS_PIE.ig}</a><a href="https://www.tiktok.com/@cnsanjuan1lealtad89">${ICONOS_PIE.tt}</a><span>@c.n.sanjuan1lealtad</span></span>
+    </div>
+    <div class="final"><span>${esc(d.copy)}</span><i>✦</i><a href="https://alexbera21.github.io/san-juan-1-lealtad/">alexbera21.github.io/san-juan-1-lealtad</a><i>✦</i><span>${i + 1} / ${total}</span></div>
+  </footer>
+</div>`;
+  };
   return `<!doctype html><html lang="${d.lang}"><head><meta charset="utf-8"><base href="${WEB}">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{font-family:Manrope,'Microsoft YaHei','PingFang SC',sans-serif;color:#FAF4E6}
-.hoja{position:relative;width:210mm;height:297mm;overflow:hidden;break-after:page;display:flex;flex-direction:column;padding:13mm 15mm 12mm;
-  background:radial-gradient(ellipse 95% 38% at 50% 0%,rgba(74,29,115,.6),transparent 72%),radial-gradient(ellipse 80% 30% at 50% 100%,rgba(42,15,69,.55),transparent 75%),linear-gradient(180deg,#06231A,#082B20 50%,#06231A)}
-.marco{position:absolute;inset:7mm;border:.35mm solid rgba(214,178,94,.5);border-radius:4mm;pointer-events:none}
-.marco::after{content:'';position:absolute;inset:1.4mm;border:.15mm solid rgba(214,178,94,.22);border-radius:3mm}
-.esq{position:absolute;width:11mm;height:11mm;border:.6mm solid #F1D78A}
+body{font-family:Manrope,'Microsoft YaHei','PingFang SC',sans-serif;color:#FAF4E6;background:#06231A}
+.hoja{position:relative;width:210mm;height:297mm;overflow:hidden;display:flex;flex-direction:column;padding:14mm 16mm 11mm;break-after:page;background:#06231A}
+.hoja:last-child{break-after:auto}
+/* Foto de fondo: se ve arriba y se funde en el verde/morado de la cofradía */
+.foto{position:absolute;inset:0 0 28% 0;background-size:cover}
+.velo{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(6,35,26,.78) 0%,rgba(6,35,26,.25) 16%,rgba(6,35,26,.2) 30%,rgba(6,35,26,.82) 52%,#06231A 70%),
+  radial-gradient(ellipse 90% 45% at 50% 100%,rgba(74,29,115,.55),transparent 75%),
+  linear-gradient(90deg,rgba(42,15,69,.45),transparent 40%,transparent 60%,rgba(42,15,69,.45))}
+.marco{position:absolute;inset:7mm;border:.35mm solid rgba(241,215,138,.6);border-radius:4mm;pointer-events:none}
+.marco::after{content:'';position:absolute;inset:1.4mm;border:.15mm solid rgba(241,215,138,.28);border-radius:3mm}
+.esq{position:absolute;width:12mm;height:12mm;border:.7mm solid #F1D78A}
 .e1{top:5mm;left:5mm;border-right:0;border-bottom:0;border-top-left-radius:3.5mm}
 .e2{top:5mm;right:5mm;border-left:0;border-bottom:0;border-top-right-radius:3.5mm}
 .e3{bottom:5mm;left:5mm;border-right:0;border-top:0;border-bottom-left-radius:3.5mm}
 .e4{bottom:5mm;right:5mm;border-left:0;border-top:0;border-bottom-right-radius:3.5mm}
-.anio{position:absolute;right:-6mm;top:52mm;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:62mm;line-height:1;color:transparent;-webkit-text-stroke:.25mm rgba(214,178,94,.13);letter-spacing:-1mm;font-feature-settings:"lnum"}
-.cab{position:relative;text-align:center}
-.cab img{width:19mm;height:auto;display:block;margin:0 auto 2.2mm;filter:drop-shadow(0 2mm 4mm rgba(0,0,0,.5))}
-.marca{margin:0;font-size:6.6pt;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#D6B25E}
-h1{margin:1.5mm 0 0;font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-weight:600;font-size:26pt;line-height:1}
-.orn{display:flex;align-items:center;justify-content:center;gap:3mm;margin:2.2mm auto 1.8mm;color:#2FBF71;font-size:7pt}
-.orn::before,.orn::after{content:'';width:22mm;height:.25mm;background:linear-gradient(90deg,transparent,#D6B25E)}
-.orn::after{transform:scaleX(-1)}
-h2{margin:0;font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-style:italic;font-weight:600;font-size:17pt;color:#F1D78A;font-feature-settings:"lnum"}
-:lang(zh) h2,:lang(zh) h3{font-style:normal}
-.cuando{margin:1.8mm 0 0;font-size:8.4pt;color:#CFE0D6;letter-spacing:.04em}
-.cuando b{color:#F1D78A;font-weight:700}
-.cuerpo{position:relative;flex:1;display:flex;gap:6mm;margin-top:4.5mm}
-.col{flex:1;display:flex;flex-direction:column;gap:3.6mm}
-.dia{border:.25mm solid rgba(214,178,94,.32);border-radius:3.5mm;padding:3mm 4mm 2.6mm;background:linear-gradient(160deg,rgba(250,244,230,.05),rgba(250,244,230,.015));break-inside:avoid}
-.dia header{display:flex;align-items:center;gap:3.2mm;padding-bottom:2.2mm;margin-bottom:1.8mm;border-bottom:.2mm solid rgba(214,178,94,.22)}
-.num{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24pt;line-height:.9;color:transparent;-webkit-text-stroke:.3mm #D6B25E;font-feature-settings:"lnum"}
-.fecha{margin:0 0 .6mm;font-size:6.3pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#D6B25E}
-h3{margin:0;font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-weight:600;font-size:14pt;line-height:1.05}
+/* Cabecera */
+.cab{position:relative;display:flex;align-items:center;gap:3.5mm}
+.cab img{width:13mm;height:auto}
+.marca{margin:0;font-size:5.8pt;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#F1D78A;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+h1{margin:.6mm 0 0;font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-weight:600;font-size:19pt;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.cab-der{margin-left:auto;text-align:right}
+.prog{margin:0;font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-style:italic;font-weight:600;font-size:13pt;color:#F1D78A;text-shadow:0 1px 6px rgba(0,0,0,.8);font-feature-settings:"lnum"}
+.cuando{margin:.6mm 0 0;font-size:7pt;font-weight:600;color:#FAF4E6;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+:lang(zh) .prog,:lang(zh) h2{font-style:normal}
+/* Día en grande sobre la foto */
+.heroe{position:relative;flex:1;display:flex;align-items:flex-end;gap:5mm;padding-bottom:5mm;min-height:40mm}
+.heroe::before{content:'';position:absolute;left:-16mm;right:-16mm;bottom:-70mm;height:130mm;background:linear-gradient(180deg,transparent,rgba(6,35,26,.5) 30%,rgba(6,35,26,.88) 52%,#06231A 72%);pointer-events:none}
+.heroe>*{position:relative}
+.num{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:92pt;line-height:.75;color:transparent;-webkit-text-stroke:.5mm #F1D78A;text-shadow:0 0 12mm rgba(241,215,138,.25);font-feature-settings:"lnum"}
+.fecha{margin:0 0 1.2mm;font-size:7.4pt;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#F1D78A}
+h2{margin:0;font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-weight:600;font-size:31pt;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.mayor{display:flex;align-items:flex-start;gap:2mm;margin:3mm 0 0;padding:2mm 3.4mm;border-radius:2.5mm;border:.25mm solid rgba(241,215,138,.4);background:rgba(42,15,69,.72);font-size:7.6pt;line-height:1.4;color:#E9DDF3;max-width:118mm}
+.mayor svg{width:3.6mm;height:3.6mm;color:#F1D78A;flex:none;margin-top:.4mm}
+.mayor b{display:block;font-size:5.8pt;letter-spacing:.24em;text-transform:uppercase;color:#F1D78A}
+.mayor strong{color:#FAF4E6}
+/* Tarjeta con las actividades */
+.tarjeta{position:relative;padding:5mm 6mm 4.6mm;border-radius:4mm;border:.3mm solid rgba(241,215,138,.38);background:linear-gradient(160deg,rgba(11,46,35,.9),rgba(6,35,26,.9));box-shadow:0 3mm 10mm rgba(0,0,0,.45)}
 ol{list-style:none;margin:0;padding:0;position:relative}
-li{position:relative;display:grid;grid-template-columns:12mm 6mm 1fr;align-items:start;gap:0 2.4mm;padding:.9mm 0}
-li:not(:last-child)::before{content:'';position:absolute;left:calc(12mm + 2.4mm + 3mm - .1mm);top:7mm;bottom:-1.2mm;width:.2mm;background:rgba(214,178,94,.35)}
-time{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:12pt;line-height:6mm;color:#F1D78A;text-align:right;font-feature-settings:"lnum","tnum"}
-.ico{position:relative;z-index:1;width:6mm;height:6mm;border-radius:50%;border:.25mm solid #D6B25E;background:#0B2E23;display:grid;place-items:center;color:#F1D78A}
-.ico svg{width:3.2mm;height:3.2mm}
-li p{margin:0;padding-top:.8mm;font-size:8.4pt;line-height:1.32;color:#E3EEE8}
-.lugar{display:inline-flex;align-items:center;gap:1mm;margin-top:.4mm;font-size:6.9pt;color:#D9C99A;text-decoration:none}
-.lugar svg{width:2.6mm;height:2.6mm;color:#2FBF71;flex:none}
-.mayor{margin:0 0 1.8mm;padding:1.5mm 2.4mm;border-radius:2mm;background:rgba(74,29,115,.35);font-size:7pt;line-height:1.4;color:#CFE0D6}
-.mayor b{display:block;font-size:5.8pt;letter-spacing:.22em;text-transform:uppercase;color:#D6B25E}
-.mayor span{color:#FAF4E6;font-weight:700}
-.mini{position:relative;display:flex;align-items:center;justify-content:center;gap:3mm;padding-bottom:3mm;border-bottom:.25mm solid rgba(214,178,94,.25)}
-.mini img{width:9mm;height:auto}
-.mini p{margin:0;font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-size:15pt;font-weight:600}
-.mini span{font-size:7pt;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#D6B25E}
-.cinta{position:relative;display:flex;justify-content:center;align-items:center;gap:4mm;margin-top:3.8mm;padding:2mm 4mm;border-radius:99mm;border:.25mm solid rgba(214,178,94,.35);background:linear-gradient(90deg,rgba(42,15,69,.2),rgba(42,15,69,.85),rgba(42,15,69,.2));font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-style:italic;font-size:12.5pt;color:#F1D78A}
+li{position:relative;display:grid;grid-template-columns:15mm 7mm 1fr;align-items:start;gap:0 3mm;padding:1.5mm 0}
+li:not(:last-child)::before{content:'';position:absolute;left:calc(15mm + 3mm + 3.5mm - .1mm);top:8.5mm;bottom:-1.6mm;width:.25mm;background:linear-gradient(rgba(241,215,138,.6),rgba(214,178,94,.2))}
+time{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:15pt;line-height:7mm;color:#F1D78A;text-align:right;font-feature-settings:"lnum","tnum"}
+.ico{position:relative;z-index:1;width:7mm;height:7mm;border-radius:50%;border:.3mm solid #D6B25E;background:#0B2E23;display:grid;place-items:center;color:#F1D78A}
+li:first-child .ico{background:linear-gradient(135deg,#D6B25E,#F1D78A);color:#06231A}
+.ico svg{width:3.7mm;height:3.7mm}
+li p{margin:0;padding-top:1.1mm;font-size:10pt;line-height:1.35;color:#F3EEE2}
+.lugar{display:inline-flex;align-items:center;gap:1.2mm;margin-top:.9mm;padding:.5mm 2.2mm .5mm 1.6mm;border-radius:99mm;border:.2mm solid rgba(214,178,94,.35);background:rgba(4,26,19,.6);font-size:7.4pt;color:#E2D3A4;text-decoration:none}
+.lugar svg{width:2.8mm;height:2.8mm;color:#2FBF71;flex:none}
+/* Días con muchas actividades: un poco más compacto */
+.larga .heroe{min-height:30mm;padding-bottom:4mm}
+.larga .num{font-size:74pt}
+.larga h2{font-size:26pt}
+.larga li{padding:1mm 0}
+.larga li p{font-size:9.2pt;padding-top:.9mm}
+.larga time{font-size:13.5pt;line-height:6.4mm}
+.larga .ico{width:6.4mm;height:6.4mm}
+.larga li:not(:last-child)::before{top:7.6mm;left:calc(15mm + 3mm + 3.2mm - .1mm)}
+.larga .lugar{font-size:7pt;margin-top:.6mm}
+.larga .tarjeta{padding:4mm 6mm 3.8mm}
+/* Pie */
+.pie{position:relative;margin-top:4mm}
+.cinta{display:flex;justify-content:center;align-items:center;gap:4mm;padding:1.6mm 4mm;border-radius:99mm;border:.25mm solid rgba(214,178,94,.35);background:linear-gradient(90deg,rgba(42,15,69,.25),rgba(42,15,69,.9),rgba(42,15,69,.25));font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-style:italic;font-size:11.5pt;color:#F1D78A}
 :lang(zh) .cinta{font-style:normal}
-.cinta i{font-style:normal;color:#2FBF71;font-size:7pt}
-.pie{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:3.4mm;padding:3.2mm 2mm 3.2mm;border-radius:3.5mm;border:.25mm solid rgba(214,178,94,.3);background:linear-gradient(160deg,rgba(250,244,230,.05),rgba(250,244,230,.015));text-align:center;font-size:7.6pt;line-height:1.5;color:#CFE0D6}
-.pie>div{position:relative;display:flex;flex-direction:column;align-items:center;padding:0 3.5mm}
-.pie>div+div::before{content:'';position:absolute;left:0;top:1mm;bottom:1mm;width:.2mm;background:linear-gradient(180deg,transparent,rgba(214,178,94,.45),transparent)}
-.pie .ic{width:6.4mm;height:6.4mm;margin-bottom:1.3mm;border-radius:50%;border:.25mm solid #D6B25E;background:#0B2E23;display:grid;place-items:center;color:#F1D78A}
-.pie .ic svg{width:3.2mm;height:3.2mm}
-.pie .t{margin:0 0 1.2mm;font-size:6.2pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#D6B25E}
-.pie p{margin:0}
-.pie .sub{margin-top:.6mm;font-size:6.9pt;color:#8FA89B}
-.pie .boton{display:inline-flex;align-items:center;gap:1.5mm;margin-top:.4mm;padding:1.3mm 3.4mm;border-radius:99mm;background:linear-gradient(120deg,#1F9D57,#2FBF71);color:#fff;font-weight:700;font-size:7.4pt;text-decoration:none}
-.pie .boton svg{width:3.2mm;height:3.2mm}
-.pie .redes{display:inline-flex;flex-direction:column;gap:.9mm;align-items:flex-start;text-align:left}
-.pie .redes a{display:inline-flex;align-items:center;gap:1.6mm;color:#FAF4E6;text-decoration:none;font-weight:600}
-.pie .redes svg{width:3.2mm;height:3.2mm;color:#F1D78A;flex:none}
-.pie .redes span{color:#8FA89B;font-weight:400}
-.final{position:relative;display:flex;justify-content:center;align-items:center;gap:3mm;margin-top:2.6mm;font-size:6.4pt;color:#8FA89B}
+.cinta i{font-style:normal;color:#2FBF71;font-size:6.5pt}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:4mm;margin-top:2.8mm;font-size:7pt;color:#CFE0D6}
+.dato{display:flex;align-items:center;gap:1.8mm;line-height:1.35}
+.dato b{display:block;font-size:5.8pt;letter-spacing:.2em;text-transform:uppercase;color:#D6B25E}
+.dato svg,.redes svg{width:3.4mm;height:3.4mm;color:#F1D78A;flex:none}
+.boton{display:inline-flex;align-items:center;gap:1.5mm;padding:1.3mm 3.4mm;border-radius:99mm;background:linear-gradient(120deg,#1F9D57,#2FBF71);color:#fff;font-weight:700;font-size:7.2pt;text-decoration:none;white-space:nowrap}
+.boton svg{width:3.2mm;height:3.2mm}
+.redes{display:inline-flex;align-items:center;gap:2mm}
+.redes a{display:grid;place-items:center;width:6mm;height:6mm;border-radius:50%;border:.25mm solid rgba(214,178,94,.45)}
+.redes span{color:#8FA89B}
+.final{display:flex;justify-content:center;align-items:center;gap:2.6mm;margin-top:2.4mm;font-size:6.2pt;color:#8FA89B}
 .final i{font-style:normal;color:#2FBF71;font-size:5pt}
 .final a{color:#8FA89B;text-decoration:none}
-</style></head><body><div class="hoja">
-<div class="marco"></div><span class="esq e1"></span><span class="esq e2"></span><span class="esq e3"></span><span class="esq e4"></span>
-<span class="anio">${ANIO}</span>
-<div class="cab">
-  <img src="${ESCUDO}" alt="">
-  <p class="marca">${esc(d.marca)}</p>
-  <h1>San Juan 1 Lealtad</h1>
-  <div class="orn">✦</div>
-  <h2>${esc(d.programa)} ${ANIO}</h2>
-  <p class="cuando"><b>${esc(d.fechas)}</b> · ${esc(d.lugar)}</p>
-</div>
-<div class="cuerpo">
-  <div class="col">${dia(d.dias[0])}</div>
-  <div class="col">${dia(d.dias[1])}</div>
-</div>
-</div>
-<div class="hoja">
-<div class="marco"></div><span class="esq e1"></span><span class="esq e2"></span><span class="esq e3"></span><span class="esq e4"></span>
-<div class="mini"><img src="${ESCUDO}" alt=""><p>San Juan 1 Lealtad</p><span>${esc(d.programa)} ${ANIO}</span></div>
-<div class="cuerpo">
-  <div class="col">${dia(d.dias[2])}</div>
-  <div class="col">${dia(d.dias[3])}</div>
-</div>
-<div class="cinta">${d.cinta.map(esc).join('<i>✦</i>')}</div>
-<div class="pie">
-  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><p class="t">${esc(d.localTit)}</p><p>${esc(d.dir)}</p><p class="sub">${esc(d.refTit)}: ${esc(d.ref)}</p></div>
-  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21l1.6-4.6A9 9 0 1 1 7.6 19.4L3 21z"/><path d="M9 8.6c.2 3.2 3.2 6.2 6.4 6.4l1.1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2L9 8.6z" fill="currentColor" stroke-width="1"/></svg></span><p class="t">WhatsApp</p><a class="boton" href="${d.waHref.replace(/&/g, '&amp;')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21l1.6-4.6A9 9 0 1 1 7.6 19.4L3 21z"/><path d="M9 8.6c.2 3.2 3.2 6.2 6.4 6.4l1.1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2L9 8.6z" fill="currentColor" stroke-width="1"/></svg>${esc(d.waTexto)}</a></div>
-  <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><p class="t">${esc(d.siguenos)}</p><div class="redes">
-    <a href="https://www.facebook.com/share/1J6su4DQoR/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 22v-8h2.8l.5-3.4H14V8.5c0-1 .3-1.6 1.7-1.6h1.7v-3a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.5H8V14h2.7v8H14z"/></svg>Facebook</a>
-    <a href="https://www.instagram.com/c.n.sanjuan1lealtad/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Instagram <span>@c.n.sanjuan1lealtad</span></a>
-    <a href="https://www.tiktok.com/@cnsanjuan1lealtad89"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.2 2.5c.4 2.4 1.9 4 4.3 4.2v3.3a7.6 7.6 0 0 1-4.3-1.4v6.6a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.4a2.7 2.7 0 1 0 1.8 2.5V2.5h3.2z"/></svg>TikTok <span>@cnsanjuan1lealtad89</span></a></div></div>
-</div>
-<div class="final"><span>${esc(d.copy)}</span><i>✦</i><a href="https://alexbera21.github.io/san-juan-1-lealtad/">alexbera21.github.io/san-juan-1-lealtad</a></div>
-</div></body></html>`;
+</style></head><body>${d.dias.map(hoja).join('')}</body></html>`;
 };
 
 (async () => {

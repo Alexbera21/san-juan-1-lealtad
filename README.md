@@ -47,7 +47,7 @@ Nota: tres fotos son de la Municipalidad Provincial de Huánuco (llevan su créd
 
 - Los PDF (uno por idioma) están en la carpeta `pdf/`. El botón "Descargar el programa" da el del idioma que la persona está viendo.
 - Se crean desde la propia página: si cambias el programa en `index.html`, vuelve a crearlos. Para eso, sirve la web en `http://127.0.0.1:5500` y ejecuta `node herramientas/generar-pdf.js` (necesita Playwright y Google Chrome).
-- El programa vigente es el **2027** (`pdf/programa-2027-…pdf`, 2 páginas). Para otro año, cambia `ANIO` en `herramientas/generar-pdf.js` y el nombre de los archivos en `index.html` y `js/idiomas.js`.
+- El programa vigente es el **2027** (`pdf/programa-2027-…pdf`, 4 páginas: un día por página, cada una con su foto de fondo; las fotos se eligen en `FOTOS` dentro de `herramientas/generar-pdf.js`). Para otro año, cambia `ANIO` en `herramientas/generar-pdf.js` y el nombre de los archivos en `index.html` y `js/idiomas.js`.
 
 ## Efectos
 
