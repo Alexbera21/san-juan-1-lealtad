@@ -1,3 +1,5 @@
 d-pj.png
 m-pj.png
 *.png.tmp
+audio/*
+!audio/negritos.mp3
