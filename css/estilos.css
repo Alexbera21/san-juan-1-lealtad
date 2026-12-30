@@ -858,3 +858,20 @@ body::after{content:'';position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .act-lugar em::after{content:'↗';font-size:12px;letter-spacing:0}
 .act-sale{display:none}
 }
+
+/* ================= CUENTA REGRESIVA: enlace al programa y próxima actividad ================= */
+.cuenta-link{display:inline-flex;align-items:center;gap:8px;margin-top:30px;padding:10px 20px;border-radius:999px;border:1px solid rgba(214,178,94,.35);color:#F1D78A;font-size:13px;font-weight:700;letter-spacing:.08em;text-decoration:none;transition:border-color .25s,background .25s}
+.cuenta-link::after{content:'→';transition:transform .25s}
+.cuenta-link:focus-visible{outline:2px solid #F1D78A;outline-offset:3px}
+@media (hover:hover){.cuenta-link:hover{border-color:#F1D78A;background:rgba(214,178,94,.1)}.cuenta-link:hover::after{transform:translateX(3px)}}
+.cuenta-prox{max-width:560px;margin:22px auto 0;padding:18px 22px 20px;border-radius:18px;border:1px solid rgba(214,178,94,.3);background:rgba(4,26,19,.5);text-align:left}
+.cuenta-prox[hidden]{display:none}
+.cuenta-prox-et{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#2FBF71}
+.cuenta-prox-fila{display:flex;align-items:baseline;gap:16px}
+.cuenta-prox-fila time{flex-shrink:0;font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;color:#F1D78A;line-height:1}
+.cuenta-prox-fila p{margin:0;font-size:16px;line-height:1.5;color:#FAF4E6}
+.cuenta-prox .act-lugar{margin-left:0}
+@media (max-width:640px){.cuenta-link{margin-top:24px;font-size:12px}.cuenta-prox{padding:16px 16px 18px}.cuenta-prox-fila time{font-size:26px}.cuenta-prox-fila p{font-size:15px}}
+/* Cuando llega la víspera: el mensaje pasa a ser el título */
+.cuenta-caja.en-curso .cuenta-tit,.cuenta-caja.en-curso .cuenta-fecha{display:none}
+.cuenta-caja.en-curso .cuenta-msg{font-size:clamp(30px,4.4vw,46px);font-weight:600;line-height:1.15;color:#FAF4E6}

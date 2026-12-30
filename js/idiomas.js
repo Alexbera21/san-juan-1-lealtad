@@ -252,6 +252,12 @@ const T = {
   'Baile social con Maxiband y Kevin y su Orquesta': ['Social dance with Maxiband and Kevin y su Orquesta', '与 Maxiband 和 Kevin y su Orquesta 联欢舞会', 'Raymi tusuy Maxiband, Kevin y su Orquesta ima kuska'],
 
   // ---------- Programa 2027 ----------
+  '4 días': ['4 days', '4 天', '4 p\'unchay'],
+  'De fiesta, de la víspera a la gran despedida': ['Of celebration, from the eve to the grand farewell', '从前夜到盛大告别的节庆', 'Raymi, raymi ch\'isinmanta hatun kacharparikama'],
+  'Ver el programa completo': ['See the full program', '查看完整节目', 'Tukuy ruraykunata qhaway'],
+  'Próxima actividad': ['Next activity', '下一项活动', 'Qatiq ruray'],
+  'Hoy': ['Today', '今天', 'Kunan p\'unchay'],
+  'Mañana': ['Tomorrow', '明天', 'Paqarin'],
   'Así viviremos la fiesta 2027': ['How we will live the 2027 festival', '我们将这样度过2027年节庆', 'Kayhinam 2027 raymita kawsasaqku'],
   '7 — 10 de enero Huánuco · Barrio San Juan Cuchillo Programa oficial de la cofradía': ['<span>January 7 — 10</span>Huánuco · San Juan Cuchillo neighborhood<br>Official program of the brotherhood', '<span>1月7日 — 10日</span>瓦努科 · 圣胡安库奇略街区<br>兄弟会官方节目', '<span>7 — 10 Qhapaq raymi killapi</span>Huánuco · San Juan Cuchillo llaqta<br>Tusuq huñupa chiqap ruraykunan'],
   'Segundo día': ['Second day', '第二天', 'Iskay kaq p\'unchay'],
@@ -391,6 +397,12 @@ const T = {
 
 // ---------- Italiano: 'texto en español': 'Italiano' ----------
 const IT = {
+  '4 días': '4 giorni',
+  'De fiesta, de la víspera a la gran despedida': 'Di festa, dalla vigilia al grande commiato',
+  'Ver el programa completo': 'Vedi il programma completo',
+  'Próxima actividad': 'Prossima attività',
+  'Hoy': 'Oggi',
+  'Mañana': 'Domani',
   'Así viviremos la fiesta 2027': 'Così vivremo la festa 2027',
   '7 — 10 de enero Huánuco · Barrio San Juan Cuchillo Programa oficial de la cofradía': '<span>7 — 10 gennaio</span>Huánuco · Quartiere San Juan Cuchillo<br>Programma ufficiale della confraternita',
   'Segundo día': 'Secondo giorno',
@@ -695,7 +707,9 @@ const saltar = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'svg']);
 const recorrer = (el) => {
   if (saltar.has(el.nodeName) || el.id === 'idioma') return;
   const k = norm(plano(el));
-  if (k && T[k]) {
+  // Una caja con un solo elemento adentro (y sin texto propio): se traduce ese elemento, no la caja
+  const envoltorio = el.children.length === 1 && ![...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim());
+  if (k && T[k] && !envoltorio) {
     // Si dentro hay un enlace, se traduce el enlace (no el párrafo entero) para no perder el link
     if (!el.querySelector('svg, img, a, input, select, textarea')) { textos.push({ el, k, es: el.innerHTML }); return; }
     const sueltos = [...el.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue.trim());

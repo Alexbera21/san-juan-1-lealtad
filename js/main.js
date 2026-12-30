@@ -3,7 +3,7 @@ const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 
 // ---------- Programa: selector de días ----------
 const dias = [...document.querySelectorAll('.dia')];
-const elegirDia = (dia, enfocar) => {
+const elegirDia = (dia, enfocar, sinDesplazar) => {
   dias.forEach((d) => {
     const activo = d === dia;
     d.classList.toggle('activo', activo);
@@ -12,7 +12,7 @@ const elegirDia = (dia, enfocar) => {
     document.getElementById('dia-' + d.dataset.dia).hidden = !activo;
   });
   if (enfocar) dia.focus();
-  dia.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  if (!sinDesplazar) dia.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
 };
 dias.forEach((dia, i) => {
   dia.addEventListener('click', () => elegirDia(dia));
@@ -199,35 +199,70 @@ if (atajos) {
   actualizar();
 }
 
-// ---------- Cuenta regresiva para la víspera ----------
-// Para la próxima fiesta, cambia esta fecha (hora de Perú, -05:00) y el texto de la fecha en index.html
-const VISPERA = new Date('2027-01-07T16:00:00-05:00');
-const FIN_FIESTA = new Date('2027-01-11T04:00:00-05:00'); // después de la gran despedida
+// ---------- Cuenta regresiva para la víspera (y, durante la fiesta, la próxima actividad del programa) ----------
+// Para la próxima fiesta, cambia estas fechas (hora de Perú, -05:00), el texto de la fecha en index.html y DIAS_FIESTA.
+const VISPERA = new Date('2027-01-07T16:00:00-05:00'); // concentración de la víspera
+const FIN_FIESTA = new Date('2027-01-11T02:00:00-05:00'); // después del baile social de la gran despedida
+const DIAS_FIESTA = ['2027-01-07', '2027-01-08', '2027-01-09', '2027-01-10']; // una fecha por pestaña del programa
 const reloj = document.getElementById('cuenta-reloj');
 if (reloj) {
   const msg = document.getElementById('cuenta-msg');
+  const prox = document.getElementById('cuenta-prox');
+  const tr = (s) => (window.tr || String)(s);
   const nums = Object.fromEntries([...reloj.querySelectorAll('[data-u]')].map((n) => [n.dataset.u, n]));
   const dos = (n) => String(n).padStart(2, '0');
-  let timer = null;
+  // Fecha y minutos del día en hora de Perú, sin importar la zona horaria del celular
+  const peru = (t) => new Date(t - 5 * 3600e3);
+  const fechaPeru = (t) => peru(t).toISOString().slice(0, 10);
+  const minutosPeru = (t) => peru(t).getUTCHours() * 60 + peru(t).getUTCMinutes();
+  const minutos = (li) => { const [h, m] = li.querySelector('time').textContent.split(':').map(Number); return h * 60 + m; };
+  const actividades = (i) => [...document.querySelectorAll(`#dia-${i} .linea li`)];
+
+  // Busca la próxima actividad: hoy (desde la hora actual) o, si ya terminó el día, la primera de mañana
+  const siguiente = (ahora) => {
+    const hoy = DIAS_FIESTA.indexOf(fechaPeru(ahora));
+    if (hoy < 0) return null;
+    const li = actividades(hoy).find((x) => minutos(x) >= minutosPeru(ahora));
+    if (li) return { dia: hoy, li, cuando: 'Hoy' };
+    if (hoy + 1 < DIAS_FIESTA.length) return { dia: hoy + 1, li: actividades(hoy + 1)[0], cuando: 'Mañana' };
+    return { dia: hoy, li: null };
+  };
+
+  let timer = null, clave = '', diaElegido = false;
+  const pintarFiesta = (ahora, forzar) => {
+    const enFiesta = ahora < FIN_FIESTA;
+    msg.dataset.es = enFiesta ? '¡La fiesta ya empezó! Te esperamos en el barrio.' : 'Gracias por acompañarnos en la fiesta 2027. Pronto anunciaremos la próxima.';
+    msg.textContent = tr(msg.dataset.es);
+    const s = enFiesta ? siguiente(ahora) : null;
+    // Durante la fiesta, el programa se abre en el día de hoy
+    if (s && !diaElegido) { const tab = document.getElementById('tab-' + DIAS_FIESTA.indexOf(fechaPeru(ahora))); if (tab) elegirDia(tab, false, true); diaElegido = true; }
+    const nueva = s && s.li ? `${s.dia}-${s.li.querySelector('time').textContent}-${document.documentElement.lang}` : 'nada';
+    if (nueva === clave && !forzar) return;
+    clave = nueva;
+    if (!s || !s.li) { prox.hidden = true; prox.innerHTML = ''; return; }
+    const nombreDia = document.querySelector(`#tab-${s.dia} .dia-nom`).textContent;
+    const lugar = s.li.querySelector('.act-lugar');
+    prox.innerHTML = `<p class="cuenta-prox-et">${tr('Próxima actividad')} · ${tr(s.cuando)} · ${nombreDia}</p>`
+      + `<div class="cuenta-prox-fila"><time>${s.li.querySelector('time').textContent}</time><p>${(s.li.querySelector('.act p') || s.li.querySelector('.act')).textContent}</p></div>`
+      + (lugar ? lugar.outerHTML : '');
+    prox.hidden = false;
+  };
   const pintar = () => {
     const ahora = Date.now();
     const falta = VISPERA - ahora;
     if (falta > 0) {
       const s = Math.floor(falta / 1000);
       const valores = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
-      Object.entries(valores).forEach(([u, v]) => { const t = u === 'd' ? String(v) : dos(v); if (nums[u].textContent !== t) nums[u].textContent = t; });
+      Object.entries(valores).forEach(([u, v]) => { const t = dos(v); if (nums[u].textContent !== t) nums[u].textContent = t; });
       return;
     }
-    // Ya llegó la víspera: cambia el reloj por un mensaje
-    clearInterval(timer);
-    reloj.hidden = true;
-    msg.hidden = false;
-    msg.dataset.es = ahora < FIN_FIESTA ? '¡La fiesta ya empezó! Te esperamos en el barrio.' : 'Gracias por acompañarnos en la fiesta 2027. Pronto anunciaremos la próxima.';
-    msg.textContent = (window.tr || String)(msg.dataset.es);
+    // Ya llegó la víspera: el reloj se cambia por un mensaje y la próxima actividad
+    if (!reloj.hidden) { reloj.hidden = true; msg.hidden = false; reloj.closest('.cuenta-caja').classList.add('en-curso'); clearInterval(timer); timer = setInterval(pintar, 20000); }
+    pintarFiesta(ahora);
   };
   pintar();
-  timer = setInterval(pintar, 1000);
-  document.addEventListener('idiomacambio', () => { if (msg.dataset.es) msg.textContent = (window.tr || String)(msg.dataset.es); });
+  if (!timer) timer = setInterval(pintar, 1000);
+  document.addEventListener('idiomacambio', () => { if (msg.dataset.es) pintarFiesta(Date.now(), true); });
 }
 
 // ---------- Menú: lleva justo al título de cada sección ----------

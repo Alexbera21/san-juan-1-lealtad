@@ -93,3 +93,11 @@ El programa (sección `#programa`) tiene 4 días, del 7 al 10 de enero de 2027. 
 
 - Para cambiar una dirección, edita el `href` y el texto del enlace `.act-lugar` de esa actividad en `index.html`.
 - Si cambias un texto del programa, cambia también su traducción en `js/idiomas.js` y vuelve a generar los PDF.
+
+## Cuenta regresiva durante la fiesta
+
+- **Antes de la víspera** (jueves 7 de enero de 2027, 4:00 p. m., hora de Perú): muestra días, horas, minutos y segundos.
+- **Del 7 al 10 de enero:** el reloj se cambia por "¡La fiesta ya empezó!" y la **próxima actividad** del programa, con hora, nombre y botón de mapa. Si ya terminaron las actividades del día, muestra la primera de mañana. La pestaña del programa se abre sola en el día de hoy.
+- **Después de la gran despedida** (desde el lunes 11 a las 2:00 a. m.): muestra un mensaje de agradecimiento.
+
+Las fechas están en `js/main.js`: `VISPERA`, `FIN_FIESTA` y `DIAS_FIESTA` (una fecha por pestaña del programa). Siempre se calcula con la hora de Perú, aunque el celular esté en otra zona horaria.
