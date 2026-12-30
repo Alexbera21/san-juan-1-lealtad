@@ -864,7 +864,7 @@ document.querySelectorAll('.pj').forEach((carta) => {
 const aniosFe = document.getElementById('anios-fe');
 if (aniosFe) aniosFe.textContent = new Date().getFullYear() - Number(aniosFe.dataset.fundacion);
 
-// ---------- Música de negritos: botón flotante, solo suena si la persona lo pide ----------
+// ---------- Música de negritos: suena de fondo al entrar; el botón flotante la pausa ----------
 (() => {
   const boton = document.getElementById('musica');
   const audio = document.getElementById('musica-audio');
@@ -914,14 +914,14 @@ if (aniosFe) aniosFe.textContent = new Date().getFullYear() - Number(aniosFe.dat
     encendida = false;
     boton.classList.remove('sonando');
     fundir(0, 600, () => { audio.pause(); });
-    if (recordar) { try { localStorage.setItem('musica', '0'); } catch (e) {} }
+    if (recordar) { try { sessionStorage.setItem('musica', '0'); } catch (e) {} }
   };
 
   boton.addEventListener('click', () => {
     boton.classList.add('usado');
     if (!encendida) {
       tocar();
-      try { localStorage.setItem('musica', '1'); } catch (e) {}
+      try { sessionStorage.removeItem('musica'); } catch (e) {}
     } else {
       pausar();
     }
@@ -936,16 +936,22 @@ if (aniosFe) aniosFe.textContent = new Date().getFullYear() - Number(aniosFe.dat
     else if (!document.hidden && pausadaPorPestana) { pausadaPorPestana = false; tocar(); }
   });
 
-  // Si la última vez la dejó sonando, vuelve con su primer toque en la página
-  let quiere = false;
-  try { quiere = localStorage.getItem('musica') === '1'; } catch (e) {}
-  if (quiere) {
-    const reanudar = (e) => {
-      if (boton.contains(e.target)) return;
-      if (!boton.hidden && !encendida) { boton.classList.add('usado'); tocar(); }
-    };
-    document.addEventListener('pointerdown', reanudar, { once: true, capture: true });
-    document.addEventListener('keydown', reanudar, { once: true, capture: true });
+  // Al entrar, la música suena de fondo sola. Si el navegador no deja (pide un toque
+  // primero), empieza con el primer toque o tecla en cualquier parte de la página.
+  // Si la persona la pausó, se respeta durante esa visita.
+  let pausadaAntes = false;
+  try { pausadaAntes = sessionStorage.getItem('musica') === '0'; } catch (e) {}
+  const conToque = ['pointerdown', 'touchend', 'keydown'];
+  const alPrimerToque = (e) => {
+    if (boton.contains(e.target)) return quitarToque();
+    if (!encendida) tocar();
+    if (!audio.paused || encendida) quitarToque();
+  };
+  const quitarToque = () => conToque.forEach((ev) => document.removeEventListener(ev, alPrimerToque, true));
+  if (!pausadaAntes) {
+    conToque.forEach((ev) => document.addEventListener(ev, alPrimerToque, true));
+    audio.preload = 'auto';
+    tocar();
   }
 
   document.addEventListener('idiomacambio', rotular);
