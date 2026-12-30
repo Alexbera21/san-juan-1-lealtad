@@ -82,6 +82,7 @@ const visorImg = document.getElementById('visor-img');
 const visorTexto = document.getElementById('visor-texto');
 let actualVisor = 0, ultimoFoco = null;
 const mostrar = (i) => {
+  if (visor.classList.contains('unica')) return;
   actualVisor = (i + fuente.length) % fuente.length;
   visorImg.src = fuente[actualVisor].src;
   visorImg.alt = fuente[actualVisor].alt;
@@ -97,6 +98,7 @@ function abrirVisor(i) {
 }
 const cerrarVisor = () => {
   visor.hidden = true;
+  visor.classList.remove('unica');
   document.body.style.overflow = '';
   if (ultimoFoco) ultimoFoco.focus();
 };
@@ -110,7 +112,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') mostrar(actualVisor - 1);
   if (e.key === 'ArrowRight') mostrar(actualVisor + 1);
   if (e.key === 'Tab') { // mantiene el foco dentro del visor
-    const botones = [...visor.querySelectorAll('button')];
+    const botones = [...visor.querySelectorAll('button')].filter((b) => b.offsetParent);
     const i = botones.indexOf(document.activeElement);
     e.preventDefault();
     botones[(i + (e.shiftKey ? -1 : 1) + botones.length) % botones.length].focus();
@@ -124,6 +126,22 @@ visor.addEventListener('touchend', (e) => {
   const dx = e.changedTouches[0].clientX - toqueX;
   if (Math.abs(dx) > 50) mostrar(actualVisor + (dx < 0 ? 1 : -1));
   toqueX = null;
+});
+
+// Una sola imagen en el visor, sin flechas (por ejemplo, los auspiciadores)
+const abrirUnica = (src, alt, texto) => {
+  ultimoFoco = document.activeElement;
+  visor.classList.add('unica');
+  visorImg.src = src; visorImg.alt = alt; visorTexto.textContent = texto;
+  visorImg.style.animation = 'none'; void visorImg.offsetWidth; visorImg.style.animation = '';
+  visor.hidden = false;
+  document.body.style.overflow = 'hidden';
+  document.getElementById('visor-cerrar').focus();
+};
+const auspicios = document.getElementById('auspicios-img');
+if (auspicios) auspicios.addEventListener('click', () => {
+  const img = auspicios.querySelector('img');
+  abrirUnica(auspicios.dataset.grande, img.alt, (window.tr || String)('Auspiciadores oficiales 2027'));
 });
 
 // ---------- Botón "Síguenos": al tocarlo muestra las redes ----------
@@ -516,7 +534,6 @@ document.querySelectorAll('.pj').forEach((carta) => {
     if (l) out.push(l);
     return out;
   };
-  const arco = (x, y, w, h) => { const r = w / 2; ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, y + r); ctx.arc(x + r, y + r, r, Math.PI, 0); ctx.lineTo(x + w, y + h); ctx.closePath(); };
   const rombo = (x, y, s, color) => { ctx.save(); ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + s * .62, y); ctx.lineTo(x, y + s); ctx.lineTo(x - s * .62, y); ctx.closePath(); ctx.fill(); ctx.restore(); };
   const filete = (y, ancho, t) => {
     ctx.save();
@@ -558,25 +575,57 @@ document.querySelectorAll('.pj').forEach((carta) => {
     ctx.fillText(tr('Cofradía de Negritos').toUpperCase(), W / 2 + 4.5, 250); espacio(0);
     ctx.font = fuente(700, 66, 'c'); ctx.fillStyle = oro(t, 318, 60); ctx.fillText('San Juan 1 Lealtad', W / 2, 318);
 
-    // Foto en forma de arco
-    const ax = 250, ay = 372, aw = 580, ah = 500;
-    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; arco(ax, ay, aw, ah); ctx.fillStyle = t.marcoFoto; ctx.fill(); ctx.restore();
-    ctx.save(); arco(ax, ay, aw, ah); ctx.clip();
+    // Foto en un medallón redondo con rayos dorados, como una custodia
+    const mx = W / 2, my = 632, R = 236;
+    const ax = mx - R, ay = my - R, aw = R * 2, ah = R * 2;
+    // Rayos: finos, alternando largos y cortos, que se desvanecen hacia afuera
+    ctx.save();
+    g = ctx.createRadialGradient(mx, my, R, mx, my, R + 100);
+    g.addColorStop(0, t.oro[3]); g.addColorStop(1, 'rgba(214,178,94,0)');
+    ctx.fillStyle = g; ctx.globalAlpha = t === TEMAS.marfil ? .55 : .7; ctx.beginPath();
+    for (let k = 0; k < 64; k++) {
+      const a = (k / 64) * Math.PI * 2 - Math.PI / 2, largo = k % 2 ? 62 : 100, ancho = k % 2 ? .012 : .02;
+      ctx.moveTo(mx + Math.cos(a - ancho) * (R + 8), my + Math.sin(a - ancho) * (R + 8));
+      ctx.lineTo(mx + Math.cos(a) * (R + largo), my + Math.sin(a) * (R + largo));
+      ctx.lineTo(mx + Math.cos(a + ancho) * (R + 8), my + Math.sin(a + ancho) * (R + 8));
+    }
+    ctx.fill(); ctx.restore();
+    // Sombra y fondo del medallón
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18;
+    ctx.beginPath(); ctx.arc(mx, my, R + 22, 0, Math.PI * 2); ctx.fillStyle = t.marcoFoto; ctx.fill(); ctx.restore();
+    // Foto recortada en círculo
+    ctx.save(); ctx.beginPath(); ctx.arc(mx, my, R, 0, Math.PI * 2); ctx.clip();
     if (foto) {
       const e = Math.max(aw / foto.width, ah / foto.height), fw = foto.width * e, fh = foto.height * e;
       const x = Math.min(ax, Math.max(ax + aw - fw, ax + aw / 2 - fw * fx)), y = Math.min(ay, Math.max(ay + ah - fh, ay + ah / 2 - fh * fy));
       ctx.drawImage(foto, x, y, fw, fh);
     }
-    g = ctx.createLinearGradient(0, ay + ah * .55, 0, ay + ah); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = g; ctx.fillRect(ax, ay, aw, ah);
+    g = ctx.createLinearGradient(0, my + R * .35, 0, my + R); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = g; ctx.fillRect(ax, ay, aw, ah);
+    g = ctx.createRadialGradient(mx, my, R * .7, mx, my, R); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.28)'); ctx.fillStyle = g; ctx.fillRect(ax, ay, aw, ah);
     ctx.restore();
-    ctx.save(); ctx.strokeStyle = oro(t, ay + ah, ah); ctx.lineWidth = 5; arco(ax, ay, aw, ah); ctx.stroke();
-    ctx.globalAlpha = .5; ctx.strokeStyle = t.oro[3]; ctx.lineWidth = 1.5; arco(ax - 16, ay - 16, aw + 32, ah + 16); ctx.stroke(); ctx.restore();
-    rombo(W / 2, ay - 16, 13, t.oroTxt); rombo(W / 2, ay - 16, 5, t.estrella);
+    // Borde: aro dorado grueso, festón de arquitos y perlitas
+    ctx.save();
+    ctx.strokeStyle = oro(t, my + R, R * 2); ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(mx, my, R + 3, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = .55; ctx.strokeStyle = t.oroTxt; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mx, my, R - 9, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 1; ctx.strokeStyle = t.oro[3]; ctx.lineWidth = 2; ctx.beginPath();
+    const N = 40, rf = R + 21;
+    for (let k = 0; k < N; k++) {
+      const a0 = (k / N) * Math.PI * 2, a1 = ((k + 1) / N) * Math.PI * 2, am = (a0 + a1) / 2;
+      const x0 = mx + Math.cos(a0) * rf, y0 = my + Math.sin(a0) * rf;
+      if (k === 0) ctx.moveTo(x0, y0);
+      ctx.quadraticCurveTo(mx + Math.cos(am) * (rf + 14), my + Math.sin(am) * (rf + 14), mx + Math.cos(a1) * rf, my + Math.sin(a1) * rf);
+    }
+    ctx.stroke();
+    ctx.fillStyle = t.oroTxt;
+    for (let k = 0; k < N; k++) { const a = (k / N) * Math.PI * 2; ctx.beginPath(); ctx.arc(mx + Math.cos(a) * (R + 13), my + Math.sin(a) * (R + 13), 2.4, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+    // Adorno arriba: rombo dorado con centro verde
+    rombo(mx, my - R - 26, 15, t.oroTxt); rombo(mx, my - R - 26, 6, t.estrella);
 
     // Cinta "Invitación" sobre el borde de la foto
     const cinta = tr('Invitación').toUpperCase();
     ctx.font = fuente(700, 24, 'm'); espacio(10);
-    const cw = ctx.measureText(cinta).width + 110, cy = ay + ah;
+    const cw = ctx.measureText(cinta).width + 110, cy = my + R + 6;
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
     ctx.beginPath(); ctx.roundRect(W / 2 - cw / 2, cy - 32, cw, 64, 32); ctx.fillStyle = oro(t, cy + 32, 64); ctx.fill(); ctx.restore();
     ctx.save(); ctx.beginPath(); ctx.roundRect(W / 2 - cw / 2 + 7, cy - 25, cw - 14, 50, 25); ctx.strokeStyle = 'rgba(42,15,69,.35)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
@@ -896,7 +945,7 @@ if (aniosFe) aniosFe.textContent = new Date().getFullYear() - Number(aniosFe.dat
     const inicio = performance.now();
     const paso = (ahora) => {
       const k = Math.min(1, (ahora - inicio) / ms);
-      audio.volume = desde + (hasta - desde) * k;
+      audio.volume = Math.min(1, Math.max(0, desde + (hasta - desde) * k));
       if (k < 1) animacion = requestAnimationFrame(paso);
       else if (alTerminar) alTerminar();
     };

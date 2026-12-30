@@ -34,7 +34,7 @@ const leer = () => {
       mayorTit: t('.panel-mayor-tit', p), mayorQue: t('.panel-mayor-que', p), mayorNom: t('.panel-mayor-nom', p),
       acts: [...p.querySelectorAll('.linea li')].map((li) => {
         const a = li.querySelector('.act-lugar');
-        return { hora: t('time', li), texto: t('.act p', li), ico: li.querySelector('.linea-ico svg')?.outerHTML || '', lugar: a ? t('span', a) : '', mapa: a ? a.href : '' };
+        return { hora: t('time', li), texto: t('.act p:not(.act-orquesta)', li), orquesta: t('.act-orquesta', li), ico: li.querySelector('.linea-ico svg')?.outerHTML || '', lugar: a ? t('span', a) : '', mapa: a ? a.href : '' };
       }),
     })),
     localTit: t('.mapa-sello-tit'),
@@ -89,7 +89,7 @@ const plantilla = (d) => {
     </div>
   </section>
   <section class="tarjeta">
-    <ol>${x.acts.map((a) => `<li><time>${esc(a.hora)}</time><span class="ico">${a.ico}</span><div><p>${esc(a.texto)}</p>${a.lugar ? `<a class="lugar" href="${esc(a.mapa).replace(/"/g, '&quot;')}">${PIN}${esc(a.lugar)}</a>` : ''}</div></li>`).join('')}</ol>
+    <ol>${x.acts.map((a) => `<li><time>${esc(a.hora)}</time><span class="ico">${a.ico}</span><div><p>${esc(a.texto)}</p>${a.orquesta ? `<span class="orquesta">♪ ${esc(a.orquesta)}</span>` : ''}${a.lugar ? `<a class="lugar" href="${esc(a.mapa).replace(/"/g, '&quot;')}">${PIN}${esc(a.lugar)}</a>` : ''}</div></li>`).join('')}</ol>
   </section>
   <footer class="pie">
     <div class="cinta">${d.cinta.map(esc).join('<i>✦</i>')}</div>
@@ -156,6 +156,7 @@ li:first-child .ico{background:linear-gradient(135deg,#D6B25E,#F1D78A);color:#06
 .ico svg{width:3.7mm;height:3.7mm}
 li p{margin:0;padding-top:1.1mm;font-size:10pt;line-height:1.35;color:#F3EEE2}
 .lugar{display:inline-flex;align-items:center;gap:1.2mm;margin-top:.9mm;padding:.5mm 2.2mm .5mm 1.6mm;border-radius:99mm;border:.2mm solid rgba(214,178,94,.35);background:rgba(4,26,19,.6);font-size:7.4pt;color:#E2D3A4;text-decoration:none}
+.orquesta{display:inline-block;margin-top:.9mm;padding:.5mm 2.4mm;border-radius:99mm;border:.2mm solid rgba(241,215,138,.55);background:linear-gradient(90deg,rgba(74,29,115,.75),rgba(42,15,69,.75));font-size:7.6pt;font-weight:700;letter-spacing:.02em;color:#F1D78A}
 .lugar svg{width:2.8mm;height:2.8mm;color:#2FBF71;flex:none}
 /* Días con muchas actividades: un poco más compacto */
 .larga .heroe{min-height:30mm;padding-bottom:4mm}

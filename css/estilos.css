@@ -898,3 +898,21 @@ body::after{content:'';position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .con-intro:not(.intro-fin) .musica{visibility:hidden;animation-play-state:paused}
 @media (max-width:640px){.musica{width:48px;padding:0;justify-content:center}.musica-txt{display:none}}
 @media (prefers-reduced-motion:reduce){.musica,.musica::before,.musica-ondas i{animation:none}.musica-ondas i{height:12px}}
+
+/* ---------- Programa: orquesta de la despedida ---------- */
+.linea .act .act-orquesta{display:inline-flex;align-items:center;gap:8px;margin-top:9px;padding:6px 14px 6px 11px;border-radius:999px;border:1px solid rgba(241,215,138,.45);background:linear-gradient(90deg,rgba(74,29,115,.7),rgba(42,15,69,.55));box-shadow:inset 0 1px 0 rgba(241,215,138,.12);color:#E9DDB8;font-size:13px;font-weight:600;line-height:1.35}
+.act-orquesta svg{flex:none;color:#F1D78A}
+.act-orquesta b{color:#F1D78A;font-weight:800;letter-spacing:.02em}
+
+/* ---------- Programa: auspiciadores oficiales (solo la imagen, discreta) ---------- */
+.auspicios{display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px;max-width:760px;margin:46px auto 0;padding:22px 22px 22px 30px;border-radius:22px;border:1px solid rgba(214,178,94,.22);background:linear-gradient(120deg,rgba(42,15,69,.45),rgba(4,26,19,.55));box-shadow:0 24px 60px -34px rgba(0,0,0,.9)}
+.auspicios-eb{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#D6B25E}
+.auspicios-tit{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:600;line-height:1.15;color:#FAF4E6}
+.auspicios-nota{margin:10px 0 0;font-size:13px;color:#A9BDB2}
+.auspicios-img{position:relative;display:block;width:200px;padding:0;border:0;border-radius:14px;background:none;cursor:zoom-in;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.auspicios-img img{display:block;width:100%;height:auto;border-radius:14px;border:2px solid rgba(214,178,94,.55);box-shadow:0 18px 40px -16px rgba(0,0,0,.85),0 0 0 6px rgba(214,178,94,.08);filter:brightness(.9) saturate(.92);transition:filter .35s,box-shadow .35s}
+.auspicios-lupa{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(4,26,19,.82);border:1px solid rgba(214,178,94,.5);color:#F1D78A}
+.auspicios-img:focus-visible{outline:2px solid #F1D78A;outline-offset:4px}
+@media (hover:hover){.auspicios-img:hover{transform:translateY(-4px) rotate(-1deg)}.auspicios-img:hover img{filter:none;box-shadow:0 26px 50px -18px rgba(0,0,0,.9),0 0 0 6px rgba(214,178,94,.16)}}
+@media (max-width:640px){.auspicios{grid-template-columns:1fr;justify-items:center;text-align:center;gap:18px;padding:24px 18px}.auspicios-tit{font-size:24px}.auspicios-img{width:min(240px,72vw)}}
+.visor.unica .visor-flecha{display:none}

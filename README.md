@@ -109,3 +109,10 @@ Las fechas están en `js/main.js`: `VISPERA`, `FIN_FIESTA` y `DIAS_FIESTA` (una 
 - La canción está en `audio/negritos.mp3`: "La Danza de los Negritos" en guitarra, de Wild Richard, usada con permiso. Le quitamos los primeros 21 segundos y suena en bucle. Para cambiarla, reemplaza ese archivo por otro con el mismo nombre. El resto de archivos de `audio/` no se suben (ver `.gitignore`).
 - Si el archivo no está, el botón no aparece.
 - Se pausa al cambiar de pestaña y vuelve al regresar.
+
+## Auspiciadores y orquesta
+
+- Al final del programa hay una tarjeta discreta con la imagen de los **auspiciadores oficiales 2027**. Al tocarla se abre en grande en el visor, sin flechas. Para cambiarla, reemplaza `img/auspiciadores-2027.jpg` (la grande) y `img/auspiciadores-2027-chica.jpg` (la miniatura, de unos 430 px de ancho).
+- La orquesta de la despedida aparece como una etiqueta morada (`.act-orquesta`) debajo de la actividad de las 23:00 del domingo. El PDF también la muestra.
+- En la invitación, la foto va en un medallón redondo con rayos dorados, como una custodia.
+
