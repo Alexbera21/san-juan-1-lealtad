@@ -934,3 +934,27 @@ body::after{content:'';position:fixed;inset:-50%;z-index:90;pointer-events:none;
 @keyframes regalo-chispa{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
 @media (max-width:640px){.regalo{flex-direction:column;gap:12px;margin-top:16px;padding:22px 20px 24px;border-radius:24px;text-align:center}.regalo-txt{font-size:25px}.regalo-ico{width:52px;height:52px}}
 @media (prefers-reduced-motion:reduce){.regalo::before,.regalo-ico,.regalo-chispas i{animation:none}}
+
+/* ---------- Programa durante la fiesta: lo que ya pasó y lo que está en curso ---------- */
+.act-estado{display:inline-flex;align-items:center;gap:7px;margin:8px 0 0;padding:3px 11px 3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.6;vertical-align:middle}
+.act-estado+.act-lugar,.act-estado+.act-orquesta{margin-left:8px}
+.act-ahora .act-estado{color:#06231A;background:linear-gradient(135deg,#F1D78A,#D6B25E)}
+.act-ahora .act-estado::before{content:'';width:7px;height:7px;border-radius:50%;background:#B3261E;box-shadow:0 0 0 0 rgba(179,38,30,.6);animation:act-vivo 1.6s ease-out infinite}
+.act-pasada .act-estado{color:#7FD3A3;background:rgba(47,191,113,.1);border:1px solid rgba(47,191,113,.35)}
+/* En curso: fila iluminada, círculo dorado que late */
+.linea li.act-ahora{background:linear-gradient(90deg,transparent 0,rgba(241,215,138,.12) 25%,rgba(241,215,138,.03));border-radius:14px}
+.linea li.act-ahora .linea-ico{background:linear-gradient(135deg,#D6B25E,#F1D78A);color:#06231A;transform:scale(1.12);animation:act-latido 2s ease-out infinite}
+.linea li.act-ahora p{color:#FAF4E6}
+.linea li.act-ahora time{color:#FFF3C9;text-shadow:0 0 18px rgba(241,215,138,.45)}
+/* Ya pasó: más apagada, círculo verde con ✓ */
+.linea li.act-pasada time,.linea li.act-pasada .act>p{opacity:.55}
+.linea li.act-pasada .act-lugar,.linea li.act-pasada .act-orquesta{opacity:.6}
+.linea li.act-pasada .linea-ico{background:rgba(47,191,113,.14);border-color:#2FBF71;color:#7FD3A3;transform:none}
+.linea li.act-pasada .linea-ico svg{display:none}
+.linea li.act-pasada .linea-ico::after{content:'';width:12px;height:7px;margin-top:-3px;border-left:2.2px solid currentColor;border-bottom:2.2px solid currentColor;transform:rotate(-45deg)}
+.linea li.act-pasada::before{background:#2FBF71;border-color:#2FBF71;box-shadow:none}
+@media (hover:hover){.linea li.act-pasada:hover time,.linea li.act-pasada:hover .act>p,.linea li.act-pasada:hover .act-lugar{opacity:1}}
+@keyframes act-latido{0%{box-shadow:0 0 0 5px rgba(6,35,26,.9),0 0 0 5px rgba(241,215,138,.55)}70%{box-shadow:0 0 0 5px rgba(6,35,26,.9),0 0 0 18px rgba(241,215,138,0)}100%{box-shadow:0 0 0 5px rgba(6,35,26,.9),0 0 0 18px rgba(241,215,138,0)}}
+@keyframes act-vivo{0%{box-shadow:0 0 0 0 rgba(179,38,30,.6)}70%{box-shadow:0 0 0 7px rgba(179,38,30,0)}100%{box-shadow:0 0 0 0 rgba(179,38,30,0)}}
+@media (prefers-reduced-motion:reduce){.linea li.act-ahora .linea-ico,.act-ahora .act-estado::before{animation:none}}
+@media (max-width:640px){.act-estado+.act-lugar,.act-estado+.act-orquesta{margin-left:0}}

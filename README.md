@@ -97,6 +97,7 @@ El programa (sección `#programa`) tiene 4 días, del 7 al 10 de enero de 2027. 
 ## Cuenta regresiva durante la fiesta
 
 - **Antes de la víspera** (jueves 7 de enero de 2027, 4:00 p. m., hora de Perú): muestra días, horas, minutos y segundos.
+- **Programa marcado según la hora (del 7 al 10 de enero, hora de Perú):** la actividad que está ocurriendo se ilumina con el círculo dorado latiendo y la etiqueta "En curso". Las que ya pasaron quedan más apagadas, con un ✓ verde y la etiqueta "Ya pasó". Cada actividad dura hasta que empieza la siguiente; la última de cada día, 3 horas, y la última de la fiesta, hasta `FIN_FIESTA`. Antes y después de la fiesta no se marca nada.
 - **Del 7 al 10 de enero:** el reloj se cambia por "¡La fiesta ya empezó!" y la **próxima actividad** del programa, con hora, nombre y botón de mapa. Si ya terminaron las actividades del día, muestra la primera de mañana. La pestaña del programa se abre sola en el día de hoy.
 - **Después de la gran despedida** (desde el lunes 11 a las 2:00 a. m.): muestra un mensaje de agradecimiento.
 

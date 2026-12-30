@@ -246,6 +246,39 @@ if (reloj) {
     return { dia: hoy, li: null };
   };
 
+  // Marca en el programa lo que ya pasó (✓) y lo que está en curso (dorado), día por día.
+  // Cada actividad dura hasta que empieza la siguiente; la última del día, 3 horas
+  // (la última de la fiesta, hasta FIN_FIESTA). Fuera de la fiesta no se marca nada.
+  let claveMarcas = '';
+  const marcarPrograma = (ahora, forzar) => {
+    const inicio = new Date(DIAS_FIESTA[0] + 'T00:00:00-05:00');
+    const enFiesta = ahora >= inicio && ahora < FIN_FIESTA;
+    const estados = [];
+    DIAS_FIESTA.forEach((fecha, i) => {
+      const lis = actividades(i);
+      const inicios = lis.map((li) => new Date(`${fecha}T${li.querySelector('time').textContent.trim()}:00-05:00`).getTime());
+      lis.forEach((li, j) => {
+        const fin = j + 1 < lis.length ? inicios[j + 1]
+          : (i === DIAS_FIESTA.length - 1 ? FIN_FIESTA.getTime() : inicios[j] + 3 * 3600e3);
+        const estado = !enFiesta ? '' : ahora >= fin ? 'pasada' : ahora >= inicios[j] ? 'ahora' : '';
+        estados.push([li, estado]);
+      });
+    });
+    const nueva = estados.map(([, e]) => e[0] || '-').join('') + document.documentElement.lang;
+    if (nueva === claveMarcas && !forzar) return;
+    claveMarcas = nueva;
+    estados.forEach(([li, estado]) => {
+      li.classList.toggle('act-pasada', estado === 'pasada');
+      li.classList.toggle('act-ahora', estado === 'ahora');
+      li.querySelector('.act-estado')?.remove();
+      if (!estado) return;
+      const et = document.createElement('span');
+      et.className = 'act-estado';
+      et.textContent = tr(estado === 'ahora' ? 'En curso' : 'Ya pasó');
+      li.querySelector('.act p').after(et);
+    });
+  };
+
   let timer = null, clave = '', diaElegido = false;
   const pintarFiesta = (ahora, forzar) => {
     const enFiesta = ahora < FIN_FIESTA;
@@ -267,6 +300,7 @@ if (reloj) {
   };
   const pintar = () => {
     const ahora = Date.now();
+    marcarPrograma(ahora);
     const falta = VISPERA - ahora;
     if (falta > 0) {
       const s = Math.floor(falta / 1000);
@@ -280,7 +314,7 @@ if (reloj) {
   };
   pintar();
   if (!timer) timer = setInterval(pintar, 1000);
-  document.addEventListener('idiomacambio', () => { if (msg.dataset.es) pintarFiesta(Date.now(), true); });
+  document.addEventListener('idiomacambio', () => { marcarPrograma(Date.now(), true); if (msg.dataset.es) pintarFiesta(Date.now(), true); });
 }
 
 // ---------- Menú: lleva justo al título de cada sección ----------
