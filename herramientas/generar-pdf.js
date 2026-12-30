@@ -10,7 +10,7 @@ try { playwright = require(process.env.PLAYWRIGHT || 'playwright'); } catch (e) 
 }
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const WEB = process.env.WEB || 'http://127.0.0.1:5500/';
-const ANIO = '2026';
+const ANIO = '2027';
 const SALIDA = path.join(__dirname, '..', 'pdf');
 const IDIOMAS = ['es', 'en', 'it', 'zh', 'qu'];
 const ESCUDO = 'img/escudo-chico.png';
@@ -31,7 +31,11 @@ const leer = () => {
     cinta: [...document.querySelectorAll('.mq span:not([style])')].slice(0, 4).map((s) => s.textContent.trim()),
     dias: [...document.querySelectorAll('.panel')].map((p) => ({
       num: t('.panel-num', p), fecha: t('.panel-fecha', p), titulo: t('.panel-titulo', p),
-      acts: [...p.querySelectorAll('.linea li')].map((li) => ({ hora: t('time', li), texto: t('p', li), ico: li.querySelector('.linea-ico svg')?.outerHTML || '' })),
+      mayorTit: t('.panel-mayor-tit', p), mayorQue: t('.panel-mayor-que', p), mayorNom: t('.panel-mayor-nom', p),
+      acts: [...p.querySelectorAll('.linea li')].map((li) => {
+        const a = li.querySelector('.act-lugar');
+        return { hora: t('time', li), texto: t('.act p', li), ico: li.querySelector('.linea-ico svg')?.outerHTML || '', lugar: a ? t('span', a) : '', mapa: a ? a.href : '' };
+      }),
     })),
     localTit: t('.mapa-sello-tit'),
     dir: t('p:last-child', datos[0]), refTit: t('.ens-tit', datos[1]), ref: t('p:last-child', datos[1]),
@@ -43,12 +47,14 @@ const leer = () => {
 };
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 
 const plantilla = (d) => {
   const dia = (x) => `
     <section class="dia">
       <header><span class="num">${esc(x.num)}</span><div><p class="fecha">${esc(x.fecha)}</p><h3>${esc(x.titulo)}</h3></div></header>
-      <ol>${x.acts.map((a) => `<li><time>${esc(a.hora)}</time><span class="ico">${a.ico}</span><p>${esc(a.texto)}</p></li>`).join('')}</ol>
+      ${x.mayorNom ? `<p class="mayor"><b>${esc(x.mayorTit)}</b>${x.mayorQue ? esc(x.mayorQue) + ': ' : ''}<span>${esc(x.mayorNom)}</span></p>` : ''}
+      <ol>${x.acts.map((a) => `<li><time>${esc(a.hora)}</time><span class="ico">${a.ico}</span><div><p>${esc(a.texto)}</p>${a.lugar ? `<a class="lugar" href="${esc(a.mapa).replace(/"/g, '&quot;')}">${PIN}${esc(a.lugar)}</a>` : ''}</div></li>`).join('')}</ol>
     </section>`;
   return `<!doctype html><html lang="${d.lang}"><head><meta charset="utf-8"><base href="${WEB}">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -57,7 +63,7 @@ const plantilla = (d) => {
 *{box-sizing:border-box}
 html,body{margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-family:Manrope,'Microsoft YaHei','PingFang SC',sans-serif;color:#FAF4E6}
-.hoja{position:relative;width:210mm;height:297mm;overflow:hidden;display:flex;flex-direction:column;padding:13mm 15mm 12mm;
+.hoja{position:relative;width:210mm;height:297mm;overflow:hidden;break-after:page;display:flex;flex-direction:column;padding:13mm 15mm 12mm;
   background:radial-gradient(ellipse 95% 38% at 50% 0%,rgba(74,29,115,.6),transparent 72%),radial-gradient(ellipse 80% 30% at 50% 100%,rgba(42,15,69,.55),transparent 75%),linear-gradient(180deg,#06231A,#082B20 50%,#06231A)}
 .marco{position:absolute;inset:7mm;border:.35mm solid rgba(214,178,94,.5);border-radius:4mm;pointer-events:none}
 .marco::after{content:'';position:absolute;inset:1.4mm;border:.15mm solid rgba(214,178,94,.22);border-radius:3mm}
@@ -86,12 +92,21 @@ h2{margin:0;font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-style:
 .fecha{margin:0 0 .6mm;font-size:6.3pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#D6B25E}
 h3{margin:0;font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-weight:600;font-size:14pt;line-height:1.05}
 ol{list-style:none;margin:0;padding:0;position:relative}
-li{position:relative;display:grid;grid-template-columns:12mm 6mm 1fr;align-items:start;gap:0 2.4mm;padding:.85mm 0}
+li{position:relative;display:grid;grid-template-columns:12mm 6mm 1fr;align-items:start;gap:0 2.4mm;padding:.9mm 0}
 li:not(:last-child)::before{content:'';position:absolute;left:calc(12mm + 2.4mm + 3mm - .1mm);top:7mm;bottom:-1.2mm;width:.2mm;background:rgba(214,178,94,.35)}
 time{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:12pt;line-height:6mm;color:#F1D78A;text-align:right;font-feature-settings:"lnum","tnum"}
 .ico{position:relative;z-index:1;width:6mm;height:6mm;border-radius:50%;border:.25mm solid #D6B25E;background:#0B2E23;display:grid;place-items:center;color:#F1D78A}
 .ico svg{width:3.2mm;height:3.2mm}
-li p{margin:0;padding-top:.8mm;font-size:8pt;line-height:1.35;color:#E3EEE8}
+li p{margin:0;padding-top:.8mm;font-size:8.4pt;line-height:1.32;color:#E3EEE8}
+.lugar{display:inline-flex;align-items:center;gap:1mm;margin-top:.4mm;font-size:6.9pt;color:#D9C99A;text-decoration:none}
+.lugar svg{width:2.6mm;height:2.6mm;color:#2FBF71;flex:none}
+.mayor{margin:0 0 1.8mm;padding:1.5mm 2.4mm;border-radius:2mm;background:rgba(74,29,115,.35);font-size:7pt;line-height:1.4;color:#CFE0D6}
+.mayor b{display:block;font-size:5.8pt;letter-spacing:.22em;text-transform:uppercase;color:#D6B25E}
+.mayor span{color:#FAF4E6;font-weight:700}
+.mini{position:relative;display:flex;align-items:center;justify-content:center;gap:3mm;padding-bottom:3mm;border-bottom:.25mm solid rgba(214,178,94,.25)}
+.mini img{width:9mm;height:auto}
+.mini p{margin:0;font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-size:15pt;font-weight:600}
+.mini span{font-size:7pt;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#D6B25E}
 .cinta{position:relative;display:flex;justify-content:center;align-items:center;gap:4mm;margin-top:3.8mm;padding:2mm 4mm;border-radius:99mm;border:.25mm solid rgba(214,178,94,.35);background:linear-gradient(90deg,rgba(42,15,69,.2),rgba(42,15,69,.85),rgba(42,15,69,.2));font-family:'Cormorant Garamond','Microsoft YaHei',serif;font-style:italic;font-size:12.5pt;color:#F1D78A}
 :lang(zh) .cinta{font-style:normal}
 .cinta i{font-style:normal;color:#2FBF71;font-size:7pt}
@@ -124,8 +139,16 @@ li p{margin:0;padding-top:.8mm;font-size:8pt;line-height:1.35;color:#E3EEE8}
   <p class="cuando"><b>${esc(d.fechas)}</b> · ${esc(d.lugar)}</p>
 </div>
 <div class="cuerpo">
-  <div class="col">${d.dias.slice(0, 3).map(dia).join('')}</div>
-  <div class="col">${d.dias.slice(3).map(dia).join('')}</div>
+  <div class="col">${dia(d.dias[0])}</div>
+  <div class="col">${dia(d.dias[1])}</div>
+</div>
+</div>
+<div class="hoja">
+<div class="marco"></div><span class="esq e1"></span><span class="esq e2"></span><span class="esq e3"></span><span class="esq e4"></span>
+<div class="mini"><img src="${ESCUDO}" alt=""><p>San Juan 1 Lealtad</p><span>${esc(d.programa)} ${ANIO}</span></div>
+<div class="cuerpo">
+  <div class="col">${dia(d.dias[2])}</div>
+  <div class="col">${dia(d.dias[3])}</div>
 </div>
 <div class="cinta">${d.cinta.map(esc).join('<i>✦</i>')}</div>
 <div class="pie">
@@ -152,8 +175,8 @@ li p{margin:0;padding-top:.8mm;font-size:8pt;line-height:1.35;color:#E3EEE8}
     const hoja = await ctx.newPage();
     await hoja.setContent(plantilla(datos), { waitUntil: 'networkidle' });
     await hoja.evaluate(() => document.fonts.ready);
-    const sobra = await hoja.$eval('.hoja', (h) => h.scrollHeight - h.clientHeight);
-    if (sobra > 0) console.warn(`  ¡Ojo! [${l}] el contenido se pasa de la hoja por ${sobra}px`);
+    const sobras = await hoja.$$eval('.hoja', (hs) => hs.map((h) => h.scrollHeight - h.clientHeight));
+    sobras.forEach((sobra, i) => { if (sobra > 0) console.warn(`  ¡Ojo! [${l}] la hoja ${i + 1} se pasa por ${sobra}px`); });
     const archivo = path.join(SALIDA, `programa-${ANIO}-${l}.pdf`);
     await hoja.pdf({ path: archivo, format: 'A4', printBackground: true, preferCSSPageSize: true });
     console.log('PDF listo:', path.relative(process.cwd(), archivo), Math.round(fs.statSync(archivo).size / 1024) + ' KB');

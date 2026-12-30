@@ -832,3 +832,29 @@ body::after{content:'';position:fixed;inset:-50%;z-index:90;pointer-events:none;
 @media (max-width:640px){.inv-fotos{grid-template-columns:repeat(4,1fr)}}
 /* Menú con 6 secciones: más juntas en pantallas medianas para que quepa en una línea */
 @media (min-width:861px) and (max-width:1180px){.nav-links{gap:18px}.nav-links .nv{font-size:13.5px;letter-spacing:.02em}}
+
+/* ================= PROGRAMA 2027: 4 días, mayordomos y lugares con mapa ================= */
+.dias{grid-template-columns:repeat(4,1fr)}
+.act{min-width:0}
+.linea .act p{padding-top:7px}
+.act-lugar{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:9px;padding:6px 12px 6px 10px;border-radius:999px;border:1px solid rgba(214,178,94,.28);background:rgba(4,26,19,.55);color:#D9C99A;font-size:13px;font-weight:600;line-height:1.35;text-decoration:none;transition:border-color .25s,background .25s,color .25s}
+.act-lugar>svg:first-child{flex-shrink:0;color:#2FBF71}
+.act-lugar span{min-width:0}
+.act-lugar em{display:inline-flex;align-items:center;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F1D78A;padding-left:8px;border-left:1px solid rgba(214,178,94,.3)}
+.act-sale{color:#F1D78A;transition:transform .25s}
+.act-lugar:focus-visible{outline:2px solid #F1D78A;outline-offset:3px}
+@media (hover:hover){.act-lugar:hover{border-color:#F1D78A;background:rgba(214,178,94,.12);color:#FAF4E6}.act-lugar:hover .act-sale{transform:translate(2px,-2px)}}
+.panel-mayor{margin-top:26px;padding:18px 20px;border-radius:16px;border:1px solid rgba(214,178,94,.25);background:linear-gradient(160deg,rgba(74,29,115,.35),rgba(42,15,69,.15));max-width:320px}
+.panel-mayor-tit{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#D6B25E}
+.panel-mayor-tit svg{color:#F1D78A}
+.panel-mayor-que{margin:0 0 4px;font-size:13px;color:#A9C2B5}
+.panel-mayor-nom{margin:0;font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;line-height:1.25;color:#FAF4E6}
+@media (max-width:860px){.panel-mayor{max-width:none;margin-top:18px}}
+@media (max-width:640px){.act-lugar{font-size:12.5px;padding:6px 11px 6px 9px}.act-lugar em{font-size:10px}.panel-mayor-nom{font-size:19px}}
+@media (max-width:640px){
+.act-lugar{display:grid;grid-template-columns:14px 1fr;align-items:start;gap:3px 8px;border-radius:12px;padding:8px 12px 8px 10px}
+.act-lugar>svg:first-child{margin-top:2px}
+.act-lugar em{grid-column:2;padding-left:0;border-left:0;gap:5px}
+.act-lugar em::after{content:'↗';font-size:12px;letter-spacing:0}
+.act-sale{display:none}
+}

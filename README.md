@@ -47,7 +47,7 @@ Nota: tres fotos son de la Municipalidad Provincial de Huánuco (llevan su créd
 
 - Los PDF (uno por idioma) están en la carpeta `pdf/`. El botón "Descargar el programa" da el del idioma que la persona está viendo.
 - Se crean desde la propia página: si cambias el programa en `index.html`, vuelve a crearlos. Para eso, sirve la web en `http://127.0.0.1:5500` y ejecuta `node herramientas/generar-pdf.js` (necesita Playwright y Google Chrome).
-- Cuando publiques el programa 2027, cambia `ANIO` en `herramientas/generar-pdf.js` y el nombre de los archivos en `index.html` y `js/idiomas.js` (`programa-2026-…`).
+- El programa vigente es el **2027** (`pdf/programa-2027-…pdf`, 2 páginas). Para otro año, cambia `ANIO` en `herramientas/generar-pdf.js` y el nombre de los archivos en `index.html` y `js/idiomas.js`.
 
 ## Efectos
 
@@ -86,3 +86,10 @@ Cada sección tiene su propio fondo animado, para que se distingan entre sí. So
 | Dónde ensayamos (`data-fondo="ondas"`) | ondas que salen desde el mapa |
 
 Los efectos con `data-fondo` están en `js/main.js`, en el bloque "Fondos vivos".
+
+## Programa 2027 y ubicaciones
+
+El programa (sección `#programa`) tiene 4 días, del 7 al 10 de enero de 2027. Cada día muestra a sus mayordomos. Las actividades que tienen dirección llevan un botón **Ver mapa**, que abre la búsqueda en Google Maps (`https://www.google.com/maps/search/?api=1&query=…`).
+
+- Para cambiar una dirección, edita el `href` y el texto del enlace `.act-lugar` de esa actividad en `index.html`.
+- Si cambias un texto del programa, cambia también su traducción en `js/idiomas.js` y vuelve a generar los PDF.

@@ -142,14 +142,14 @@ if (redesCta) {
 // ---------- Programa: un icono para cada actividad, según lo que dice ----------
 const iconos = [
   [/misa|confesi/i, '<path d="M12 2v5M9.5 4.5h5"/><path d="M5 11l7-4 7 4v10H5z"/><path d="M10 21v-5h4v5"/>'],
-  [/baile|pachahuara|art[ií]stic/i, '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],
-  [/almuerzo|cena/i, '<path d="M7 2v20M4 2v6a3 3 0 0 0 6 0V2"/><path d="M18 2c-2 2-3 4.5-3 8h3v12"/>'],
+  [/baile|pachahuara|art[ií]stic|banda|m[uú]sic/i, '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],
+  [/almuerzo|cena|desayuno|locreada/i, '<path d="M7 2v20M4 2v6a3 3 0 0 0 6 0V2"/><path d="M18 2c-2 2-3 4.5-3 8h3v12"/>'],
   [/despedida/i, '<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>'],
   [/presentaci/i, '<path d="M12 3l2.6 5.6 6 .6-4.5 4.1 1.3 6L12 16.3 6.6 19.3l1.3-6L3.4 9.2l6-.6z"/>'],
   [/adoraci|gratitud/i, '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],
-  [/entrega/i, '<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/>'],
+  [/entrega|trucay/i, '<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/>'],
   [/visita/i, '<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>'],
-  [/concentraci|retorno|local/i, '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>'],
+  [/concentraci|retorno|local|recepci/i, '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>'],
 ];
 document.querySelectorAll('.linea li').forEach((li) => {
   const texto = li.querySelector('p').textContent;
@@ -158,7 +158,7 @@ document.querySelectorAll('.linea li').forEach((li) => {
   ico.className = 'linea-ico';
   ico.setAttribute('aria-hidden', 'true');
   ico.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${forma}</svg>`;
-  li.insertBefore(ico, li.querySelector('p'));
+  li.insertBefore(ico, li.querySelector('time').nextSibling);
 });
 
 // ---------- Barra de atajos: aparece al pasar la portada ----------
@@ -202,7 +202,7 @@ if (atajos) {
 // ---------- Cuenta regresiva para la víspera ----------
 // Para la próxima fiesta, cambia esta fecha (hora de Perú, -05:00) y el texto de la fecha en index.html
 const VISPERA = new Date('2027-01-07T16:00:00-05:00');
-const FIN_FIESTA = new Date('2027-01-12T00:00:00-05:00'); // después de la gran despedida
+const FIN_FIESTA = new Date('2027-01-11T04:00:00-05:00'); // después de la gran despedida
 const reloj = document.getElementById('cuenta-reloj');
 if (reloj) {
   const msg = document.getElementById('cuenta-msg');
