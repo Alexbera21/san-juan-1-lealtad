@@ -941,13 +941,15 @@ if (aniosFe) aniosFe.textContent = new Date().getFullYear() - Number(aniosFe.dat
   // Si la persona la pausó, se respeta durante esa visita.
   let pausadaAntes = false;
   try { pausadaAntes = sessionStorage.getItem('musica') === '0'; } catch (e) {}
-  const conToque = ['pointerdown', 'touchend', 'keydown'];
+  // En el celular el permiso llega al levantar el dedo (touchend/click), no al apoyarlo:
+  // por eso se intenta en cada uno y solo se deja de escuchar cuando de verdad suena.
+  const conToque = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
   const alPrimerToque = (e) => {
     if (boton.contains(e.target)) return quitarToque();
-    if (!encendida) tocar();
-    if (!audio.paused || encendida) quitarToque();
+    if (audio.paused) tocar();
   };
   const quitarToque = () => conToque.forEach((ev) => document.removeEventListener(ev, alPrimerToque, true));
+  audio.addEventListener('playing', quitarToque);
   if (!pausadaAntes) {
     conToque.forEach((ev) => document.addEventListener(ev, alPrimerToque, true));
     audio.preload = 'auto';
