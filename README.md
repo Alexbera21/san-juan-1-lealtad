@@ -106,6 +106,6 @@ Las fechas están en `js/main.js`: `VISPERA`, `FIN_FIESTA` y `DIAS_FIESTA` (una 
 
 - Al entrar a la página, la música suena de fondo sola, entra suave y queda en volumen bajo (40 %). Muchos navegadores, sobre todo en celulares, no dejan sonar audio hasta que la persona toque algo. En ese caso empieza con el primer toque o tecla en cualquier parte de la página.
 - Abajo a la derecha hay un botón pequeño para pausarla. Si la persona la pausa, no vuelve a sonar sola durante esa visita.
-- La canción está en `audio/negritos.mp3`: "La Danza de los Negritos" en guitarra, de Wild Richard, usada con permiso. Le quitamos los primeros 20 segundos y suena en bucle. Para cambiarla, reemplaza ese archivo por otro con el mismo nombre. El resto de archivos de `audio/` no se suben (ver `.gitignore`).
+- La canción está en `audio/negritos.mp3`: "La Danza de los Negritos" en guitarra, de Wild Richard, usada con permiso. Le quitamos los primeros 21 segundos y suena en bucle. Para cambiarla, reemplaza ese archivo por otro con el mismo nombre. El resto de archivos de `audio/` no se suben (ver `.gitignore`).
 - Si el archivo no está, el botón no aparece.
 - Se pausa al cambiar de pestaña y vuelve al regresar.
